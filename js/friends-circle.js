@@ -8,10 +8,11 @@
 
   const isLocalHost = ["localhost", "127.0.0.1"].includes(window.location.hostname);
   const FRIENDS_DATA_PATHS = isLocalHost
-    ? [
+    ? [...new Set([
+      "/api/friends-circle",
       "http://localhost:8788/api/friends-circle",
       "https://blog.noah0932.top/api/friends-circle",
-    ]
+    ])]
     : [...new Set([
       "/api/friends-circle",
       "https://blog.noah0932.top/api/friends-circle",
