@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#170f2e"/>
+      <stop offset="55%" stop-color="#251646"/>
+      <stop offset="100%" stop-color="#2c1627"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(168,85,247,0.08)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <circle cx="960" cy="140" r="210" fill="rgba(168,85,247,0.14)"/>
+  <circle cx="240" cy="520" r="170" fill="rgba(245,158,11,0.10)"/>
+  <rect x="80" y="92" width="295" height="36" rx="18" fill="rgba(168,85,247,0.18)" stroke="#a855f7" stroke-width="1.2"/>
+  <text x="227" y="116" text-anchor="middle" fill="#e9d5ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" letter-spacing="1.5">EDGE COMPUTING &amp; SECURITY</text>
+  <text x="80" y="208" fill="#f8fafc" font-family="'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="45" font-weight="800">阿里云 ESA 边缘朋友圈聚合器</text>
+  <text x="80" y="270" fill="#cbd5e1" font-family="'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="25">子请求预算 · 实体边界防护 · DOMParser XSS 沙箱</text>
+  <rect x="80" y="318" width="260" height="5" rx="2.5" fill="url(#accent)"/>
+  <g transform="translate(80, 380)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18">
+    <rect x="0" y="0" width="235" height="96" rx="12" fill="rgba(24,16,46,0.85)" stroke="rgba(168,85,247,0.45)"/>
+    <text x="117" y="40" text-anchor="middle" fill="#d8b4fe" font-weight="700">link-api.json</text>
+    <text x="117" y="70" text-anchor="middle" fill="#9ca3af" font-size="15">Single Source of Truth</text>
+    <path d="M 247 48 L 295 48" stroke="#a855f7" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <rect x="307" y="0" width="245" height="96" rx="12" fill="rgba(24,16,46,0.85)" stroke="rgba(245,158,11,0.45)"/>
+    <text x="429" y="40" text-anchor="middle" fill="#fcd34d" font-weight="700">ESA Edge Routine</text>
+    <text x="429" y="70" text-anchor="middle" fill="#9ca3af" font-size="15">allSettled + 7s Timeout</text>
+    <path d="M 564 48 L 612 48" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <rect x="624" y="0" width="235" height="96" rx="12" fill="rgba(24,16,46,0.85)" stroke="rgba(52,211,153,0.45)"/>
+    <text x="741" y="40" text-anchor="middle" fill="#6ee7b7" font-weight="700">XSS AST Sandbox</text>
+    <text x="741" y="70" text-anchor="middle" fill="#94a3af" font-size="15">DOMParser Allowlist</text>
+  </g>
+  <text x="80" y="560" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16">blog.noah0932.top · ESA Edge Routine · RSS · XSS Sandbox</text>
+</svg>

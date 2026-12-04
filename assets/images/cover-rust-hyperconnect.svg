@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#12131a"/>
+      <stop offset="50%" stop-color="#1f2430"/>
+      <stop offset="100%" stop-color="#2b1912"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <circle cx="980" cy="160" r="210" fill="rgba(249,115,22,0.12)"/>
+  <circle cx="200" cy="500" r="170" fill="rgba(251,191,36,0.08)"/>
+  <rect x="80" y="92" width="250" height="36" rx="18" fill="rgba(249,115,22,0.18)" stroke="#f97316" stroke-width="1.2"/>
+  <text x="205" y="116" text-anchor="middle" fill="#fdba74" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" letter-spacing="1.5">RUST × LINUX SYSTEMS</text>
+  <text x="80" y="208" fill="#f8fafc" font-family="'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="46" font-weight="800">HyperConnect Linux 协议拆解</text>
+  <text x="80" y="270" fill="#d1d5db" font-family="'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="25">多网卡 mDNS 发现 · P-256 ECDH 握手 · Tokio KCP 传输</text>
+  <rect x="80" y="318" width="260" height="5" rx="2.5" fill="url(#accent)"/>
+  <g transform="translate(80, 380)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18">
+    <rect x="0" y="0" width="235" height="96" rx="12" fill="rgba(17,24,39,0.85)" stroke="rgba(249,115,22,0.45)"/>
+    <text x="117" y="40" text-anchor="middle" fill="#fb923c" font-weight="700">mDNS Multicast</text>
+    <text x="117" y="70" text-anchor="middle" fill="#9ca3af" font-size="15">NIC Filter + 20s TTL</text>
+    <path d="M 247 48 L 295 48" stroke="#f97316" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <rect x="307" y="0" width="245" height="96" rx="12" fill="rgba(17,24,39,0.85)" stroke="rgba(251,191,36,0.45)"/>
+    <text x="429" y="40" text-anchor="middle" fill="#fcd34d" font-weight="700">ECDH + HKDF</text>
+    <text x="429" y="70" text-anchor="middle" fill="#9ca3af" font-size="15">P-256 · AES-256-GCM</text>
+    <path d="M 564 48 L 612 48" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <rect x="624" y="0" width="235" height="96" rx="12" fill="rgba(17,24,39,0.85)" stroke="rgba(56,189,248,0.4)"/>
+    <text x="741" y="40" text-anchor="middle" fill="#7dd3fc" font-weight="700">Tokio + KCP</text>
+    <text x="741" y="70" text-anchor="middle" fill="#9ca3af" font-size="15">nodelay + adbReady</text>
+  </g>
+  <text x="80" y="560" fill="#9ca3af" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16">blog.noah0932.top · mDNS · P-256 ECDH · KCP/UDP</text>
+</svg>

@@ -37,8 +37,10 @@ const CountdownTimer = (() => {
         },
         year: () => {
             const now = new Date();
-            const start = new Date(now.getFullYear(), 0, 1);
-            const total = 365 + (now.getFullYear() % 4 === 0 ? 1 : 0);
+            const year = now.getFullYear();
+            const start = new Date(year, 0, 1);
+            const isLeap = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+            const total = isLeap ? 366 : 365;
             const passed = Math.floor((now - start) / 86400000);
             return {
                 remaining: total - passed,
@@ -55,11 +57,18 @@ const CountdownTimer = (() => {
 
         const [eventName, eventDate, daysUntil, countRight] = elements;
         const now = new Date();
-        const target = new Date(config.targetDate);
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const [y, m, d] = config.targetDate.split('-').map(Number);
+        const target = new Date(y, m - 1, d);
+        const diffDays = Math.round((target - today) / 86400000);
+        const labelEl = eventName.closest('.cd-count-left')?.querySelector('.cd-text');
 
+        if (labelEl) {
+            labelEl.textContent = diffDays < 0 ? '已过去' : '距离';
+        }
         eventName.textContent = config.targetName;
         eventDate.textContent = config.targetDate;
-        daysUntil.textContent = Math.round((target - now.setHours(0,0,0,0)) / 86400000);
+        daysUntil.textContent = Math.abs(diffDays);
 
         countRight.innerHTML = Object.entries(config.units)
             .map(([key, {text, unit}]) => {
@@ -80,6 +89,7 @@ const CountdownTimer = (() => {
     }
 
     function injectStyles() {
+        if (document.getElementById("countdown-widget-style")) return;
         const styles = `
             .card-countdown .item-content {
                 display: flex;
@@ -178,6 +188,7 @@ const CountdownTimer = (() => {
         `;
 
         const styleSheet = document.createElement("style");
+        styleSheet.id = "countdown-widget-style";
         styleSheet.textContent = styles;
         document.head.appendChild(styleSheet);
     }

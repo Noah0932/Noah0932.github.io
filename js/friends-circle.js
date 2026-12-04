@@ -201,14 +201,19 @@
   const loadPosts = async signal => {
     let lastError = null;
     for (const path of FRIENDS_DATA_PATHS) {
-      const response = await fetch(path, { signal, cache: "default" });
-      if (!response.ok) {
-        lastError = new Error(`加载朋友圈数据失败：HTTP ${response.status}`);
-        continue;
+      try {
+        const response = await fetch(path, { signal, cache: "default" });
+        if (!response.ok) {
+          lastError = new Error(`加载朋友圈数据失败：HTTP ${response.status}`);
+          continue;
+        }
+        const posts = await response.json();
+        if (!Array.isArray(posts)) throw new Error("朋友圈数据格式错误");
+        return posts.filter(post => post && post.link && post.title);
+      } catch (error) {
+        if (error?.name === "AbortError") throw error;
+        lastError = error;
       }
-      const posts = await response.json();
-      if (!Array.isArray(posts)) throw new Error("朋友圈数据格式错误");
-      return posts.filter(post => post && post.link && post.title);
     }
     throw lastError || new Error("朋友圈接口不可用");
   };

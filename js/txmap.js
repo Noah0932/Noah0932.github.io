@@ -44,9 +44,9 @@ function showWelcome() {
 
     if (!ipLocation?.result?.location || !ipLocation?.result?.ad_info) return;
 
-    let dist = getDistance(32.967890, 117.218868, ipLocation.result.location.lng, ipLocation.result.location.lat); //这里记得换成自己的经纬度
+    let dist = getDistance(117.218868, 32.967890, ipLocation.result.location.lng, ipLocation.result.location.lat); //这里记得换成自己的经纬度
     let pos = ipLocation.result.ad_info.nation;
-    let ip;
+    let ip = ipLocation.result.ip || "未知";
     let posdesc;
     //根据国家、省份、城市信息自定义欢迎语
     switch (ipLocation.result.ad_info.nation) {
@@ -256,6 +256,10 @@ function showWelcome() {
 }
 function scheduleWelcome() {
     if (!document.getElementById("welcome-info")) return;
+    if (ipLocation) {
+        showWelcome();
+        return;
+    }
     if ("requestIdleCallback" in window) {
         window.requestIdleCallback(loadIpLocation, { timeout: 2500 });
     } else {

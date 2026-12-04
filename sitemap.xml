@@ -3,9 +3,9 @@
   
   
   <url>
-    <loc>https://blog.noah0932.top/posts/HyperConnect-Linux/</loc>
+    <loc>https://blog.noah0932.top/posts/HyperConnect-Rust-Protocol-Deep-Dive/</loc>
     
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-04</lastmod>
     
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -14,9 +14,383 @@
   
   
   <url>
-    <loc>https://blog.noah0932.top/api/link.json</loc>
+    <loc>https://blog.noah0932.top/posts/Hexo-Zero-External-CDN-Pipeline/</loc>
     
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-04</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  
+  
+  <url>
+    <loc>https://blog.noah0932.top/posts/AI-Gateway-SSE-Backpressure-Failover/</loc>
+    
+    <lastmod>2026-12-04</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  
+  
+  <url>
+    <loc>https://blog.noah0932.top/posts/Aliyun-ESA-Edge-RSS-Aggregator/</loc>
+    
+    <lastmod>2026-12-04</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  
+  
+  <url>
+    <loc>https://blog.noah0932.top/posts/postcard-v1/</loc>
+    
+    <lastmod>2026-12-04</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  
+  
+  <url>
+    <loc>https://blog.noah0932.top/posts/free-aliyun-ESA/</loc>
+    
+    <lastmod>2026-12-04</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  
+  
+  <url>
+    <loc>https://blog.noah0932.top/posts/gaokao/</loc>
+    
+    <lastmod>2026-12-04</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  
+  
+  <url>
+    <loc>https://blog.noah0932.top/posts/HyperConnect-Linux/</loc>
+    
+    <lastmod>2026-12-04</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  
+  
+  <url>
+    <loc>https://blog.noah0932.top/posts/EdgeOne-Network/</loc>
+    
+    <lastmod>2026-12-04</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  
+  
+  <url>
+    <loc>https://blog.noah0932.top/posts/bengbuzhule-tongyongjishu&amp;xinxijishukaoshi/</loc>
+    
+    <lastmod>2026-12-04</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  
+  
+  <url>
+    <loc>https://blog.noah0932.top/posts/vercel-umami/</loc>
+    
+    <lastmod>2026-12-04</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  
+  
+  <url>
+    <loc>https://blog.noah0932.top/posts/Personal-Homepage/</loc>
+    
+    <lastmod>2026-12-04</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  
+  
+  <url>
+    <loc>https://blog.noah0932.top/posts/Zootropolis%202/</loc>
+    
+    <lastmod>2026-12-04</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  
+  
+  <url>
+    <loc>https://blog.noah0932.top/posts/China-DNS/</loc>
+    
+    <lastmod>2026-12-04</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  
+  
+  <url>
+    <loc>https://blog.noah0932.top/posts/Microsoft-Update-MAPP/</loc>
+    
+    <lastmod>2026-12-04</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  
+  
+  <url>
+    <loc>https://blog.noah0932.top/posts/Pick-up-a-fallen-autumn-leaf/</loc>
+    
+    <lastmod>2026-12-04</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  
+  
+  <url>
+    <loc>https://blog.noah0932.top/posts/CouldFlare-Worker-nginx/</loc>
+    
+    <lastmod>2026-12-04</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  
+  
+  <url>
+    <loc>https://blog.noah0932.top/posts/about-yellophotos-China-police/</loc>
+    
+    <lastmod>2026-12-04</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  
+  
+  <url>
+    <loc>https://blog.noah0932.top/posts/ICBC&amp;&amp;Jiaotong%20Bank/</loc>
+    
+    <lastmod>2026-12-04</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  
+  
+  <url>
+    <loc>https://blog.noah0932.top/posts/Hexo-Git-error/</loc>
+    
+    <lastmod>2026-12-04</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  
+  
+  <url>
+    <loc>https://blog.noah0932.top/posts/Personal-Homepage-Update/</loc>
+    
+    <lastmod>2026-12-04</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  
+  
+  <url>
+    <loc>https://blog.noah0932.top/posts/edu-mail/</loc>
+    
+    <lastmod>2026-12-04</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  
+  
+  <url>
+    <loc>https://blog.noah0932.top/2026/07/15/%E4%B8%80%E6%96%87%E6%95%99%E4%BD%A0%E5%A6%82%E4%BD%95%E7%94%B3%E8%AF%B7%E5%85%8D%E8%B4%B9%E7%89%88%E7%9A%84%E9%98%BF%E9%87%8C%E4%BC%81%E4%B8%9A%E9%82%AE%E7%AE%B1/</loc>
+    
+    <lastmod>2026-12-04</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  
+  
+  <url>
+    <loc>https://blog.noah0932.top/posts/hello-world/</loc>
+    
+    <lastmod>2026-12-04</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  
+  
+  <url>
+    <loc>https://blog.noah0932.top/posts/alipay-xhs/</loc>
+    
+    <lastmod>2026-12-04</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  
+  
+  <url>
+    <loc>https://blog.noah0932.top/posts/EdgeOne-Aliyun-ESA-Network/</loc>
+    
+    <lastmod>2026-12-04</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  
+  
+  <url>
+    <loc>https://blog.noah0932.top/posts/Typora-free/</loc>
+    
+    <lastmod>2026-12-04</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  
+  
+  <url>
+    <loc>https://blog.noah0932.top/posts/free-more-Edgeone-plan/</loc>
+    
+    <lastmod>2026-12-04</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  
+  
+  <url>
+    <loc>https://blog.noah0932.top/posts/halo-hao-Settings/</loc>
+    
+    <lastmod>2026-12-04</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  
+  
+  <url>
+    <loc>https://blog.noah0932.top/posts/paypal-world/</loc>
+    
+    <lastmod>2026-12-04</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  
+  
+  <url>
+    <loc>https://blog.noah0932.top/posts/deepseek-v4-pro-Usage-Notes/</loc>
+    
+    <lastmod>2026-12-04</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  
+  
+  <url>
+    <loc>https://blog.noah0932.top/posts/windowsapp/</loc>
+    
+    <lastmod>2026-12-04</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  
+  
+  <url>
+    <loc>https://blog.noah0932.top/posts/Bing-daily-image/</loc>
+    
+    <lastmod>2026-12-04</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  
+  
+  <url>
+    <loc>https://blog.noah0932.top/link/</loc>
+    
+    <lastmod>2026-12-04</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  
+  
+  
+  <url>
+    <loc>https://blog.noah0932.top/dailyPhoto/</loc>
+    
+    <lastmod>2026-12-04</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  
+  
+  
+  <url>
+    <loc>https://blog.noah0932.top/wordScenery/</loc>
+    
+    <lastmod>2026-12-04</lastmod>
     
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -27,7 +401,7 @@
   <url>
     <loc>https://blog.noah0932.top/air-conditioner/</loc>
     
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-04</lastmod>
     
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -135,17 +509,6 @@
   
   
   <url>
-    <loc>https://blog.noah0932.top/link/</loc>
-    
-    <lastmod>2026-11-13</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  
-  
-  
-  <url>
     <loc>https://blog.noah0932.top/album/</loc>
     
     <lastmod>2026-11-13</lastmod>
@@ -188,331 +551,10 @@
   </url>
   
   
-  
-  <url>
-    <loc>https://blog.noah0932.top/posts/free-more-Edgeone-plan/</loc>
-    
-    <lastmod>2026-07-20</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  
-  
-  
-  <url>
-    <loc>https://blog.noah0932.top/assets/manifest.json</loc>
-    
-    <lastmod>2026-07-17</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  
-  
-  
-  <url>
-    <loc>https://blog.noah0932.top/posts/free-aliyun-ESA/</loc>
-    
-    <lastmod>2026-07-15</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  
-  
-  
-  <url>
-    <loc>https://blog.noah0932.top/posts/gaokao/</loc>
-    
-    <lastmod>2026-07-15</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  
-  
-  
-  <url>
-    <loc>https://blog.noah0932.top/posts/Zootropolis%202/</loc>
-    
-    <lastmod>2026-07-15</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  
-  
-  
-  <url>
-    <loc>https://blog.noah0932.top/posts/Personal-Homepage/</loc>
-    
-    <lastmod>2026-07-15</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  
-  
-  
-  <url>
-    <loc>https://blog.noah0932.top/posts/bengbuzhule-tongyongjishu&xinxijishukaoshi/</loc>
-    
-    <lastmod>2026-07-15</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  
-  
-  
-  <url>
-    <loc>https://blog.noah0932.top/posts/postcard-v1/</loc>
-    
-    <lastmod>2026-07-15</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  
-  
-  
-  <url>
-    <loc>https://blog.noah0932.top/posts/Pick-up-a-fallen-autumn-leaf/</loc>
-    
-    <lastmod>2026-07-15</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  
-  
-  
-  <url>
-    <loc>https://blog.noah0932.top/posts/China-DNS/</loc>
-    
-    <lastmod>2026-07-15</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  
-  
-  
-  <url>
-    <loc>https://blog.noah0932.top/posts/vercel-umami/</loc>
-    
-    <lastmod>2026-07-15</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  
-  
-  
-  <url>
-    <loc>https://blog.noah0932.top/posts/Hexo-Git-error/</loc>
-    
-    <lastmod>2026-07-15</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  
-  
-  
-  <url>
-    <loc>https://blog.noah0932.top/posts/Personal-Homepage-Update/</loc>
-    
-    <lastmod>2026-07-15</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  
-  
-  
-  <url>
-    <loc>https://blog.noah0932.top/posts/about-yellophotos-China-police/</loc>
-    
-    <lastmod>2026-07-15</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  
-  
-  
-  <url>
-    <loc>https://blog.noah0932.top/posts/ICBC&&Jiaotong%20Bank/</loc>
-    
-    <lastmod>2026-07-15</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  
-  
-  
-  <url>
-    <loc>https://blog.noah0932.top/posts/alipay-xhs/</loc>
-    
-    <lastmod>2026-07-15</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  
-  
-  
-  <url>
-    <loc>https://blog.noah0932.top/posts/edu-mail/</loc>
-    
-    <lastmod>2026-07-15</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  
-  
-  
-  <url>
-    <loc>https://blog.noah0932.top/2026/07/15/%E4%B8%80%E6%96%87%E6%95%99%E4%BD%A0%E5%A6%82%E4%BD%95%E7%94%B3%E8%AF%B7%E5%85%8D%E8%B4%B9%E7%89%88%E7%9A%84%E9%98%BF%E9%87%8C%E4%BC%81%E4%B8%9A%E9%82%AE%E7%AE%B1/</loc>
-    
-    <lastmod>2026-07-15</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  
-  
-  
-  <url>
-    <loc>https://blog.noah0932.top/posts/Bing-daily-image/</loc>
-    
-    <lastmod>2026-07-15</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  
-  
-  
-  <url>
-    <loc>https://blog.noah0932.top/posts/windowsapp/</loc>
-    
-    <lastmod>2026-07-15</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  
-  
-  
-  <url>
-    <loc>https://blog.noah0932.top/posts/halo-hao-Settings/</loc>
-    
-    <lastmod>2026-07-15</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  
-  
-  
-  <url>
-    <loc>https://blog.noah0932.top/posts/paypal-world/</loc>
-    
-    <lastmod>2026-07-15</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  
-  
-  
-  <url>
-    <loc>https://blog.noah0932.top/posts/deepseek-v4-pro-Usage-Notes/</loc>
-    
-    <lastmod>2026-05-16</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  
-  
-  
-  
-  
-  <url>
-    <loc>https://blog.noah0932.top/posts/Typora-free/</loc>
-    
-    <lastmod>2025-09-07</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  
-  
-  
-  <url>
-    <loc>https://blog.noah0932.top/posts/CouldFlare-Worker-nginx/</loc>
-    
-    <lastmod>2025-08-27</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  
-  
-  
-  <url>
-    <loc>https://blog.noah0932.top/posts/EdgeOne-Aliyun-ESA-Network/</loc>
-    
-    <lastmod>2025-08-27</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  
-  
-  
-  <url>
-    <loc>https://blog.noah0932.top/posts/Microsoft-Update-MAPP/</loc>
-    
-    <lastmod>2025-08-27</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  
-  
-  
-  <url>
-    <loc>https://blog.noah0932.top/posts/EdgeOne-Network/</loc>
-    
-    <lastmod>2025-08-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  
-  
-  
-  <url>
-    <loc>https://blog.noah0932.top/posts/hello-world/</loc>
-    
-    <lastmod>2025-08-20</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  
-  
 
   <url>
     <loc>https://blog.noah0932.top/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>

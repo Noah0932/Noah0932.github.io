@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d1f"/>
+      <stop offset="55%" stop-color="#111c3d"/>
+      <stop offset="100%" stop-color="#0a2740"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(148,163,184,0.08)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <circle cx="960" cy="140" r="220" fill="rgba(56,189,248,0.12)"/>
+  <circle cx="240" cy="520" r="180" fill="rgba(129,140,248,0.10)"/>
+  <rect x="80" y="92" width="230" height="36" rx="18" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="195" y="116" text-anchor="middle" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" letter-spacing="1.5">AI INFRASTRUCTURE</text>
+  <text x="80" y="210" fill="#f8fafc" font-family="'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="48" font-weight="800">高并发 AI 流式网关实战</text>
+  <text x="80" y="272" fill="#cbd5e1" font-family="'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="26">Next.js SSE 代理 · TTFT 熔断 · 背压传导与断连止损</text>
+  <rect x="80" y="320" width="260" height="5" rx="2.5" fill="url(#accent)"/>
+  <g transform="translate(80, 380)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18">
+    <rect x="0" y="0" width="220" height="96" rx="12" fill="rgba(15,23,42,0.8)" stroke="rgba(56,189,248,0.4)"/>
+    <text x="110" y="40" text-anchor="middle" fill="#38bdf8" font-weight="700">TTFT Watchdog</text>
+    <text x="110" y="70" text-anchor="middle" fill="#94a3b8" font-size="15">8s First Token / 15s Idle</text>
+    <path d="M 232 48 L 284 48" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <rect x="296" y="0" width="240" height="96" rx="12" fill="rgba(15,23,42,0.8)" stroke="rgba(129,140,248,0.45)"/>
+    <text x="416" y="40" text-anchor="middle" fill="#a5b4fc" font-weight="700">TransformStream</text>
+    <text x="416" y="70" text-anchor="middle" fill="#94a3b8" font-size="15">UTF-8 + Backpressure</text>
+    <path d="M 548 48 L 600 48" stroke="#818cf8" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <rect x="612" y="0" width="240" height="96" rx="12" fill="rgba(15,23,42,0.8)" stroke="rgba(52,211,153,0.45)"/>
+    <text x="732" y="40" text-anchor="middle" fill="#6ee7b7" font-weight="700">Circuit Breaker</text>
+    <text x="732" y="70" text-anchor="middle" fill="#94a3b8" font-size="15">Pre-flush Auto Failover</text>
+  </g>
+  <text x="80" y="560" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16">blog.noah0932.top · SSE Streaming · Backpressure · Failover</text>
+</svg>
