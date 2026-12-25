@@ -1,0 +1,88 @@
+# NoahのBlog
+
+> NoahのBlog：专注阿里云 ESA、腾讯云 EdgeOne、Cloudflare Workers、CDN 与 DNS 架构、Linux 与 Rust 系统开发、高并发 AI 网关、Hexo 工程化与服务器运维实战的技术博客。
+
+本站由 Noah 维护（主站地址：https://blog.noah0932.top/ ，语言：zh-CN），聚焦云原生与边缘计算（腾讯云 EdgeOne、阿里云 ESA、Cloudflare Workers）、CDN 与 DNS 架构优化、Linux 桌面与 Rust 系统守护进程开发、高并发 AI 流式网关、Hexo 前端工程化以及日常开发运维实践。
+
+## 核心导航与数据接口
+
+- [首页](https://blog.noah0932.top/): 博客主页与最新技术文章列表
+- [关于作者 Noah](https://blog.noah0932.top/about/): 作者技术栈、开源项目与站点介绍
+- [文章归档](https://blog.noah0932.top/archives/): 全站历史文章时间轴归档（共 34 篇）
+- [文章分类](https://blog.noah0932.top/categories/): 按技术专题分类浏览文章
+- [文章标签](https://blog.noah0932.top/tags/): 按关键词标签检索文章
+- [友人帐](https://blog.noah0932.top/link/): 技术博客友链名录
+- [全量全文语料库 (llms-full.txt)](https://blog.noah0932.top/llms-full.txt): 面向 AI 搜索引擎与大语言模型的全站文章完整 Markdown 正文语料
+- [RSS 2.0 订阅源 (rss.xml)](https://blog.noah0932.top/rss.xml): 全量文章 RSS 2.0 XML 订阅
+- [Atom 1.0 订阅源 (atom.xml)](https://blog.noah0932.top/atom.xml): 全量文章 Atom 1.0 XML 订阅
+- [XML 站点地图 (sitemap.xml)](https://blog.noah0932.top/sitemap.xml): 标准搜索引擎站点地图
+
+## 分类：生活日常
+
+- [回来啦～搞完工行后又顺便把交行的卡也开出来了](https://blog.noah0932.top/posts/ICBC&&Jiaotong%20Bank/): 线下银行网点办卡日常记录：面对当下严格的个人储蓄卡开户风控审核，成功在办妥中国工商银行储蓄卡之后顺路一并申请开出交通银行个人借记卡，晒出线下柜台业务受理回执单纪念。 (2025-12-14)
+- [支付宝：海的那边是什么”](https://blog.noah0932.top/posts/alipay-xhs/): 日常冲浪趣图随手记：当大量海外用户涌入小红书引发跨文化友好互动热潮时，支付宝生活圈社区也紧跟热点玩起了“海的那边是什么”的经典动漫名梗，用一张截图记录这一有趣的中文互联网名场面。 (2025-12-14)
+- [电影看完了，说点感想吧（疯狂动物城二）](https://blog.noah0932.top/posts/Zootropolis%202/): 《疯狂动物城 2》（Zootopia 2）院线观影随笔感想：被台词“也许我们并不需要证明什么”深深触动，聊聊放下世俗眼光与专注做好自己的感悟，顺带吐槽影片中频繁出镜的 Google 与 YouTube 彩蛋。 (2025-12-14)
+- [蚌埠住了，都是什么神奇玩意](https://blog.noah0932.top/posts/bengbuzhule-tongyongjishu&xinxijishukaoshi/): 高中校园日常欢乐吐槽记录：晒出通用技术与信息技术考试复习卷里让人忍俊不禁的神奇题目与抽象选项——从“道德为零”“巨大价值”到试卷里突然乱入的金山毒霸，记录学生时代的快乐碎片。 (2025-12-14)
+- [拾一片秋叶，寻一抹秋色，嗅一抹前世的香，读一段前世的心语](https://blog.noah0932.top/posts/Pick-up-a-fallen-autumn-leaf/): 深秋校园生活散文随笔：记录多年拾取腊梅、金桂、银杏与法国梧桐落叶夹入厚书压制叶脉书签标本的习惯，在叶片色泽沉淀中感悟时光流转与互联网相遇的奇妙缘分，附校园秋叶标本实拍。 (2025-11-15)
+- [纸短情长：寄一张明信片的心意（活动长期有效）](https://blog.noah0932.top/posts/postcard-v1/): NoahのBlog 长期有效的手写明信片免费寄送活动：在即时通信飞速流转的数字时代，用钢笔墨迹与邮戳传递慢节奏的真实问候与祝福，展示多款星空、森林与晴空主题精选明信片，欢迎博友留言索取互寄。 (2025-08-29)
+- [马上2026年高考要来了，各位加油鸭！qwq](https://blog.noah0932.top/posts/gaokao/): 专为 2026 届高三学子制作的 2026 年高考实时倒计时与趣味心愿祝福互动页面：内置精确到秒的高考倒计时器、飘落励志寄语弹幕与心仪目标大学 100% 录取祝福彩蛋，愿大家六月金榜题名如愿以偿。 (2025-08-20)
+- [和大家聊聊如果遇到这种情况，你会怎么做呢QWQ](https://blog.noah0932.top/posts/about-yellophotos-China-police/): 日常冲浪随笔：记录在 QQ 频道看到一则网络热议截图后特地下载微博客户端并通过 AI 智搜求证时间线的经过，发现原是 2023 年的旧闻动态，顺便和大家聊聊理性吃瓜与求证信息源的看法。 (2025-08-18)
+
+## 分类：教程
+
+- [Linux 下如何系统优化 Chrome：兼顾省内存、低功耗与流畅度](https://blog.noah0932.top/posts/Chrome-Linux-Optimization-Guide/): 基于 Intel 12 代标压 + Iris Xe 核显 + 2.8K OLED 的 Linux 笔记本调优记录：避开常见的“负优化”启动参数，正确开启原生内存/节能双开关与 Intel iHD VA-API 视频硬解，兼顾省内存、低功耗与日常流畅度。 (2026-12-20)
+- [告别第三方公共 CDN 故障：给 Hexo 打造构建期静态资源全量本地化与 CI 审计流水线](https://blog.noah0932.top/posts/Hexo-Zero-External-CDN-Pipeline/): 针对公共 CDN 抽风导致博客首屏瘫痪的痛点，从零设计一套哨兵域名映射、CSS 依赖递归重写、Hexo 内存缓存过滤与构建产物零外链 CI 门禁流水线，顺带把 db.json 从 131MB 压到 886KB。 (2026-11-26)
+- [一文教你如何申请免费版的阿里企业邮箱](https://blog.noah0932.top/2026/07/15/%E4%B8%80%E6%96%87%E6%95%99%E4%BD%A0%E5%A6%82%E4%BD%95%E7%94%B3%E8%AF%B7%E5%85%8D%E8%B4%B9%E7%89%88%E7%9A%84%E9%98%BF%E9%87%8C%E4%BC%81%E4%B8%9A%E9%82%AE%E7%AE%B1/): 详细图解如何绕过隐藏入口免费申请开通阿里云企业邮箱（免费版）：只需实名阿里云账号与自有域名即可 0 元绑定开通专属域名后缀邮箱，附 0 元账单异常处理、DNS MX 解析配置与域名更换完整指南。 (2026-07-15)
+- [Halo-Hao一键配置（直接导入就行）](https://blog.noah0932.top/posts/halo-hao-Settings/): 针对 Halo 博客系统热门 Hao 主题后台设置繁琐复杂的问题，分享一份踩坑调优完成的 Halo-Hao 主题 JSON 配置文件，只需在 Halo 控制台主题管理页一键导入即可快速复刻清爽美观的博客外观。 (2025-08-20)
+- [教你一键白嫖vercel部署umami监控系统](https://blog.noah0932.top/posts/vercel-umami/): 零成本自建隐私友好的开源网站流量监控系统：图文详解利用 Vercel 部署 Umami 网站统计分析平台的全流程，涵盖 Fork 官方仓库、创建 Vercel Storage Postgres 数据库、配置环境变量及绑定自定义域名。 (2025-08-16)
+- [3 分钟实现手机_平板_电脑操控 Windows 云电脑（服务器）](https://blog.noah0932.top/posts/windowsapp/): 手把手教你使用微软官方新版 Windows App 替代已下架的旧版 RD 客户端，在 Android 手机、iPad 平板与电脑上 3 分钟配置 RDP 远程桌面连接 Windows 云服务器，并附剪贴板同步、闪退修复与动态分辨率避坑指南。 (2025-06-01)
+
+## 分类：云服务
+
+- [基于阿里云 ESA 边缘函数自研友链朋友圈聚合器：并发控制、实体解码与前端 XSS 沙箱实践](https://blog.noah0932.top/posts/Aliyun-ESA-Edge-RSS-Aggregator/): 抛弃笨重的后端爬虫与数据库，利用阿里云 ESA 边缘函数按需聚合友链 RSS/Atom 订阅源：详解边缘子请求预算控制、故障隔离、HTML 实体安全解码，以及基于 DOMParser 白名单的前端 XSS 沙箱与多级缓存设计。 (2026-11-20)
+- [Edgeone国内版开始发Free套餐啦！](https://blog.noah0932.top/posts/free-more-Edgeone-plan/): 腾讯云 EdgeOne 国内站开放多渠道免费 CDN 套餐领取汇总！无需护照海外实名即可直接使用中国大陆加速节点与 EdgeOne Pages，附宝塔联名及周年活动 4 个免费套餐直达链接，并与阿里云 ESA 免费版对比。 (2026-07-19)
+- [常用DNS解析对比](https://blog.noah0932.top/posts/China-DNS/): 横向实测国内与海外主流免费域名 DNS 解析服务商表现：对比阿里云云解析 DNS、腾讯云 DNSPod、Cloudflare DNS、华为云 DNS、OneDNS 与 114DNS 的解析延迟、海外节点覆盖与分线路解析能力。 (2025-08-25)
+- [Tencent EdgeOne和Aliyun ESA限速加强了](https://blog.noah0932.top/posts/EdgeOne-Aliyun-ESA-Network/): 实测使用腾讯云 EdgeOne 与阿里云 ESA（包括 CDN 加速节点与边缘函数）反向代理加速 GitHub 大文件下载的真实限速表现：对比 Cloudflare Workers 直连 15MB/s 与国内边缘节点限速差异。 (2025-08-25)
+- [腾讯EdgeOne回源网段](https://blog.noah0932.top/posts/EdgeOne-Network/): 完整汇总整理腾讯云 EdgeOne 边缘安全加速平台官方回源 IPv4 与 IPv6 CIDR 网段列表，方便站长在源站服务器防火墙（iptables、ufw、安全组）及 Nginx real_ip 中精准配置回源白名单，防止源站真实 IP 暴露被绕过攻击。 (2025-08-21)
+- [阿里云ESA免费基础版套餐上线啦！](https://blog.noah0932.top/posts/free-aliyun-ESA/): 阿里云边缘安全加速（阿里云 ESA）免费基础版套餐上线实测与领取分享：每月提供 50GB 免费加速流量，第一时间将 Halo 独立博客接入阿里云 ESA 节点并使用 ITDOG 测试全国访问延迟与加速表现。 (2025-08-20)
+
+## 分类：项目
+
+- [深入拆解 HyperConnect Linux 守护进程：用 Rust 实现 mDNS 发现、ECDH 握手与 KCP 可靠传输](https://blog.noah0932.top/posts/HyperConnect-Rust-Protocol-Deep-Dive/): 深入复盘小米互联 Linux 兼容层守护进程（continuity-runtime-linux）的底层实现：多网卡虚拟网桥下的 mDNS 组播过滤、P-256 ECDH + HKDF 信道协商，以及基于 Tokio 的 KCP 低延迟传输状态机调优。 (2026-12-02)
+- [我把小米互联服务（HyperConnect）移植到了Linux！](https://blog.noah0932.top/posts/HyperConnect-Linux/): 用 Rust 从零重写底层守护进程，将小米澎湃互联服务（HyperConnect）完整移植到 Linux 桌面！原生支持小米互传双向文件收发、跨设备剪贴板、妙享桌面多应用独立窗口与无线 ADB 配对，支持 APT、DNF、Pacman 与 AppImage 一键安装。 (2026-12-01)
+- [利用CouldFlare Worker免费打造一个海外服务加速器](https://blog.noah0932.top/posts/CouldFlare-Worker-nginx/): 零服务器成本利用 Cloudflare Workers、阿里云 ESA 边缘函数与腾讯云 EdgeOne 边缘函数搭建轻量级 HTTPS 请求反向代理与海外服务加速器：附三平台完整部署源码、CORS 跨域配置及大文件下载限速对比。 (2025-08-27)
+- [个人主页项目更新啦，快来看看吧！](https://blog.noah0932.top/posts/Personal-Homepage-Update/): 开源个人主页项目 Noah-zero 重构更新：全面梳理目录结构并将站长资料、社交链接与文案抽离至独立配置文件，无需修改业务源码即可开箱定制，支持一键免费部署至 EdgeOne Pages、Vercel 与 Cloudflare Pages。 (2025-08-20)
+- [最近搞了一个开源的个人主页，欢迎各位来看看AWA](https://blog.noah0932.top/posts/Personal-Homepage/): 发布自研轻量级开源响应式个人主页模板 Noah-zero（GitHub 开源可免费商用定制）：采用简洁现代的卡片式视觉布局集中展示个人简介、社交入口与作品导航，欢迎独立开发者 Star、提 Issue 或参与 PR 贡献。 (2025-08-18)
+
+## 分类：技术笔记
+
+- [高并发 AI 网关实战：Next.js 与流式 SSE 代理中的首字延迟优化、背压控制与多上游熔断](https://blog.noah0932.top/posts/AI-Gateway-SSE-Backpressure-Failover/): 结合自建 AI 站点的网关实践，拆解 LLM 流式 SSE 代理中的 UTF-8 分片边界、Web Streams 背压传导、TTFT 首字超时与总超时解耦、客户端断连止损及多上游熔断切换。 (2026-12-04)
+- [Deepseek使用小记 (deepseek-v4-Pro) 2026.05](https://blog.noah0932.top/posts/deepseek-v4-pro-Usage-Notes/): 深度实测国产开源大模型 DeepSeek-V4 Pro 在 OpenCode 与 OpenClaw 中的真实编码表现：横向对比 Claude、Gemini 与 GPT 在老项目重构、前端审美、指令遵从度及 Token 性价比上的优劣。 (2026-05-16)
+- [今天在使用hexo时出现的突发状况（无法进行Git推送）](https://blog.noah0932.top/posts/Hexo-Git-error/): 排查修复 Hexo 博客执行 hexo deploy 无法通过 Git 推送至 GitHub 的连接超时故障：通过在 .ssh/config 中将 ssh.github.com 切换至 443 端口并配合系统 hosts 域名映射快速恢复部署。 (2025-08-27)
+- [Hello World](https://blog.noah0932.top/posts/hello-world/): NoahのBlog 建站首篇纪念文档与 Hexo 静态博客快速上手命令速查：涵盖 hexo new 新建文章、hexo server 本地预览调试、hexo generate 构建静态产物与 hexo deploy 一键部署。 (2025-08-20)
+
+## 分类：资源分享
+
+- [【教育邮箱(非edu.kg，edu.pl等）】希腊诺亚学院正式开学啦！欢迎各位前来报名！](https://blog.noah0932.top/posts/edu-mail/): 公益开放希腊诺亚学院专属 edu.gr 高权重教育邮箱报名申请（非烂大街的 edu.kg 或 edu.pl 后缀）！基于 CloudMail 搭建，滥用率极低，实测支持 GitHub 学生包、AWS 与 Voxi 等多项学生教育认证。 (2025-11-09)
+- [Bing每日一图](https://blog.noah0932.top/posts/Bing-daily-image/): 精选必应 Bing 每日一图高清桌面壁纸本地化收藏展示：定格全球自然风光、人文建筑与摄影美学瞬间，非常适合作为电脑超清桌面背景、个人主页首屏视觉素材或独立博客文章封面配图灵感参考。 (2025-08-22)
+- [Typora的最后一个免费版本下载](https://blog.noah0932.top/posts/Typora-free/): 分享经典所见即所得 Markdown 编辑器 Typora 最后一个无内置过期限制的免费正式版本（v0.9.96 Windows 64 位安装包 GitHub 转存直链），支持实时渲染且核心写作体验与付费新版几乎无异。 (2025-08-22)
+
+## 分类：科技资讯
+
+- [报！微软调整主动防护计划（MAPP）规则](https://blog.noah0932.top/posts/Microsoft-Update-MAPP/): 网络安全资讯速递：微软正式调整主动防护计划（MAPP）漏洞共享规则，限制部分国内信息安全厂商提前获取高危漏洞预警与概念验证代码（PoC）的权限，改为仅在补丁发布当日提供基础书面描述。 (2025-08-25)
+- [PayPal与微信，印度UPI，Mercado Pago等巨头合作，打造首个全球钱包联盟](https://blog.noah0932.top/posts/paypal-world/): 聚焦 PayPal 推出的首个全球数字钱包互联平台 PayPal World：携手腾讯财付通 Tenpay Global（微信支付）、印度 UPI、Venmo 与拉美 Mercado Pago，覆盖超 20 亿用户实现免换汇跨境支付。 (2025-08-20)
+
+## 独立页面与站点政策
+
+- [相册](https://blog.noah0932.top/album/): NoahのBlog 摄影相册集总览：以高清瀑布流画廊定格学生时代的青春印记、旅途晚霞风景与日常生活抓拍影像，用镜头留存值得反复回味的温暖光影记忆。
+- [追番页](https://blog.noah0932.top/bangumis/): NoahのBlog 追番与影视片单记录：整理近期观看与准备补完的动画番剧和院线电影私藏清单，涵盖《疯狂动物城 2》《流浪地球》系列与《JOJO 的奇妙冒险》等作品短评及观后感直达链接。
+- [Cookies](https://blog.noah0932.top/cookies/): NoahのBlog（blog.noah0932.top）Cookies 与浏览器本地存储说明：详述本站如何使用 localStorage 保存深浅色主题模式、简繁阅读偏好、友链动态缓存与评论状态，承诺零跨站广告追踪 Cookie。
+- [版权协议](https://blog.noah0932.top/copyright/): NoahのBlog（blog.noah0932.top）版权声明与内容许可协议：本站由 Noah 创作的原创技术文章默认采用 CC BY-NC-SA 4.0 知识共享协议发布，详述非商业转载署名规范、开源代码授权与侵权处理流程。
+- [我的日常](https://blog.noah0932.top/dailyPhoto/): NoahのBlog 我的日常相册专栏：分类存放日常学习和开发之余的生活随手拍、校园街景片段与趣味瞬间影像档案，记录平凡日子里真实鲜活的生活气息。
+- [我的装备](https://blog.noah0932.top/equipment/): Noah 的主力数码装备与生产力好物清单：分享日常系统开发、全栈编程与通勤出行使用的 MacBook Pro M1 Max、iPad、iPhone 12 mini、AirPods 3、Apple Watch 及双肩包真实长期体验。
+- [闲言碎语](https://blog.noah0932.top/essay/): NoahのBlog 闲言碎语与即刻短文时间流：随时记录博客前端魔改细节、React 与前端渲染踩坑灵感、开发调试日常碎片、音乐番剧推荐以及生活里的有趣瞬间。
+- [友链文章](https://blog.noah0932.top/fcircle/): NoahのBlog 友链文章聚合页：基于阿里云 ESA 边缘函数无状态抓取与前端安全沙箱渲染，定时同步友链伙伴博客的 RSS 与 Atom 订阅源摘要，轻松发现更多跨领域技术教程与独立思考。
+- [朋友圈](https://blog.noah0932.top/friends/): NoahのBlog 朋友圈动态流：实时汇聚友链独立博主的最新博文更新、技术实战笔记与生活随笔动态，无需逐站翻阅即可一站式追踪中文独立博客圈的新鲜创作与深度好文。
+- [音乐馆](https://blog.noah0932.top/music/): NoahのBlog 在线音乐馆：基于 MetingJS 与 APlayer 打造的沉浸式博客歌单播放空间，精选常听的华语流行、民谣与 Hiphop 曲目，支持歌词同步滚动与随机单曲漫游，陪你在阅读与编码时放松片刻。
+- [隐私协议](https://blog.noah0932.top/privacy/): NoahのBlog（blog.noah0932.top）隐私权与数据保护政策：详细说明本站自建 Umami 匿名访问统计、Waline 评论互动、友链申请信息的数据收集范围、HTTPS 安全保障机制与访客数据删除权利。
+- [世界各地夕阳与风景](https://blog.noah0932.top/wordScenery/): NoahのBlog 夕阳风景与学生时代纪念相册：采用自适应画廊呈现晚霞落日、城市天际线与学生时代难忘时光的摄影集锦，以此珍藏那段青涩而充满热爱的岁月光影。

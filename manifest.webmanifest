@@ -1,0 +1,45 @@
+{
+  "name": "NoahのBlog - 万物有灵且美，愿你我皆有光",
+  "short_name": "NoahのBlog",
+  "description": "NoahのBlog：专注阿里云 ESA、腾讯云 EdgeOne、Cloudflare Workers、CDN 与 DNS 架构、Linux 与 Rust 系统开发、高并发 AI 网关、Hexo 工程化与服务器运维实战的技术博客。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "id": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f7f9fe",
+  "theme_color": "#425AEF",
+  "categories": [
+    "technology",
+    "education",
+    "developer",
+    "blog"
+  ],
+  "icons": [
+    {
+      "src": "/assets/images/181f27c2864d-bitbug_favicon.ico",
+      "sizes": "32x32",
+      "type": "image/x-icon"
+    },
+    {
+      "src": "/assets/images/98bcd641ed07-avatar-1.png",
+      "sizes": "204x204",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/images/6e0ebc94d913-logo-1.png",
+      "sizes": "409x409",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/images/306095dd6429-avatar.png",
+      "sizes": "1440x1440",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

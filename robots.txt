@@ -1,5 +1,36 @@
+# NoahのBlog - Robots Exclusion & AI/GEO Discovery Policy
+# https://blog.noah0932.top/
+
+# Major Search Engine Crawlers
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Baiduspider
+User-agent: Bytespider
+Allow: /
+Disallow: /api/
+Disallow: /big/
+Disallow: /air-conditioner/
+
+# AI Search & GEO Citation Crawlers
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+Disallow: /big/
+Disallow: /air-conditioner/
+
+# Default Rule for All Other Crawlers
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /big/
+Disallow: /air-conditioner/
 
 Sitemap: https://blog.noah0932.top/sitemap.xml
+Sitemap: https://blog.noah0932.top/baidusitemap.xml
