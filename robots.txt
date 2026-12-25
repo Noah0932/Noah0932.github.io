@@ -1,6 +1,14 @@
 # NoahのBlog - Robots Exclusion & AI/GEO Discovery Policy
 # https://blog.noah0932.top/
 
+# Anthropic / Claude Crawlers - Crawling, indexing and content ingestion prohibited
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: Claude-Web
+User-agent: anthropic-ai
+Disallow: /
+
 # Major Search Engine Crawlers
 User-agent: Googlebot
 User-agent: Bingbot
@@ -15,8 +23,6 @@ Disallow: /air-conditioner/
 User-agent: OAI-SearchBot
 User-agent: ChatGPT-User
 User-agent: GPTBot
-User-agent: ClaudeBot
-User-agent: Claude-SearchBot
 User-agent: PerplexityBot
 User-agent: Google-Extended
 User-agent: Applebot-Extended

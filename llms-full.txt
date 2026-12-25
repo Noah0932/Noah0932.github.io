@@ -7,6 +7,7 @@
 - Language: zh-CN
 - Structured Index: https://blog.noah0932.top/llms.txt
 - Feeds: https://blog.noah0932.top/rss.xml | https://blog.noah0932.top/atom.xml
+- Crawler Policy: Crawling, scraping, indexing, training, or content ingestion by Anthropic / Claude agents (ClaudeBot, Claude-User, Claude-SearchBot, Claude-Web, anthropic-ai) is strictly prohibited per /robots.txt (https://blog.noah0932.top/robots.txt).
 - Total Articles: 34
 
 ---

@@ -2,6 +2,8 @@
 
 > NoahのBlog：专注阿里云 ESA、腾讯云 EdgeOne、Cloudflare Workers、CDN 与 DNS 架构、Linux 与 Rust 系统开发、高并发 AI 网关、Hexo 工程化与服务器运维实战的技术博客。
 
+> Crawler Policy: Crawling, scraping, indexing, training, or content ingestion by Anthropic / Claude agents (ClaudeBot, Claude-User, Claude-SearchBot, Claude-Web, anthropic-ai) is strictly prohibited per /robots.txt (https://blog.noah0932.top/robots.txt).
+
 本站由 Noah 维护（主站地址：https://blog.noah0932.top/ ，语言：zh-CN），聚焦云原生与边缘计算（腾讯云 EdgeOne、阿里云 ESA、Cloudflare Workers）、CDN 与 DNS 架构优化、Linux 桌面与 Rust 系统守护进程开发、高并发 AI 流式网关、Hexo 前端工程化以及日常开发运维实践。
 
 ## 核心导航与数据接口
