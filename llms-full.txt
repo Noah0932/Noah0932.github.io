@@ -8,7 +8,162 @@
 - Structured Index: https://blog.noah0932.top/llms.txt
 - Feeds: https://blog.noah0932.top/rss.xml | https://blog.noah0932.top/atom.xml
 - Crawler Policy: Crawling, scraping, indexing, training, or content ingestion by Anthropic / Claude agents (ClaudeBot, Claude-User, Claude-SearchBot, Claude-Web, anthropic-ai) is strictly prohibited per /robots.txt (https://blog.noah0932.top/robots.txt).
-- Total Articles: 34
+- Total Articles: 35
+
+---
+
+## 十二月刊 · 我的 2026
+
+- Title: 十二月刊 · 我的 2026
+- URL: https://blog.noah0932.top/posts/monthly-2026-12/
+- Author: Noah
+- Published: 2026-12-27
+- Updated: 2026-12-28
+- Categories: 生活日常
+- Tags: Linux, 年度总结, 月刊, 随笔感悟
+- Summary: 今年第 10 篇博客，也是今年第一篇日常。翻了翻相册，补一下在安徽上学、去杭州逛 AdventureX 和后来在上海的日常。
+
+各位好鸭，好久没发日常了 qwq
+
+刚刚看了下，上一次往「生活日常」这个分类里发东西，居然还是去年 12 月 14 号。
+
+那天下午我一连发了 4 篇。今年加上这篇，一共才 10 篇。
+
+好吧，点开最后那篇看了眼，正文就一句话配一张图。
+
+按我以前这个发法，光这几天整理出来的照片就够我更到明年了......
+
+<a href="/assets/monthly-2026-12/index.html" id="issue-replay" target="_blank" rel="noopener">重看年度手记 ↗</a>
+
+## 还在学校的时候
+
+不知道各位还记不记得我去年搞的那个高考倒计时，填个学校进去，录取概率永远都是 100% 的那个。
+
+刚发现当时起的标题还挺有意思的
+
+[马上2026年高考要来了，各位加油鸭！qwq](/posts/gaokao/)
+
+发布于 2025 年 8 月 20 日。
+
+离高考还有 291 天，我就已经在说“马上”了......
+
+下面这两张是 6 月 6 号早上在安徽的学校里拍的，第二天就高考了。
+
+![06:58:16 · 楼顶的太阳](/assets/monthly-2026-12/school.webp)
+
+![06:58:17 · 彩色方格](/assets/images/album/f84d8ff039b2-20260606-school.webp)
+
+去年这个时候我还在这儿[吐槽通用技术和信息技术的试卷](/posts/bengbuzhule-tongyongjishu&xinxijishukaoshi/)，给那篇文章打的标签是「校园日常」。
+
+今年往博客上传学校的照片，选的相册叫[「学生时代」](/wordScenery/)。
+
+> 以此...纪念我那段小有遗憾的难忘时光
+
+## 杭州
+
+7 月 19 号跑去杭州逛了下 AdventureX，24 号回的安徽。
+
+这次在小米云相册里搜了下杭州，光这几天的照片和视频就翻出来 287 个。博客里倒是一次都没提过。
+
+![车窗外的小山](/assets/images/album/70bfd520837f-20260719-daily.webp)
+
+![换乘 19 号线](/assets/images/album/e54ac3efa78f-20260719-daily.webp)
+
+![雨后的石板路](/assets/images/album/46cc5a6a1b73-20260721-daily.webp)
+
+7 月 22 号，AdventureX 会场门口。
+
+![杭州 AdventureX 会场入口，水面倒映着招牌和门口的人](/assets/images/album/321df7278c0d-20260722-daily.webp)
+
+我的胸牌长这样，左下角写的是「旅人」。
+
+![AdventureX 的「旅人」胸牌](/assets/images/album/69088388b227-20260723-daily.webp)
+
+![杭州东站](/assets/images/album/c7949856b3e0-20260724-daily.webp)
+
+顺带一提，19 号到杭州的当天我其实更了篇博客，写的是[怎么领 EdgeOne 的免费套餐](/posts/free-more-Edgeone-plan/)。
+
+## 上海
+
+8 月底的时候我已经在上海了。
+
+整理相册的时候我还说，9 月份之前拍的都算在学校的。结果分完一看，杭州、上海的照片也全混进去了......
+
+![8 月 30 日 · 夜里的走廊](/assets/images/album/268cbb3e0238-20260830-daily.webp)
+
+![8 月 31 日 · 柳荫下的小路](/assets/images/album/2a7c44a651fc-20260831-daily.webp)
+
+8 月 30 号晚上和 31 号中午。那几天拍照还开着小米那个“前程似锦，未来可期”的水印。
+
+下面是 10 月份去外滩拍的，其余的丢[相册](/dailyPhoto/)里了。
+
+![17:57 · 隔江望去](/assets/images/album/eab83c0dfdba-20261011-daily.webp)
+
+![18:18 · 外滩](/assets/images/album/67ae76802589-20261011-daily.webp)
+
+## 又到捡树叶的时候了
+
+去年 11 月写过一篇[关于捡树叶的随笔](/posts/Pick-up-a-fallen-autumn-leaf/)，里面有这么几句
+
+> 数年前以腊梅、金桂叶为主
+
+> 几年前以竹叶、银杏为主
+
+> 现在换了个校园，是以法国梧桐为主
+
+当时写的「现在」就是上面那所学校。
+
+其实也就过了一年。
+
+![15:38 · 林间的光](/assets/images/album/0620f60ef1f7-20261125-daily.webp)
+
+![16:09 · 红叶](/assets/images/album/def5dafad433-20261125-daily.webp)
+
+![16:44 · 长椅](/assets/images/album/34cc657ce394-20261125-daily.webp)
+
+今年的，11 月 25 号。
+
+## 今年都折腾了些啥
+
+5 月份测 DeepSeek 的时候，把我那个 MC 模组、个人主页还有这个博客都丢给它改了一遍。三个项目无一幸免......
+
+刚又看了下[当时的吐槽](/posts/deepseek-v4-pro-Usage-Notes/)，里面有这么一句
+
+> 而且由于爱偷懒，你过一会就要 go work 一下...
+
+过了半年，我又让 AI 来改这个博客了。
+
+7 月份给域名[搞了个邮箱](/2026/07/15/一文教你如何申请免费版的阿里企业邮箱/)，11 月份又把[友链朋友圈](/fcircle/)重新搞了一遍。现在加友链只用改一个地方了，之前两边都得改。
+
+还有个我自己一直想用的东西，12 月初总算给搞出来了。
+
+![Linux 桌面上同时打开的手机相册、便签和手机镜像](/assets/images/hyperconnect-mirrored-windows.jpg)
+
+[Linux 版的小米互联](/posts/HyperConnect-Linux/)。我平时主力系统就是 Linux，手机用的又是小米，之前看 Windows 那边能直接在电脑上开手机里的应用，眼馋了好久 T T
+
+上图的相册、便签都是手机上的，可以单独开个窗口。各位有用 Linux 的可以拿去玩玩，碰到啥问题了也欢迎提个 Issue。
+
+## 最后再放几张
+
+![夜宵](/assets/images/album/e5c4170c3d55-20261222-daily.webp)
+
+![平安夜的小企鹅](/assets/images/album/1c40a3ef5bd1-20261224-daily.webp)
+
+![圣诞节的蛋糕](/assets/images/album/7913d126cb22-20261225-daily.webp)
+
+22 号晚上十点半吃的饺子、平安夜的企鹅以及圣诞节的蛋糕。
+
+写了半天，十二月的日常就这一行......
+
+明年还是看到啥就发啥吧，哪怕就一句话配张图。
+
+提前祝各位新年快乐鸭！
+
+Noah
+
+2026.12.27
+
+P.S. [送明信片的活动](/posts/postcard-v1/)还在，长期有效哦 AWA
 
 ---
 
@@ -18,7 +173,7 @@
 - URL: https://blog.noah0932.top/posts/Chrome-Linux-Optimization-Guide/
 - Author: Noah
 - Published: 2026-12-20
-- Updated: 2026-12-25
+- Updated: 2026-12-28
 - Categories: 教程
 - Tags: 教程, 软件工具, Linux, 性能优化
 - Summary: 基于 Intel 12 代标压 + Iris Xe 核显 + 2.8K OLED 的 Linux 笔记本调优记录：避开常见的“负优化”启动参数，正确开启原生内存/节能双开关与 Intel iHD VA-API 视频硬解，兼顾省内存、低功耗与日常流畅度。
@@ -194,7 +349,7 @@ update-desktop-database ~/.local/share/applications
 - URL: https://blog.noah0932.top/posts/AI-Gateway-SSE-Backpressure-Failover/
 - Author: Noah
 - Published: 2026-12-04
-- Updated: 2026-12-25
+- Updated: 2026-12-28
 - Categories: 技术笔记
 - Tags: 网络协议, AI, 性能优化, 边缘计算, Next.js, 架构
 - Summary: 结合自建 AI 站点的网关实践，拆解 LLM 流式 SSE 代理中的 UTF-8 分片边界、Web Streams 背压传导、TTFT 首字超时与总超时解耦、客户端断连止损及多上游熔断切换。
@@ -512,7 +667,7 @@ export class UpstreamCircuitPool {
 - URL: https://blog.noah0932.top/posts/HyperConnect-Rust-Protocol-Deep-Dive/
 - Author: Noah
 - Published: 2026-12-02
-- Updated: 2026-12-25
+- Updated: 2026-12-28
 - Categories: 项目
 - Tags: 网络协议, Linux, 性能优化, 项目, Rust, 架构
 - Summary: 深入复盘小米互联 Linux 兼容层守护进程（continuity-runtime-linux）的底层实现：多网卡虚拟网桥下的 mDNS 组播过滤、P-256 ECDH + HKDF 信道协商，以及基于 Tokio 的 KCP 低延迟传输状态机调优。
@@ -812,7 +967,7 @@ pub async fn run_kcp_session(
 - URL: https://blog.noah0932.top/posts/HyperConnect-Linux/
 - Author: Noah
 - Published: 2026-12-01
-- Updated: 2026-12-25
+- Updated: 2026-12-28
 - Categories: 项目
 - Tags: 网络协议, 开源项目, Linux, 项目, Rust
 - Summary: 用 Rust 从零重写底层守护进程，将小米澎湃互联服务（HyperConnect）完整移植到 Linux 桌面！原生支持小米互传双向文件收发、跨设备剪贴板、妙享桌面多应用独立窗口与无线 ADB 配对，支持 APT、DNF、Pacman 与 AppImage 一键安装。
@@ -944,7 +1099,7 @@ brew install hyperconnect-ai
 - URL: https://blog.noah0932.top/posts/Hexo-Zero-External-CDN-Pipeline/
 - Author: Noah
 - Published: 2026-11-26
-- Updated: 2026-12-25
+- Updated: 2026-12-28
 - Categories: 教程
 - Tags: 教程, 前端工程化, CDN, 性能优化, Hexo
 - Summary: 针对公共 CDN 抽风导致博客首屏瘫痪的痛点，从零设计一套哨兵域名映射、CSS 依赖递归重写、Hexo 内存缓存过滤与构建产物零外链 CI 门禁流水线，顺带把 db.json 从 131MB 压到 886KB。
@@ -1109,7 +1264,7 @@ ignore:
 - URL: https://blog.noah0932.top/posts/Aliyun-ESA-Edge-RSS-Aggregator/
 - Author: Noah
 - Published: 2026-11-20
-- Updated: 2026-12-25
+- Updated: 2026-12-28
 - Categories: 云服务
 - Tags: 前端工程化, 阿里云ESA, 边缘计算, Hexo, 网络安全
 - Summary: 抛弃笨重的后端爬虫与数据库，利用阿里云 ESA 边缘函数按需聚合友链 RSS/Atom 订阅源：详解边缘子请求预算控制、故障隔离、HTML 实体安全解码，以及基于 DOMParser 白名单的前端 XSS 沙箱与多级缓存设计。
@@ -1307,7 +1462,7 @@ const sanitizeSummaryHtml = (html, baseUrl) => {
 - URL: https://blog.noah0932.top/posts/free-more-Edgeone-plan/
 - Author: Noah
 - Published: 2026-07-19
-- Updated: 2026-12-25
+- Updated: 2026-12-28
 - Categories: 云服务
 - Tags: 资源福利, EdgeOne, 阿里云ESA, CDN
 - Summary: 腾讯云 EdgeOne 国内站开放多渠道免费 CDN 套餐领取汇总！无需护照海外实名即可直接使用中国大陆加速节点与 EdgeOne Pages，附宝塔联名及周年活动 4 个免费套餐直达链接，并与阿里云 ESA 免费版对比。
@@ -1346,7 +1501,7 @@ const sanitizeSummaryHtml = (html, baseUrl) => {
 - URL: https://blog.noah0932.top/2026/07/15/%E4%B8%80%E6%96%87%E6%95%99%E4%BD%A0%E5%A6%82%E4%BD%95%E7%94%B3%E8%AF%B7%E5%85%8D%E8%B4%B9%E7%89%88%E7%9A%84%E9%98%BF%E9%87%8C%E4%BC%81%E4%B8%9A%E9%82%AE%E7%AE%B1/
 - Author: Noah
 - Published: 2026-07-15
-- Updated: 2026-12-25
+- Updated: 2026-12-28
 - Categories: 教程
 - Tags: 教程, 资源福利, 邮箱服务, DNS
 - Summary: 详细图解如何绕过隐藏入口免费申请开通阿里云企业邮箱（免费版）：只需实名阿里云账号与自有域名即可 0 元绑定开通专属域名后缀邮箱，附 0 元账单异常处理、DNS MX 解析配置与域名更换完整指南。
@@ -1481,7 +1636,7 @@ const sanitizeSummaryHtml = (html, baseUrl) => {
 - URL: https://blog.noah0932.top/posts/deepseek-v4-pro-Usage-Notes/
 - Author: Noah
 - Published: 2026-05-16
-- Updated: 2026-12-25
+- Updated: 2026-12-28
 - Categories: 技术笔记
 - Tags: AI, 科技资讯, 前端工程化
 - Summary: 深度实测国产开源大模型 DeepSeek-V4 Pro 在 OpenCode 与 OpenClaw 中的真实编码表现：横向对比 Claude、Gemini 与 GPT 在老项目重构、前端审美、指令遵从度及 Token 性价比上的优劣。
@@ -1522,7 +1677,7 @@ const sanitizeSummaryHtml = (html, baseUrl) => {
 - URL: https://blog.noah0932.top/posts/ICBC&&Jiaotong%20Bank/
 - Author: Noah
 - Published: 2025-12-14
-- Updated: 2026-12-25
+- Updated: 2026-12-28
 - Categories: 生活日常
 - Tags: 生活, 校园日常, 随笔感悟
 - Summary: 线下银行网点办卡日常记录：面对当下严格的个人储蓄卡开户风控审核，成功在办妥中国工商银行储蓄卡之后顺路一并申请开出交通银行个人借记卡，晒出线下柜台业务受理回执单纪念。
@@ -1545,7 +1700,7 @@ const sanitizeSummaryHtml = (html, baseUrl) => {
 - URL: https://blog.noah0932.top/posts/alipay-xhs/
 - Author: Noah
 - Published: 2025-12-14
-- Updated: 2026-12-25
+- Updated: 2026-12-28
 - Categories: 生活日常
 - Tags: 生活, 科技资讯, 校园日常
 - Summary: 日常冲浪趣图随手记：当大量海外用户涌入小红书引发跨文化友好互动热潮时，支付宝生活圈社区也紧跟热点玩起了“海的那边是什么”的经典动漫名梗，用一张截图记录这一有趣的中文互联网名场面。
@@ -1566,7 +1721,7 @@ const sanitizeSummaryHtml = (html, baseUrl) => {
 - URL: https://blog.noah0932.top/posts/Zootropolis%202/
 - Author: Noah
 - Published: 2025-12-14
-- Updated: 2026-12-25
+- Updated: 2026-12-28
 - Categories: 生活日常
 - Tags: 生活, 校园日常, 随笔感悟
 - Summary: 《疯狂动物城 2》（Zootopia 2）院线观影随笔感想：被台词“也许我们并不需要证明什么”深深触动，聊聊放下世俗眼光与专注做好自己的感悟，顺带吐槽影片中频繁出镜的 Google 与 YouTube 彩蛋。
@@ -1600,7 +1755,7 @@ P.S.:话说迪士尼为啥要给Google打广告
 - URL: https://blog.noah0932.top/posts/bengbuzhule-tongyongjishu&xinxijishukaoshi/
 - Author: Noah
 - Published: 2025-12-14
-- Updated: 2026-12-25
+- Updated: 2026-12-28
 - Categories: 生活日常
 - Tags: 软件工具, 生活, 校园日常
 - Summary: 高中校园日常欢乐吐槽记录：晒出通用技术与信息技术考试复习卷里让人忍俊不禁的神奇题目与抽象选项——从“道德为零”“巨大价值”到试卷里突然乱入的金山毒霸，记录学生时代的快乐碎片。
@@ -1632,7 +1787,7 @@ P.S.:话说迪士尼为啥要给Google打广告
 - URL: https://blog.noah0932.top/posts/Pick-up-a-fallen-autumn-leaf/
 - Author: Noah
 - Published: 2025-11-15
-- Updated: 2026-12-25
+- Updated: 2026-12-28
 - Categories: 生活日常
 - Tags: 生活, 校园日常, 随笔感悟
 - Summary: 深秋校园生活散文随笔：记录多年拾取腊梅、金桂、银杏与法国梧桐落叶夹入厚书压制叶脉书签标本的习惯，在叶片色泽沉淀中感悟时光流转与互联网相遇的奇妙缘分，附校园秋叶标本实拍。
@@ -1682,7 +1837,7 @@ Noah
 - URL: https://blog.noah0932.top/posts/edu-mail/
 - Author: Noah
 - Published: 2025-11-09
-- Updated: 2026-12-25
+- Updated: 2026-12-28
 - Categories: 资源分享
 - Tags: 资源福利, 校园日常, 邮箱服务
 - Summary: 公益开放希腊诺亚学院专属 edu.gr 高权重教育邮箱报名申请（非烂大街的 edu.kg 或 edu.pl 后缀）！基于 CloudMail 搭建，滥用率极低，实测支持 GitHub 学生包、AWS 与 Voxi 等多项学生教育认证。
@@ -1747,7 +1902,7 @@ P.S.:回复别匿名啊，匿名了我咋回复
 - URL: https://blog.noah0932.top/posts/postcard-v1/
 - Author: Noah
 - Published: 2025-08-29
-- Updated: 2026-12-25
+- Updated: 2026-12-28
 - Categories: 生活日常
 - Tags: 资源福利, 生活, 随笔感悟
 - Summary: NoahのBlog 长期有效的手写明信片免费寄送活动：在即时通信飞速流转的数字时代，用钢笔墨迹与邮戳传递慢节奏的真实问候与祝福，展示多款星空、森林与晴空主题精选明信片，欢迎博友留言索取互寄。
@@ -1810,7 +1965,7 @@ P.S.:回复别匿名啊，匿名了我咋回复
 - URL: https://blog.noah0932.top/posts/Hexo-Git-error/
 - Author: Noah
 - Published: 2025-08-27
-- Updated: 2026-12-25
+- Updated: 2026-12-28
 - Categories: 技术笔记
 - Tags: 教程, 建站运维, Hexo, DNS
 - Summary: 排查修复 Hexo 博客执行 hexo deploy 无法通过 Git 推送至 GitHub 的连接超时故障：通过在 .ssh/config 中将 ssh.github.com 切换至 443 端口并配合系统 hosts 域名映射快速恢复部署。
@@ -1876,7 +2031,7 @@ Port 443
 - URL: https://blog.noah0932.top/posts/CouldFlare-Worker-nginx/
 - Author: Noah
 - Published: 2025-08-27
-- Updated: 2026-12-25
+- Updated: 2026-12-28
 - Categories: 项目
 - Tags: EdgeOne, 阿里云ESA, Cloudflare, 边缘计算, 项目
 - Summary: 零服务器成本利用 Cloudflare Workers、阿里云 ESA 边缘函数与腾讯云 EdgeOne 边缘函数搭建轻量级 HTTPS 请求反向代理与海外服务加速器：附三平台完整部署源码、CORS 跨域配置及大文件下载限速对比。
@@ -2628,7 +2783,7 @@ https://cnmnmsl.baby/https://example.com/api/data
 - URL: https://blog.noah0932.top/posts/Microsoft-Update-MAPP/
 - Author: Noah
 - Published: 2025-08-25
-- Updated: 2026-12-25
+- Updated: 2026-12-28
 - Categories: 科技资讯
 - Tags: 软件工具, 科技资讯, 网络安全
 - Summary: 网络安全资讯速递：微软正式调整主动防护计划（MAPP）漏洞共享规则，限制部分国内信息安全厂商提前获取高危漏洞预警与概念验证代码（PoC）的权限，改为仅在补丁发布当日提供基础书面描述。
@@ -2655,7 +2810,7 @@ MAPP根据调整后的计划，微软将不再提前向中国厂商提供<u>PoC<
 - URL: https://blog.noah0932.top/posts/China-DNS/
 - Author: Noah
 - Published: 2025-08-25
-- Updated: 2026-12-25
+- Updated: 2026-12-28
 - Categories: 云服务
 - Tags: 建站运维, CDN, Cloudflare, DNS
 - Summary: 横向实测国内与海外主流免费域名 DNS 解析服务商表现：对比阿里云云解析 DNS、腾讯云 DNSPod、Cloudflare DNS、华为云 DNS、OneDNS 与 114DNS 的解析延迟、海外节点覆盖与分线路解析能力。
@@ -2717,7 +2872,7 @@ CouldFlare：提供免费的CDN加速服务
 - URL: https://blog.noah0932.top/posts/EdgeOne-Aliyun-ESA-Network/
 - Author: Noah
 - Published: 2025-08-25
-- Updated: 2026-12-25
+- Updated: 2026-12-28
 - Categories: 云服务
 - Tags: EdgeOne, 阿里云ESA, CDN, Cloudflare, 边缘计算
 - Summary: 实测使用腾讯云 EdgeOne 与阿里云 ESA（包括 CDN 加速节点与边缘函数）反向代理加速 GitHub 大文件下载的真实限速表现：对比 Cloudflare Workers 直连 15MB/s 与国内边缘节点限速差异。
@@ -2775,7 +2930,7 @@ emmmmmmmm
 - URL: https://blog.noah0932.top/posts/Bing-daily-image/
 - Author: Noah
 - Published: 2025-08-22
-- Updated: 2026-12-25
+- Updated: 2026-12-28
 - Categories: 资源分享
 - Tags: 软件工具, 资源福利, 生活
 - Summary: 精选必应 Bing 每日一图高清桌面壁纸本地化收藏展示：定格全球自然风光、人文建筑与摄影美学瞬间，非常适合作为电脑超清桌面背景、个人主页首屏视觉素材或独立博客文章封面配图灵感参考。
@@ -2796,7 +2951,7 @@ emmmmmmmm
 - URL: https://blog.noah0932.top/posts/Typora-free/
 - Author: Noah
 - Published: 2025-08-22
-- Updated: 2026-12-25
+- Updated: 2026-12-28
 - Categories: 资源分享
 - Tags: 软件工具, 资源福利, 开源项目
 - Summary: 分享经典所见即所得 Markdown 编辑器 Typora 最后一个无内置过期限制的免费正式版本（v0.9.96 Windows 64 位安装包 GitHub 转存直链），支持实时渲染且核心写作体验与付费新版几乎无异。
@@ -2828,7 +2983,7 @@ emmmmmmmm
 - URL: https://blog.noah0932.top/posts/EdgeOne-Network/
 - Author: Noah
 - Published: 2025-08-21
-- Updated: 2026-12-25
+- Updated: 2026-12-28
 - Categories: 云服务
 - Tags: 建站运维, 网络协议, EdgeOne, CDN, 网络安全
 - Summary: 完整汇总整理腾讯云 EdgeOne 边缘安全加速平台官方回源 IPv4 与 IPv6 CIDR 网段列表，方便站长在源站服务器防火墙（iptables、ufw、安全组）及 Nginx real_ip 中精准配置回源白名单，防止源站真实 IP 暴露被绕过攻击。
@@ -2856,7 +3011,7 @@ IPV6:
 - URL: https://blog.noah0932.top/posts/halo-hao-Settings/
 - Author: Noah
 - Published: 2025-08-20
-- Updated: 2026-12-25
+- Updated: 2026-12-28
 - Categories: 教程
 - Tags: 教程, 建站运维, 开源项目
 - Summary: 针对 Halo 博客系统热门 Hao 主题后台设置繁琐复杂的问题，分享一份踩坑调优完成的 Halo-Hao 主题 JSON 配置文件，只需在 Halo 控制台主题管理页一键导入即可快速复刻清爽美观的博客外观。
@@ -2909,7 +3064,7 @@ awa，是不是很不错？(因为坑我都踩过一遍了..........
 - URL: https://blog.noah0932.top/posts/paypal-world/
 - Author: Noah
 - Published: 2025-08-20
-- Updated: 2026-12-25
+- Updated: 2026-12-28
 - Categories: 科技资讯
 - Tags: 网络协议, 生活, 科技资讯
 - Summary: 聚焦 PayPal 推出的首个全球数字钱包互联平台 PayPal World：携手腾讯财付通 Tenpay Global（微信支付）、印度 UPI、Venmo 与拉美 Mercado Pago，覆盖超 20 亿用户实现免换汇跨境支付。
@@ -2968,7 +3123,7 @@ Paypal World中国站：
 - URL: https://blog.noah0932.top/posts/hello-world/
 - Author: Noah
 - Published: 2025-08-20
-- Updated: 2026-12-25
+- Updated: 2026-12-28
 - Categories: 技术笔记
 - Tags: 教程, 建站运维, Hexo
 - Summary: NoahのBlog 建站首篇纪念文档与 Hexo 静态博客快速上手命令速查：涵盖 hexo new 新建文章、hexo server 本地预览调试、hexo generate 构建静态产物与 hexo deploy 一键部署。
@@ -3023,7 +3178,7 @@ More info: [Deployment](https://hexo.io/docs/one-command-deployment.html)
 - URL: https://blog.noah0932.top/posts/free-aliyun-ESA/
 - Author: Noah
 - Published: 2025-08-20
-- Updated: 2026-12-25
+- Updated: 2026-12-28
 - Categories: 云服务
 - Tags: 教程, 资源福利, EdgeOne, 阿里云ESA, CDN
 - Summary: 阿里云边缘安全加速（阿里云 ESA）免费基础版套餐上线实测与领取分享：每月提供 50GB 免费加速流量，第一时间将 Halo 独立博客接入阿里云 ESA 节点并使用 ITDOG 测试全国访问延迟与加速表现。
@@ -3063,7 +3218,7 @@ More info: [Deployment](https://hexo.io/docs/one-command-deployment.html)
 - URL: https://blog.noah0932.top/posts/gaokao/
 - Author: Noah
 - Published: 2025-08-20
-- Updated: 2026-12-25
+- Updated: 2026-12-28
 - Categories: 生活日常
 - Tags: 生活, 校园日常, 随笔感悟
 - Summary: 专为 2026 届高三学子制作的 2026 年高考实时倒计时与趣味心愿祝福互动页面：内置精确到秒的高考倒计时器、飘落励志寄语弹幕与心仪目标大学 100% 录取祝福彩蛋，愿大家六月金榜题名如愿以偿。
@@ -3093,7 +3248,7 @@ Best wishes!
 - URL: https://blog.noah0932.top/posts/Personal-Homepage-Update/
 - Author: Noah
 - Published: 2025-08-20
-- Updated: 2026-12-25
+- Updated: 2026-12-28
 - Categories: 项目
 - Tags: 建站运维, 前端工程化, 开源项目, 项目
 - Summary: 开源个人主页项目 Noah-zero 重构更新：全面梳理目录结构并将站长资料、社交链接与文案抽离至独立配置文件，无需修改业务源码即可开箱定制，支持一键免费部署至 EdgeOne Pages、Vercel 与 Cloudflare Pages。
@@ -3138,7 +3293,7 @@ Best wishes!
 - URL: https://blog.noah0932.top/posts/Personal-Homepage/
 - Author: Noah
 - Published: 2025-08-18
-- Updated: 2026-12-25
+- Updated: 2026-12-28
 - Categories: 项目
 - Tags: 建站运维, 前端工程化, 开源项目, 项目
 - Summary: 发布自研轻量级开源响应式个人主页模板 Noah-zero（GitHub 开源可免费商用定制）：采用简洁现代的卡片式视觉布局集中展示个人简介、社交入口与作品导航，欢迎独立开发者 Star、提 Issue 或参与 PR 贡献。
@@ -3169,7 +3324,7 @@ Best wishes!
 - URL: https://blog.noah0932.top/posts/about-yellophotos-China-police/
 - Author: Noah
 - Published: 2025-08-18
-- Updated: 2026-12-25
+- Updated: 2026-12-28
 - Categories: 生活日常
 - Tags: 生活, 校园日常, 随笔感悟
 - Summary: 日常冲浪随笔：记录在 QQ 频道看到一则网络热议截图后特地下载微博客户端并通过 AI 智搜求证时间线的经过，发现原是 2023 年的旧闻动态，顺便和大家聊聊理性吃瓜与求证信息源的看法。
@@ -3218,7 +3373,7 @@ Best wishes!
 - URL: https://blog.noah0932.top/posts/vercel-umami/
 - Author: Noah
 - Published: 2025-08-16
-- Updated: 2026-12-25
+- Updated: 2026-12-28
 - Categories: 教程
 - Tags: 教程, 建站运维, 开源项目, Next.js
 - Summary: 零成本自建隐私友好的开源网站流量监控系统：图文详解利用 Vercel 部署 Umami 网站统计分析平台的全流程，涵盖 Fork 官方仓库、创建 Vercel Storage Postgres 数据库、配置环境变量及绑定自定义域名。
@@ -3338,7 +3493,7 @@ ByeBYe~
 - URL: https://blog.noah0932.top/posts/windowsapp/
 - Author: Noah
 - Published: 2025-06-01
-- Updated: 2026-12-25
+- Updated: 2026-12-28
 - Categories: 教程
 - Tags: 教程, 建站运维, 软件工具, 网络协议
 - Summary: 手把手教你使用微软官方新版 Windows App 替代已下架的旧版 RD 客户端，在 Android 手机、iPad 平板与电脑上 3 分钟配置 RDP 远程桌面连接 Windows 云服务器，并附剪贴板同步、闪退修复与动态分辨率避坑指南。

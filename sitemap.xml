@@ -3,189 +3,223 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://blog.noah0932.top/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://blog.noah0932.top/wordScenery/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://blog.noah0932.top/privacy/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/tags/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://blog.noah0932.top/wordScenery/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://blog.noah0932.top/album/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://blog.noah0932.top/bangumis/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://blog.noah0932.top/categories/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://blog.noah0932.top/cookies/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://blog.noah0932.top/copyright/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://blog.noah0932.top/dailyPhoto/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://blog.noah0932.top/equipment/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://blog.noah0932.top/essay/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://blog.noah0932.top/fcircle/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://blog.noah0932.top/friends/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/link/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/music/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://blog.noah0932.top/posts/Hexo-Zero-External-CDN-Pipeline/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <loc>https://blog.noah0932.top/friends/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://blog.noah0932.top/fcircle/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://blog.noah0932.top/equipment/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://blog.noah0932.top/essay/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://blog.noah0932.top/copyright/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://blog.noah0932.top/dailyPhoto/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://blog.noah0932.top/cookies/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://blog.noah0932.top/categories/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://blog.noah0932.top/bangumis/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://blog.noah0932.top/album/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://blog.noah0932.top/posts/free-aliyun-ESA/</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://blog.noah0932.top/posts/about-yellophotos-China-police/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <loc>https://blog.noah0932.top/posts/gaokao/</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/42c83d7578b5-2f2989f5f38850e81cea0e29bff2c9de.jpg</image:loc>
-      <image:title>和大家聊聊如果遇到这种情况，你会怎么做呢QWQ</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/3bc71e6808d0-aeba43ce15ff108594ef449fa460dba1.jpg</image:loc>
-      <image:title>和大家聊聊如果遇到这种情况，你会怎么做呢QWQ</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/6a3a132a38ea-020a0ffb86dec71ca4c3e4b65f0dafdc_720.jpg</image:loc>
-      <image:title>和大家聊聊如果遇到这种情况，你会怎么做呢QWQ</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/263b8bdd9013-2fc5fdd8d34e422fe278a30c79e71a63.jpg</image:loc>
-      <image:title>和大家聊聊如果遇到这种情况，你会怎么做呢QWQ</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/d80a1a6d4a75-436AF40AA29771D76428874EE64BC588.jpg</image:loc>
-      <image:title>和大家聊聊如果遇到这种情况，你会怎么做呢QWQ</image:title>
+      <image:loc>https://blog.noah0932.top/assets/images/ssl-secure.svg</image:loc>
+      <image:title>马上2026年高考要来了，各位加油鸭！qwq</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://blog.noah0932.top/posts/ICBC&amp;&amp;Jiaotong%20Bank/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/6f365785c484-IMG_20251115_113207.jpg</image:loc>
-      <image:title>回来啦～搞完工行后又顺便把交行的卡也开出来了</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://blog.noah0932.top/posts/Aliyun-ESA-Edge-RSS-Aggregator/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <loc>https://blog.noah0932.top/posts/AI-Gateway-SSE-Backpressure-Failover/</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://blog.noah0932.top/posts/China-DNS/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <loc>https://blog.noah0932.top/about/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://blog.noah0932.top/posts/HyperConnect-Linux/</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/76f9837813bd-1774d0509816c6748f693231e7d3e8fd.png</image:loc>
-      <image:title>常用DNS解析对比</image:title>
+      <image:loc>https://blog.noah0932.top/assets/images/hyperconnect-mirrored-windows.jpg</image:loc>
+      <image:title>我把小米互联服务（HyperConnect）移植到了Linux！</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/ae381d14bcf6-6704568019e8b4244091edf7ab782dd1.png</image:loc>
-      <image:title>常用DNS解析对比</image:title>
+      <image:loc>https://blog.noah0932.top/assets/images/hyperconnect-device-workbench.png</image:loc>
+      <image:title>我把小米互联服务（HyperConnect）移植到了Linux！</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/hyperconnect-wireless-pair.png</image:loc>
+      <image:title>我把小米互联服务（HyperConnect）移植到了Linux！</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/hyperconnect-settings-interconnect.png</image:loc>
+      <image:title>我把小米互联服务（HyperConnect）移植到了Linux！</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/hyperconnect-file-transfer.png</image:loc>
+      <image:title>我把小米互联服务（HyperConnect）移植到了Linux！</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/hyperconnect-cloud-album.png</image:loc>
+      <image:title>我把小米互联服务（HyperConnect）移植到了Linux！</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/hyperconnect-super-xiaoai.jpg</image:loc>
+      <image:title>我把小米互联服务（HyperConnect）移植到了Linux！</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://blog.noah0932.top/posts/Microsoft-Update-MAPP/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <loc>https://blog.noah0932.top/posts/bengbuzhule-tongyongjishu&amp;xinxijishukaoshi/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/4562b3a767cf-693e577f9360b_1765693311.webp</image:loc>
+      <image:title>蚌埠住了，都是什么神奇玩意</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/c045c5eb702b-693e575bd8ddc_1765693275.webp</image:loc>
+      <image:title>蚌埠住了，都是什么神奇玩意</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/8de83e241cd6-5f332838242f747da6a83bfdbce8d8c4003c97ab.png</image:loc>
+      <image:title>蚌埠住了，都是什么神奇玩意</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/abf3f700ecf4-773aff415d026893fddaedf700f698a80fc856dd.png</image:loc>
+      <image:title>蚌埠住了，都是什么神奇玩意</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://blog.noah0932.top/posts/EdgeOne-Network/</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://blog.noah0932.top/posts/Pick-up-a-fallen-autumn-leaf/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <loc>https://blog.noah0932.top/posts/postcard-v1/</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/9efb374b6db4-1c63f5611506d1ad6dca81255df221f3ec012ae2_2_375x500.jpeg</image:loc>
-      <image:title>拾一片秋叶，寻一抹秋色，嗅一抹前世的香，读一段前世的心语</image:title>
+      <image:loc>https://blog.noah0932.top/assets/images/7b98ab1af5e0-68a6e24e440e1.png</image:loc>
+      <image:title>纸短情长：寄一张明信片的心意（活动长期有效）</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/f55109ddc7b8-1eb621e5e1276b65fdd77985943979c2a1c7020d_2_375x500.jpeg</image:loc>
-      <image:title>拾一片秋叶，寻一抹秋色，嗅一抹前世的香，读一段前世的心语</image:title>
+      <image:loc>https://blog.noah0932.top/assets/images/eb13511263d2-blue-background-7470781.png</image:loc>
+      <image:title>纸短情长：寄一张明信片的心意（活动长期有效）</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/78b14ddef743-d29e5c1bb4819b0d6569bd2ebcc292488971209a_2_375x500.jpeg</image:loc>
-      <image:title>拾一片秋叶，寻一抹秋色，嗅一抹前世的香，读一段前世的心语</image:title>
+      <image:loc>https://blog.noah0932.top/assets/images/5b99251ab390-milky-way-8149815.png</image:loc>
+      <image:title>纸短情长：寄一张明信片的心意（活动长期有效）</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/9e941d08b4bb-sky-2799118.png</image:loc>
+      <image:title>纸短情长：寄一张明信片的心意（活动长期有效）</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/c1ccca0cea98-trees-4051288.png</image:loc>
+      <image:title>纸短情长：寄一张明信片的心意（活动长期有效）</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/681bc87b0f93-DeWatermark.ai_1756196903238.png</image:loc>
+      <image:title>纸短情长：寄一张明信片的心意（活动长期有效）</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://blog.noah0932.top/posts/vercel-umami/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -247,7 +281,7 @@
   </url>
   <url>
     <loc>https://blog.noah0932.top/posts/Personal-Homepage/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -257,7 +291,7 @@
   </url>
   <url>
     <loc>https://blog.noah0932.top/posts/HyperConnect-Rust-Protocol-Deep-Dive/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -267,7 +301,7 @@
   </url>
   <url>
     <loc>https://blog.noah0932.top/posts/Zootropolis%202/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -280,128 +314,264 @@
     </image:image>
   </url>
   <url>
-    <loc>https://blog.noah0932.top/posts/HyperConnect-Linux/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <loc>https://blog.noah0932.top/posts/about-yellophotos-China-police/</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/hyperconnect-mirrored-windows.jpg</image:loc>
-      <image:title>我把小米互联服务（HyperConnect）移植到了Linux！</image:title>
+      <image:loc>https://blog.noah0932.top/assets/images/42c83d7578b5-2f2989f5f38850e81cea0e29bff2c9de.jpg</image:loc>
+      <image:title>和大家聊聊如果遇到这种情况，你会怎么做呢QWQ</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/hyperconnect-device-workbench.png</image:loc>
-      <image:title>我把小米互联服务（HyperConnect）移植到了Linux！</image:title>
+      <image:loc>https://blog.noah0932.top/assets/images/3bc71e6808d0-aeba43ce15ff108594ef449fa460dba1.jpg</image:loc>
+      <image:title>和大家聊聊如果遇到这种情况，你会怎么做呢QWQ</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/hyperconnect-wireless-pair.png</image:loc>
-      <image:title>我把小米互联服务（HyperConnect）移植到了Linux！</image:title>
+      <image:loc>https://blog.noah0932.top/assets/images/6a3a132a38ea-020a0ffb86dec71ca4c3e4b65f0dafdc_720.jpg</image:loc>
+      <image:title>和大家聊聊如果遇到这种情况，你会怎么做呢QWQ</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/hyperconnect-settings-interconnect.png</image:loc>
-      <image:title>我把小米互联服务（HyperConnect）移植到了Linux！</image:title>
+      <image:loc>https://blog.noah0932.top/assets/images/263b8bdd9013-2fc5fdd8d34e422fe278a30c79e71a63.jpg</image:loc>
+      <image:title>和大家聊聊如果遇到这种情况，你会怎么做呢QWQ</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/hyperconnect-file-transfer.png</image:loc>
-      <image:title>我把小米互联服务（HyperConnect）移植到了Linux！</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/hyperconnect-cloud-album.png</image:loc>
-      <image:title>我把小米互联服务（HyperConnect）移植到了Linux！</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/hyperconnect-super-xiaoai.jpg</image:loc>
-      <image:title>我把小米互联服务（HyperConnect）移植到了Linux！</image:title>
+      <image:loc>https://blog.noah0932.top/assets/images/d80a1a6d4a75-436AF40AA29771D76428874EE64BC588.jpg</image:loc>
+      <image:title>和大家聊聊如果遇到这种情况，你会怎么做呢QWQ</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://blog.noah0932.top/posts/EdgeOne-Network/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <loc>https://blog.noah0932.top/posts/Hexo-Zero-External-CDN-Pipeline/</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://blog.noah0932.top/posts/bengbuzhule-tongyongjishu&amp;xinxijishukaoshi/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <loc>https://blog.noah0932.top/posts/ICBC&amp;&amp;Jiaotong%20Bank/</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/4562b3a767cf-693e577f9360b_1765693311.webp</image:loc>
-      <image:title>蚌埠住了，都是什么神奇玩意</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/c045c5eb702b-693e575bd8ddc_1765693275.webp</image:loc>
-      <image:title>蚌埠住了，都是什么神奇玩意</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/8de83e241cd6-5f332838242f747da6a83bfdbce8d8c4003c97ab.png</image:loc>
-      <image:title>蚌埠住了，都是什么神奇玩意</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/abf3f700ecf4-773aff415d026893fddaedf700f698a80fc856dd.png</image:loc>
-      <image:title>蚌埠住了，都是什么神奇玩意</image:title>
+      <image:loc>https://blog.noah0932.top/assets/images/6f365785c484-IMG_20251115_113207.jpg</image:loc>
+      <image:title>回来啦～搞完工行后又顺便把交行的卡也开出来了</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://blog.noah0932.top/posts/postcard-v1/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/7b98ab1af5e0-68a6e24e440e1.png</image:loc>
-      <image:title>纸短情长：寄一张明信片的心意（活动长期有效）</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/eb13511263d2-blue-background-7470781.png</image:loc>
-      <image:title>纸短情长：寄一张明信片的心意（活动长期有效）</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/5b99251ab390-milky-way-8149815.png</image:loc>
-      <image:title>纸短情长：寄一张明信片的心意（活动长期有效）</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/9e941d08b4bb-sky-2799118.png</image:loc>
-      <image:title>纸短情长：寄一张明信片的心意（活动长期有效）</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/c1ccca0cea98-trees-4051288.png</image:loc>
-      <image:title>纸短情长：寄一张明信片的心意（活动长期有效）</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/681bc87b0f93-DeWatermark.ai_1756196903238.png</image:loc>
-      <image:title>纸短情长：寄一张明信片的心意（活动长期有效）</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://blog.noah0932.top/posts/free-aliyun-ESA/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <loc>https://blog.noah0932.top/posts/Aliyun-ESA-Edge-RSS-Aggregator/</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://blog.noah0932.top/posts/gaokao/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <loc>https://blog.noah0932.top/posts/Microsoft-Update-MAPP/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://blog.noah0932.top/posts/China-DNS/</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/ssl-secure.svg</image:loc>
-      <image:title>马上2026年高考要来了，各位加油鸭！qwq</image:title>
+      <image:loc>https://blog.noah0932.top/assets/images/76f9837813bd-1774d0509816c6748f693231e7d3e8fd.png</image:loc>
+      <image:title>常用DNS解析对比</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/ae381d14bcf6-6704568019e8b4244091edf7ab782dd1.png</image:loc>
+      <image:title>常用DNS解析对比</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://blog.noah0932.top/posts/AI-Gateway-SSE-Backpressure-Failover/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <loc>https://blog.noah0932.top/posts/Pick-up-a-fallen-autumn-leaf/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/9efb374b6db4-1c63f5611506d1ad6dca81255df221f3ec012ae2_2_375x500.jpeg</image:loc>
+      <image:title>拾一片秋叶，寻一抹秋色，嗅一抹前世的香，读一段前世的心语</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/f55109ddc7b8-1eb621e5e1276b65fdd77985943979c2a1c7020d_2_375x500.jpeg</image:loc>
+      <image:title>拾一片秋叶，寻一抹秋色，嗅一抹前世的香，读一段前世的心语</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/78b14ddef743-d29e5c1bb4819b0d6569bd2ebcc292488971209a_2_375x500.jpeg</image:loc>
+      <image:title>拾一片秋叶，寻一抹秋色，嗅一抹前世的香，读一段前世的心语</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://blog.noah0932.top/2026/07/15/%E4%B8%80%E6%96%87%E6%95%99%E4%BD%A0%E5%A6%82%E4%BD%95%E7%94%B3%E8%AF%B7%E5%85%8D%E8%B4%B9%E7%89%88%E7%9A%84%E9%98%BF%E9%87%8C%E4%BC%81%E4%B8%9A%E9%82%AE%E7%AE%B1/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/e795047817cc-41166fb2-c28e-45e7-939c-2b7839c167d2.png</image:loc>
+      <image:title>一文教你如何申请免费版的阿里企业邮箱</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/a0f77791a3e8-11f9f5c7-f003-4c98-bc40-1bcf9baecbf0.png</image:loc>
+      <image:title>一文教你如何申请免费版的阿里企业邮箱</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/2a11ceeed38c-b0dd3639-4b23-4e24-8044-d7c191196e0c.png</image:loc>
+      <image:title>一文教你如何申请免费版的阿里企业邮箱</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/7f4b9816e11e-fab95357-0c24-48ba-8a83-d9012b693264.png</image:loc>
+      <image:title>一文教你如何申请免费版的阿里企业邮箱</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/f61836f92107-0a965d67-e343-473a-a362-85af70142c15.png</image:loc>
+      <image:title>一文教你如何申请免费版的阿里企业邮箱</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://blog.noah0932.top/posts/Personal-Homepage-Update/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/4b718fbb159c-53ba18cb-78e0-471f-80e9-177fa34dcb5c.png</image:loc>
+      <image:title>个人主页项目更新啦，快来看看吧！</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/67211ffe36ff-7b7f01d8-a68b-4c92-8c57-588247589b9b.png</image:loc>
+      <image:title>个人主页项目更新啦，快来看看吧！</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://blog.noah0932.top/posts/Hexo-Git-error/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/e2338c52c9c1-e6911b3186ddaa992eb86e199046d2f0.png</image:loc>
+      <image:title>今天在使用hexo时出现的突发状况（无法进行Git推送）</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/4f723e906d0d-b0ee380e94c621994c6c7a8f87553267.png</image:loc>
+      <image:title>今天在使用hexo时出现的突发状况（无法进行Git推送）</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/e9e00f1a606d-8324296f-10f3-495f-8673-171386a62de3.png</image:loc>
+      <image:title>今天在使用hexo时出现的突发状况（无法进行Git推送）</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/4f58be658ed4-4f5474a8-21e7-416a-bd68-0ee37e3f999c.png</image:loc>
+      <image:title>今天在使用hexo时出现的突发状况（无法进行Git推送）</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://blog.noah0932.top/posts/CouldFlare-Worker-nginx/</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://blog.noah0932.top/about/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://blog.noah0932.top/posts/EdgeOne-Aliyun-ESA-Network/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://blog.noah0932.top/posts/Typora-free/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://blog.noah0932.top/posts/hello-world/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://blog.noah0932.top/posts/alipay-xhs/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/732ed3a57deb-da85535706fa7a31aa0170f5d9d49b7fb8db62d8_2_226x500.jpeg</image:loc>
+      <image:title>支付宝：海的那边是什么”</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://blog.noah0932.top/posts/edu-mail/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/33fea9dd0273-Image_1761397018674.png</image:loc>
+      <image:title>【教育邮箱(非edu.kg，edu.pl等）】希腊诺亚学院正式开学啦！欢迎各位前来报名！</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/c512b9c6c488-1762663730316_1.jpg</image:loc>
+      <image:title>【教育邮箱(非edu.kg，edu.pl等）】希腊诺亚学院正式开学啦！欢迎各位前来报名！</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://blog.noah0932.top/posts/Bing-daily-image/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/ea9ce1aa2272-daily.webp</image:loc>
+      <image:title>Bing每日一图</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://blog.noah0932.top/posts/deepseek-v4-pro-Usage-Notes/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://blog.noah0932.top/posts/free-more-Edgeone-plan/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/4970c70a34c34063133a81226fa19de7.jpg</image:loc>
+      <image:title>Edgeone国内版开始发Free套餐啦！</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://blog.noah0932.top/posts/halo-hao-Settings/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/aa18932f5a5b-0cbe020c-9bd0-484b-9535-7ca7f6458a8e.png</image:loc>
+      <image:title>Halo-Hao一键配置（直接导入就行）</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/3cb23240d00f-75a22bf2ddeaa8bad6bd12103b907b38.png</image:loc>
+      <image:title>Halo-Hao一键配置（直接导入就行）</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/590cb4514313-62560b92c3ceac3e6968b12eb6176a98.png</image:loc>
+      <image:title>Halo-Hao一键配置（直接导入就行）</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/041cd19af14d-870348446bf2bcfd300e5fe9eadad6e8.png</image:loc>
+      <image:title>Halo-Hao一键配置（直接导入就行）</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://blog.noah0932.top/posts/Chrome-Linux-Optimization-Guide/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://blog.noah0932.top/posts/paypal-world/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/posts/windowsapp/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -434,388 +604,240 @@
     </image:image>
   </url>
   <url>
-    <loc>https://blog.noah0932.top/posts/Bing-daily-image/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <loc>https://blog.noah0932.top/posts/monthly-2026-12/</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/ea9ce1aa2272-daily.webp</image:loc>
-      <image:title>Bing每日一图</image:title>
+      <image:loc>https://blog.noah0932.top/assets/monthly-2026-12/cover.webp</image:loc>
+      <image:title>十二月刊 · 我的 2026</image:title>
     </image:image>
-  </url>
-  <url>
-    <loc>https://blog.noah0932.top/posts/deepseek-v4-pro-Usage-Notes/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://blog.noah0932.top/posts/free-more-Edgeone-plan/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/4970c70a34c34063133a81226fa19de7.jpg</image:loc>
-      <image:title>Edgeone国内版开始发Free套餐啦！</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://blog.noah0932.top/posts/halo-hao-Settings/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/aa18932f5a5b-0cbe020c-9bd0-484b-9535-7ca7f6458a8e.png</image:loc>
-      <image:title>Halo-Hao一键配置（直接导入就行）</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/3cb23240d00f-75a22bf2ddeaa8bad6bd12103b907b38.png</image:loc>
-      <image:title>Halo-Hao一键配置（直接导入就行）</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/590cb4514313-62560b92c3ceac3e6968b12eb6176a98.png</image:loc>
-      <image:title>Halo-Hao一键配置（直接导入就行）</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/041cd19af14d-870348446bf2bcfd300e5fe9eadad6e8.png</image:loc>
-      <image:title>Halo-Hao一键配置（直接导入就行）</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://blog.noah0932.top/posts/Chrome-Linux-Optimization-Guide/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://blog.noah0932.top/posts/paypal-world/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://blog.noah0932.top/posts/EdgeOne-Aliyun-ESA-Network/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://blog.noah0932.top/posts/Typora-free/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://blog.noah0932.top/posts/hello-world/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://blog.noah0932.top/posts/alipay-xhs/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/732ed3a57deb-da85535706fa7a31aa0170f5d9d49b7fb8db62d8_2_226x500.jpeg</image:loc>
-      <image:title>支付宝：海的那边是什么”</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://blog.noah0932.top/posts/edu-mail/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/33fea9dd0273-Image_1761397018674.png</image:loc>
-      <image:title>【教育邮箱(非edu.kg，edu.pl等）】希腊诺亚学院正式开学啦！欢迎各位前来报名！</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/c512b9c6c488-1762663730316_1.jpg</image:loc>
-      <image:title>【教育邮箱(非edu.kg，edu.pl等）】希腊诺亚学院正式开学啦！欢迎各位前来报名！</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://blog.noah0932.top/2026/07/15/%E4%B8%80%E6%96%87%E6%95%99%E4%BD%A0%E5%A6%82%E4%BD%95%E7%94%B3%E8%AF%B7%E5%85%8D%E8%B4%B9%E7%89%88%E7%9A%84%E9%98%BF%E9%87%8C%E4%BC%81%E4%B8%9A%E9%82%AE%E7%AE%B1/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/e795047817cc-41166fb2-c28e-45e7-939c-2b7839c167d2.png</image:loc>
-      <image:title>一文教你如何申请免费版的阿里企业邮箱</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/a0f77791a3e8-11f9f5c7-f003-4c98-bc40-1bcf9baecbf0.png</image:loc>
-      <image:title>一文教你如何申请免费版的阿里企业邮箱</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/2a11ceeed38c-b0dd3639-4b23-4e24-8044-d7c191196e0c.png</image:loc>
-      <image:title>一文教你如何申请免费版的阿里企业邮箱</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/7f4b9816e11e-fab95357-0c24-48ba-8a83-d9012b693264.png</image:loc>
-      <image:title>一文教你如何申请免费版的阿里企业邮箱</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/f61836f92107-0a965d67-e343-473a-a362-85af70142c15.png</image:loc>
-      <image:title>一文教你如何申请免费版的阿里企业邮箱</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://blog.noah0932.top/posts/Personal-Homepage-Update/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/4b718fbb159c-53ba18cb-78e0-471f-80e9-177fa34dcb5c.png</image:loc>
-      <image:title>个人主页项目更新啦，快来看看吧！</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/67211ffe36ff-7b7f01d8-a68b-4c92-8c57-588247589b9b.png</image:loc>
-      <image:title>个人主页项目更新啦，快来看看吧！</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://blog.noah0932.top/posts/Hexo-Git-error/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/e2338c52c9c1-e6911b3186ddaa992eb86e199046d2f0.png</image:loc>
-      <image:title>今天在使用hexo时出现的突发状况（无法进行Git推送）</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/4f723e906d0d-b0ee380e94c621994c6c7a8f87553267.png</image:loc>
-      <image:title>今天在使用hexo时出现的突发状况（无法进行Git推送）</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/e9e00f1a606d-8324296f-10f3-495f-8673-171386a62de3.png</image:loc>
-      <image:title>今天在使用hexo时出现的突发状况（无法进行Git推送）</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/4f58be658ed4-4f5474a8-21e7-416a-bd68-0ee37e3f999c.png</image:loc>
-      <image:title>今天在使用hexo时出现的突发状况（无法进行Git推送）</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://blog.noah0932.top/posts/CouldFlare-Worker-nginx/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/archives/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/comments/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/categories/%E6%95%99%E7%A8%8B/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/categories/%E8%B5%84%E6%BA%90%E5%88%86%E4%BA%AB/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/categories/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/categories/%E4%BA%91%E6%9C%8D%E5%8A%A1/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/categories/%E7%A7%91%E6%8A%80%E8%B5%84%E8%AE%AF/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/categories/%E7%94%9F%E6%B4%BB%E6%97%A5%E5%B8%B8/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/categories/%E9%A1%B9%E7%9B%AE/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/tags/%E6%95%99%E7%A8%8B/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/tags/%E5%BB%BA%E7%AB%99%E8%BF%90%E7%BB%B4/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/tags/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E5%85%B7/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/tags/%E7%BD%91%E7%BB%9C%E5%8D%8F%E8%AE%AE/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/tags/%E8%B5%84%E6%BA%90%E7%A6%8F%E5%88%A9/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/tags/%E7%94%9F%E6%B4%BB/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/tags/AI/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/tags/%E7%A7%91%E6%8A%80%E8%B5%84%E8%AE%AF/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/tags/%E5%89%8D%E7%AB%AF%E5%B7%A5%E7%A8%8B%E5%8C%96/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/tags/EdgeOne/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/tags/%E9%98%BF%E9%87%8C%E4%BA%91ESA/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/tags/CDN/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/tags/%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/tags/Linux/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/tags/%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/tags/Cloudflare/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/tags/%E8%BE%B9%E7%BC%98%E8%AE%A1%E7%AE%97/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/tags/Hexo/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/tags/%E6%A0%A1%E5%9B%AD%E6%97%A5%E5%B8%B8/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://blog.noah0932.top/tags/%E9%82%AE%E7%AE%B1%E6%9C%8D%E5%8A%A1/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <loc>https://blog.noah0932.top/tags/%E5%B9%B4%E5%BA%A6%E6%80%BB%E7%BB%93/</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://blog.noah0932.top/tags/DNS/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://blog.noah0932.top/tags/%E9%A1%B9%E7%9B%AE/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <loc>https://blog.noah0932.top/tags/%E6%9C%88%E5%88%8A/</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/tags/%E9%9A%8F%E7%AC%94%E6%84%9F%E6%82%9F/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://blog.noah0932.top/tags/%E9%82%AE%E7%AE%B1%E6%9C%8D%E5%8A%A1/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://blog.noah0932.top/tags/DNS/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://blog.noah0932.top/tags/%E9%A1%B9%E7%9B%AE/</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/tags/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/tags/Next-js/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/tags/Rust/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/tags/%E6%9E%B6%E6%9E%84/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>

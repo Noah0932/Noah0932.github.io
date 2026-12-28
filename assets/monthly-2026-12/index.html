@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,follow">
+  <meta name="ClaudeBot" content="noindex,nofollow,noarchive,nosnippet">
+  <meta name="Claude-User" content="noindex,nofollow,noarchive,nosnippet">
+  <meta name="Claude-SearchBot" content="noindex,nofollow,noarchive,nosnippet">
+  <meta name="Claude-Web" content="noindex,nofollow,noarchive,nosnippet">
+  <meta name="anthropic-ai" content="noindex,nofollow,noarchive,nosnippet">
+  <title>十二月刊 · 我的 2026</title>
+  <link rel="preload" as="image" href="cover.webp">
+  <link rel="stylesheet" href="book.css">
+  <script defer src="book.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="plane" viewBox="0 0 28 24">
+      <path d="M2 10.5 26 2 18 22l-6.8-7.4L2 10.5Z" fill="currentColor" fill-opacity=".14"/>
+      <path d="M2 10.5 26 2l-14.8 12.6L2 10.5Z" fill="currentColor" fill-opacity=".5"/>
+      <path d="m26 2-14.8 12.6-1.7 5.2 4.5-2.2"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  </svg>
+  <header>
+    <a href="/posts/monthly-2026-12/#post-info" target="_top" class="read" data-read>阅读正文 <svg><use href="#arrow"/></svg></a>
+    <button id="contents" aria-haspopup="dialog" aria-controls="catalog">
+      <img src="noah.webp" width="34" height="34" alt="">手记目录
+      <svg viewBox="0 0 26 20"><path d="M2 3h22M2 10h17M2 17h10"/><path d="M16 17h4" stroke="#ee7650"/></svg>
+    </button>
+  </header>
+
+  <main id="pages" aria-label="年度手记" tabindex="-1">
+    <section class="page cover" data-mark="序章">
+      <div class="spread">
+        <div class="title">
+          <div class="eyebrow">十二月刊 <i></i> 2026</div>
+          <h1 aria-label="过去，最近，未来"><span>过去<em>、</em></span><span>最近<em>、</em></span><span>未来<em>。</em></span></h1>
+          <p>翻了下相册，写写这一年。</p>
+          <button id="start"><span class="mouse"></span><span class="desktop">向下滚动</span><span class="touch">向上滑动</span></button>
+        </div>
+        <div class="art"><img src="cover.webp" alt="窗台、笔记本电脑和一架飞向晚霞的纸飞机" fetchpriority="high"></div>
+      </div>
+    </section>
+    <section class="page letter" data-mark="寄信">
+      <form id="card">
+        <div class="print">
+          <img id="landscape" src="fields.webp" alt="草地尽头的蓝天与白云" loading="lazy">
+          <div class="address">
+            <img src="noah.webp" alt="">
+            <label>再过 <input id="years" required type="text" inputmode="numeric" maxlength="2" pattern="[1-9][0-9]?" placeholder="？" aria-label="几年后回来" title="请填写 1 到 99 的整数"> 年见。</label>
+            <strong id="destination" hidden></strong>
+            <small>Noah · 2026.12</small>
+          </div>
+        </div>
+        <p id="question" aria-live="polite">这张明信片，留给几年后的自己？</p>
+        <div class="actions">
+          <button id="submit" class="ink" type="submit">写好了 <svg><use href="#plane"/></svg></button>
+          <button id="rewrite" type="button" hidden>重写</button>
+          <a id="save" class="ink" hidden>保存明信片</a>
+          <a href="/posts/monthly-2026-12/#post-info" target="_top" data-read>阅读正文 →</a>
+        </div>
+      </form>
+      <div id="negatives" aria-label="回看手记"></div>
+    </section>
+  </main>
+  <footer hidden>
+    <button id="prev" aria-label="上一章"><svg><use href="#arrow"/></svg></button>
+    <nav id="timeline" aria-label="章节进度">
+      <div id="marks"></div>
+      <div class="route"><span><svg><use href="#plane"/></svg></span></div>
+      <input type="range" id="seek" aria-label="翻到指定章节" min="0" step="1" value="0">
+    </nav>
+    <button id="next" aria-label="下一章"><svg><use href="#arrow"/></svg></button>
+  </footer>
+
+  <dialog id="catalog" aria-labelledby="catalog-heading">
+    <div class="catalog-grid">
+      <div>
+        <div class="eyebrow">十二月刊　/　2026</div>
+        <h2 id="catalog-heading">过去、最近、未来</h2>
+        <p>今年更了 10 篇博客，<br>写日常的就这一篇。</p>
+        <button class="ink" id="first">从五月读起</button>
+      </div>
+      <nav id="entries" aria-label="手记目录"></nav>
+    </div>
+    <button class="close" aria-label="合上目录">×</button>
+  </dialog>
+
+  <dialog id="note" aria-labelledby="note-heading">
+    <div class="note-grid">
+      <figure>
+        <button id="flip" aria-label="翻转照片" aria-pressed="false"><img alt=""><img alt=""></button>
+        <figcaption><span></span><button id="turn">翻到背面 ↻</button></figcaption>
+      </figure>
+      <div>
+        <div class="eyebrow"></div>
+        <h2 id="note-heading"></h2>
+        <div class="text"></div>
+        <a id="source" target="_blank" rel="noopener"></a>
+      </div>
+    </div>
+    <div class="paging"><button id="older" aria-label="上一篇">←</button><span></span><button id="newer" aria-label="下一篇">→</button></div>
+    <button class="close" aria-label="合上手记">×</button>
+  </dialog>
+
+  <div id="welcome" hidden aria-hidden="true">
+    <div class="drop"></div>
+    <div class="pond"><i></i><i></i><i></i><i></i></div>
+    <p>各位好鸭，我是 <strong>Noah</strong>。</p>
+  </div>
+</body>
+</html>
