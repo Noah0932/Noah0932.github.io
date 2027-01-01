@@ -1,0 +1,146 @@
+/* ==========================================================================
+ * Noah's Blog — Frontend Core Web Vitals & Layout/Paint Acceleration
+ * 100% 本地样式增强，保持全部视觉外观、亮暗色主题、Sticky 侧边栏与 PJAX 兼容
+ * ========================================================================== */
+
+/* 1. 离屏列表与卡片惰性布局渲染（大幅降低首屏 Style + Layout + Paint 开销） */
+
+/* 首页 / 分类 / 标签双栏文章流：保留首行 2 张首屏卡片立即渲染，第 3 张起跳过离屏布局计算 */
+#recent-posts > .recent-post-item:nth-of-type(n + 3) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 252px;
+}
+
+/* 归档 / 分类 / 标签时间轴列表：保留首屏前 8 条，后续长列表惰性渲染 */
+.article-sort > .article-sort-item:nth-of-type(n + 9) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 96px;
+}
+
+/* 相册集合页卡片流：首行 4 张立即渲染，后续相册卡片按需布局 */
+#album .card-album > .card:nth-of-type(n + 5) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 340px;
+}
+
+/* 相册详情页 Justified Gallery：仅在 fjGallery 已计算完精确宽高后启用离屏绘制跳过，确保瀑布流尺寸零误差 */
+.fj-gallery > .fj-gallery-item[style*="height"] {
+  content-visibility: auto;
+}
+
+/* 友人帐（/link/）大批量友链卡片（150+ 节点）：保留首屏卡片，其余离屏卡片跳过首次布局与重绘 */
+.flexcard-flink-list > .flink-list-card:nth-of-type(n + 7) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 96px;
+}
+
+.telescopic-site-card-group > .site-card:nth-of-type(n + 9) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 200px;
+}
+
+/* 友链朋友圈文章流卡片 */
+.friends-circle-list > .friends-circle-card:nth-of-type(n + 7),
+.cf-article-group > .cf-article:nth-of-type(n + 7) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 148px;
+}
+
+/* 关于页（/about/）折叠线以下的大型模块行 */
+#about-page > .author-content:nth-of-type(n + 3) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 320px;
+}
+
+/* 文章页正文之后的尾部区块（不影响 #article-container 内标题锚点与 TOC offsetTop 计算，也不裁剪 .post-tools 悬浮打赏/二维码气泡） */
+#post > .post-copyright {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 150px;
+}
+
+#post > nav.pagination-post {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 160px;
+}
+
+#post > .relatedPosts {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 360px;
+}
+
+/* 评论区容器与全站页脚（全站 100+ 页面均位于折叠线以下） */
+#post-comment {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 320px;
+}
+
+#footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 360px;
+}
+
+/* 隐藏的抽屉菜单与中控台在未打开时隔离样式重算范围 */
+#console:not(.show),
+#sidebar-menus:not(.open) {
+  contain: layout style paint;
+}
+
+/* 2. 背景图层与全屏粒子画布合成层隔离（避免滚动时触发主文档重排/重绘） */
+#web_bg,
+#an_music_bg,
+canvas#universe {
+  contain: strict;
+  pointer-events: none;
+  backface-visibility: hidden;
+}
+
+/* 3. 高频动画合成层提示与后台标签页零功耗暂停 */
+.tags-group-wrapper {
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+html.perf-tab-hidden .tags-group-wrapper,
+html.perf-tab-hidden .scroll-down-effects,
+html.perf-tab-hidden .main-hero-waves-area .parallax > use {
+  animation-play-state: paused !important;
+}
+
+/* 4. 图片渲染与解码平滑度保障 */
+img[data-lazy-src],
+#article-container img,
+.card_cover,
+.post_bg {
+  backface-visibility: hidden;
+}
+
+/* 5. 无障碍减少动态效果偏好适配 */
+@media (prefers-reduced-motion: reduce) {
+  .tags-group-wrapper,
+  .scroll-down-effects,
+  .main-hero-waves-area .parallax > use {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* 6. 打印模式下完整展开所有离屏区块，保证打印/导出 PDF 100% 完整 */
+@media print {
+  #recent-posts > .recent-post-item,
+  .article-sort > .article-sort-item,
+  #album .card-album > .card,
+  .fj-gallery > .fj-gallery-item,
+  .flexcard-flink-list > .flink-list-card,
+  .telescopic-site-card-group > .site-card,
+  .friends-circle-list > .friends-circle-card,
+  .cf-article-group > .cf-article,
+  #about-page > .author-content,
+  #post > .post-copyright,
+  #post > nav.pagination-post,
+  #post > .relatedPosts,
+  #post-comment,
+  #footer {
+    content-visibility: visible !important;
+    contain: none !important;
+  }
+}

@@ -1,1 +1,53 @@
-/* 保留为可选的字体扩展入口；站点默认字体由主题配置管理。 */
+/* 本地字体与图标字体非阻塞加载优化（100% 本地资源，零外部 CDN） */
+
+/* 1. 核心主题图标字体：补充 font-display: swap 并优先使用本地缓存与现代 woff2 格式，消除 FOIT 图标闪烁/空白 */
+@font-face {
+  font-family: "anzhiyufont";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src:
+    local("anzhiyufont"),
+    url("/assets/fonts/43356c7598fa-font_2508400_fpn9ui60u6q.woff2") format("woff2"),
+    url("/assets/fonts/b292c4d74cb1-font_2508400_fpn9ui60u6q.woff") format("woff"),
+    url("/assets/fonts/91e92ae5773c-font_2508400_fpn9ui60u6q.ttf") format("truetype");
+}
+
+/* 2. 文章底部分享组件图标字体：补充 font-display: swap，避免阻塞首屏与尾部文字渲染 */
+@font-face {
+  font-family: "socialshare";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src:
+    local("socialshare"),
+    url("/assets/fonts/da919c3bfd90-iconfont.woff") format("woff"),
+    url("/assets/fonts/334b9f3f7339-iconfont.ttf") format("truetype");
+}
+
+/* 3. 小空调数码管本地字体：声明按需非阻塞 swap 加载 */
+@font-face {
+  font-family: "digital-7-mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src:
+    local("Digital-7 Mono"),
+    local("digital-7-mono"),
+    url("/assets/fonts/54eb52ff2367-digital-7-mono.ttf") format("truetype");
+}
+
+/* 4. 站点主字体本地系统零延迟映射：避免未安装自定义字体时的回退查找抖动与 CLS */
+@font-face {
+  font-family: "HuangkaihuaLawyerFont";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src:
+    local("HuangkaihuaLawyerFont"),
+    local("PingFang SC"),
+    local("Hiragino Sans GB"),
+    local("Noto Sans CJK SC"),
+    local("Source Han Sans SC"),
+    local("Microsoft YaHei");
+}

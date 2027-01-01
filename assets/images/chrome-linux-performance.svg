@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" fill="none">
+  <title>Chrome 标签页与笔记本续航</title>
+  <desc>深绿背景上的浏览器窗口。窗口内有一条放电曲线和电池图标，右下角叠着一个圆形的浏览器标志。</desc>
+  <defs>
+    <radialGradient id="glow"><stop stop-color="#225659"/><stop offset="1" stop-color="#0b272e"/></radialGradient>
+    <linearGradient id="glass" x2=".2" y2="1"><stop stop-color="#204957"/><stop offset="1" stop-color="#102b38"/></linearGradient>
+    <linearGradient id="green" x2=".12" y2="1"><stop stop-color="#8cf4c6" stop-opacity=".54"/><stop offset="1" stop-color="#40ddbc" stop-opacity="0"/></linearGradient>
+    <linearGradient id="rim" x2="1" y2="1"><stop stop-color="#cdf3ec"/><stop offset="1" stop-color="#469a99"/></linearGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.6" fill="#a0edd4" opacity=".26"/></pattern>
+    <filter id="soft" x="-30%" y="-30%" width="170%" height="180%"><feGaussianBlur stdDeviation="18"/></filter>
+  </defs>
+  <path d="M0 0h1200v675H0Z" fill="url(#glow)"/>
+  <path d="M0 0h1200v675H0Z" fill="url(#dots)"/>
+  <g transform="translate(156 96)">
+    <rect x="10" y="40" width="820" height="451" rx="36" fill="#091a20" opacity=".75" filter="url(#soft)"/>
+    <rect width="820" height="451" rx="33" fill="url(#glass)" stroke="url(#rim)" stroke-width="4"/>
+    <g transform="translate(42 45)"><circle r="9" fill="#ff9582"/><circle cx="32" r="9" fill="#ffd380"/><circle cx="64" r="9" fill="#7be0b5"/></g>
+    <path d="M138 78h12q12 0 12-12V41q0-18 18-18h158q18 0 18 18v25q0 12 12 12h16" fill="#315868"/>
+    <path d="M0 78h820" stroke="#578f96" stroke-width="2.5"/>
+    <path d="M208 51h96m115 0h101m72 0h101" stroke="#82afb4" stroke-width="10" stroke-linecap="round"/>
+    <path d="M746 51h25m-12.5-12.5v25" stroke="#9fdad3" stroke-width="5" stroke-linecap="round"/>
+    <g transform="translate(56 126)">
+      <rect width="104" height="52" rx="11" stroke="#a8e9d6" stroke-width="4"/>
+      <path d="M114 19v14" stroke="#a8e9d6" stroke-linecap="round" stroke-width="6"/>
+      <rect x="9" y="9" width="71" height="34" rx="5" fill="#81ecb4"/>
+      <path d="M161 15h148m-148 25h88" stroke="#69a4a5" stroke-width="9" stroke-linecap="round"/>
+      <g stroke="#82b7bf" stroke-dasharray="5 9" opacity=".45" stroke-width="2.5"><path d="M0 106h701M0 182h701M0 258h701"/></g>
+      <path d="m0 117 74-34 65 62 68-32 69 47 66-70 69 68 70 33 65-18 67 39 86-16v76H0Z" fill="url(#green)"/>
+      <path d="m0 117 74-34 65 62 68-32 69 47 66-70 69 68 70 33 65-18 67 39 86-16" stroke="#89f3bc" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+      <circle cx="342" cy="90" r="10" fill="#132e32" stroke="#a0fac9" stroke-width="5"/>
+    </g>
+  </g>
+  <g transform="translate(934 439)">
+    <circle cy="13" r="136" fill="#091d23" opacity=".8" filter="url(#soft)"/>
+    <circle r="134" fill="#102f37" stroke="#82bfb3" stroke-width="3"/>
+    <path d="M-104-60a120 120 0 0 1 208 0H0a60 60 0 0 0-52 90Z" fill="#ff715f"/>
+    <path d="M104-60A120 120 0 0 1 0 120l52-90a60 60 0 0 0-52-90Z" fill="#ffd16c"/>
+    <path d="M0 120A120 120 0 0 1-104-60l52 90a60 60 0 0 0 104 0Z" fill="#50c999"/>
+    <circle r="55" fill="#438af6" stroke="#eff9ff" stroke-width="10"/>
+  </g>
+</svg>

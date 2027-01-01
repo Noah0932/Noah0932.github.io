@@ -18,9 +18,13 @@
       "https://blog.noah0932.top/api/friends-circle",
     ])];
   const FALLBACK_AVATAR = "/assets/images/181f27c2864d-bitbug_favicon.ico";
-  const CACHE_TTL = 5 * 60 * 1000;
-  const STORAGE_KEY = "noah-friends-circle-cache-v1";
+  const FRESH_TTL = 5 * 60 * 1000;
+  const SWR_MAX_AGE = 7 * 24 * 60 * 60 * 1000;
+  const STORAGE_KEY = "noah-friends-circle-cache-v2";
+  const LEGACY_STORAGE_KEY = "noah-friends-circle-cache-v1";
   const MAX_SUMMARY_LENGTH = 500;
+  const MAX_DATE_CACHE = 128;
+
   const ALLOWED_SUMMARY_TAGS = new Set([
     "A", "B", "BLOCKQUOTE", "BR", "CODE", "EM", "H1", "H2", "H3", "H4",
     "I", "LI", "OL", "P", "PRE", "STRONG", "UL",
@@ -34,23 +38,115 @@
   let requestVersion = 0;
   let cachedPosts = null;
   let cachedAt = 0;
+  let cachedEtag = "";
+  let cachedFingerprint = "";
+  let cachedTemplateFragment = null;
+  let sharedDomParser = null;
+
+  const dateFormatCache = new Map();
+  const containersWithAvatarHandler = typeof WeakSet === "function" ? new WeakSet() : null;
+
+  const getDomParser = () => {
+    if (!sharedDomParser) sharedDomParser = new DOMParser();
+    return sharedDomParser;
+  };
+
+  const computePostsFingerprint = posts => {
+    let h = 2166136261;
+    for (let i = 0; i < posts.length; i++) {
+      const post = posts[i];
+      const key = `${post.link}|${post.pubDate || ""}|${post.title}`;
+      for (let j = 0; j < key.length; j++) {
+        h ^= key.charCodeAt(j);
+        h = Math.imul(h, 16777619);
+      }
+    }
+    return `${posts.length}:${(h >>> 0).toString(16)}`;
+  };
+
+  const parseStoredPayload = raw => {
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || !Array.isArray(parsed.posts) || !parsed.cachedAt) return null;
+    if (Date.now() - parsed.cachedAt >= SWR_MAX_AGE) return null;
+    return parsed;
+  };
 
   const readStoredPosts = () => {
+    const storages = [];
     try {
-      const stored = JSON.parse(window.sessionStorage.getItem(STORAGE_KEY) || "null");
-      if (!stored || !Array.isArray(stored.posts) || Date.now() - stored.cachedAt >= CACHE_TTL) return;
-      cachedPosts = stored.posts;
-      cachedAt = stored.cachedAt;
+      if (window.localStorage) storages.push(window.localStorage);
     } catch {
-      // 隐私模式或禁用存储时继续使用内存缓存。
+      // Storage blocked
+    }
+    try {
+      if (window.sessionStorage) storages.push(window.sessionStorage);
+    } catch {
+      // Storage blocked
+    }
+
+    for (let i = 0; i < storages.length; i++) {
+      const storage = storages[i];
+      try {
+        const current = parseStoredPayload(storage.getItem(STORAGE_KEY));
+        if (current) {
+          cachedPosts = current.posts;
+          cachedAt = current.cachedAt;
+          cachedEtag = typeof current.etag === "string" ? current.etag : "";
+          cachedFingerprint = typeof current.fingerprint === "string" && current.fingerprint
+            ? current.fingerprint
+            : computePostsFingerprint(current.posts);
+          return;
+        }
+        const legacy = parseStoredPayload(storage.getItem(LEGACY_STORAGE_KEY));
+        if (legacy) {
+          cachedPosts = legacy.posts;
+          cachedAt = legacy.cachedAt;
+          cachedEtag = "";
+          cachedFingerprint = computePostsFingerprint(legacy.posts);
+          return;
+        }
+      } catch {
+        // Ignore malformed cache entries
+      }
     }
   };
 
-  const storePosts = posts => {
+  const storePosts = (posts, etag, fingerprint) => {
+    const payload = JSON.stringify({
+      posts,
+      cachedAt,
+      etag: etag || "",
+      fingerprint: fingerprint || "",
+    });
     try {
-      window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ posts, cachedAt }));
+      if (window.localStorage) {
+        window.localStorage.setItem(STORAGE_KEY, payload);
+        return;
+      }
     } catch {
-      // 不影响页面渲染。
+      // Quota full or localStorage disabled; fall back to sessionStorage
+    }
+    try {
+      if (window.sessionStorage) {
+        window.sessionStorage.setItem(STORAGE_KEY, payload);
+      }
+    } catch {
+      // Continue with memory cache only
+    }
+  };
+
+  const clearStoredPosts = () => {
+    try {
+      window.localStorage?.removeItem(STORAGE_KEY);
+    } catch {
+      // Ignore
+    }
+    try {
+      window.sessionStorage?.removeItem(STORAGE_KEY);
+      window.sessionStorage?.removeItem(LEGACY_STORAGE_KEY);
+    } catch {
+      // Ignore
     }
   };
 
@@ -62,11 +158,21 @@
   };
 
   const formatDate = value => {
+    if (!value) return "日期未知";
+    const cached = dateFormatCache.get(value);
+    if (cached !== undefined) return cached;
+
     const date = new Date(value);
-    if (Number.isNaN(date.getTime())) return "日期未知";
-    const month = String(date.getMonth() + 1).padStart(2, "0");
-    const day = String(date.getDate()).padStart(2, "0");
-    return `${date.getFullYear()}-${month}-${day}`;
+    const formatted = Number.isNaN(date.getTime())
+      ? "日期未知"
+      : `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+
+    if (dateFormatCache.size >= MAX_DATE_CACHE) {
+      const oldest = dateFormatCache.keys().next().value;
+      if (oldest !== undefined) dateFormatCache.delete(oldest);
+    }
+    dateFormatCache.set(value, formatted);
+    return formatted;
   };
 
   const createLoading = () => {
@@ -87,6 +193,12 @@
       retry.addEventListener("click", () => {
         cachedPosts = null;
         cachedAt = 0;
+        cachedEtag = "";
+        cachedFingerprint = "";
+        cachedTemplateFragment = null;
+        clearStoredPosts();
+        const container = findContainer();
+        if (container) delete container.dataset.friendsCircleReady;
         init();
       });
       wrapper.appendChild(retry);
@@ -95,11 +207,21 @@
   };
 
   const normalizeHttpUrl = (value, baseUrl) => {
+    if (!value) return "";
     try {
       const url = new URL(value, baseUrl);
       return url.protocol === "http:" || url.protocol === "https:" ? url.href : "";
     } catch {
       return "";
+    }
+  };
+
+  const isSameOriginPath = path => {
+    try {
+      const origin = window.location.origin || `${window.location.protocol}//${window.location.host}`;
+      return new URL(path, origin).origin === origin;
+    } catch {
+      return path.startsWith("/");
     }
   };
 
@@ -110,13 +232,23 @@
     image.src = src;
     image.alt = source.getAttribute("alt") || "文章配图";
     image.loading = "lazy";
+    image.decoding = "async";
     image.referrerPolicy = "no-referrer";
     return image;
   };
 
   const sanitizeSummaryHtml = (html, baseUrl) => {
-    const parsed = new DOMParser().parseFromString(html, "text/html");
     const fragment = document.createDocumentFragment();
+    if (!html) return fragment;
+
+    // Fast path: plain text summary without any HTML tags skips DOMParser entirely
+    if (html.indexOf("<") === -1) {
+      const trimmed = html.slice(0, MAX_SUMMARY_LENGTH);
+      if (trimmed) fragment.appendChild(document.createTextNode(trimmed));
+      return fragment;
+    }
+
+    const parsed = getDomParser().parseFromString(html, "text/html");
     const firstImage = parsed.body.querySelector("img[src]");
     const safeImage = firstImage ? createSafeImage(firstImage, baseUrl) : null;
     if (safeImage) fragment.appendChild(safeImage);
@@ -126,9 +258,10 @@
       if (remainingLength <= 0) return;
       if (source.nodeType === Node.TEXT_NODE) {
         const text = source.textContent || "";
-        const chunk = text.slice(0, remainingLength);
+        if (!text) return;
+        const chunk = text.length > remainingLength ? text.slice(0, remainingLength) : text;
         remainingLength -= chunk.length;
-        if (chunk) parent.appendChild(document.createTextNode(chunk));
+        parent.appendChild(document.createTextNode(chunk));
         return;
       }
       if (source.nodeType !== Node.ELEMENT_NODE) return;
@@ -151,10 +284,16 @@
         target = element;
       }
 
-      Array.from(source.childNodes).forEach(child => appendNode(child, target));
+      const children = source.childNodes;
+      for (let i = 0, len = children.length; i < len && remainingLength > 0; i++) {
+        appendNode(children[i], target);
+      }
     };
 
-    Array.from(parsed.body.childNodes).forEach(node => appendNode(node, fragment));
+    const rootChildren = parsed.body.childNodes;
+    for (let i = 0, len = rootChildren.length; i < len && remainingLength > 0; i++) {
+      appendNode(rootChildren[i], fragment);
+    }
     return fragment;
   };
 
@@ -167,14 +306,17 @@
 
   const createPostCard = post => {
     const card = createElement("article", "friend-post-card");
+    if (card.style) {
+      card.style.contentVisibility = "auto";
+      card.style.containIntrinsicSize = "auto 240px";
+    }
+
     const author = createElement("div", "author-info");
     const avatar = createElement("img", "author-avatar");
     avatar.src = post.avatar || FALLBACK_AVATAR;
     avatar.alt = `${post.author || "友链作者"}的头像`;
-    avatar.addEventListener("error", () => {
-      if (avatar.src.endsWith(FALLBACK_AVATAR)) return;
-      avatar.src = FALLBACK_AVATAR;
-    }, { once: true });
+    avatar.loading = "lazy";
+    avatar.decoding = "async";
     author.append(avatar, createElement("span", "author-name", post.author || "未知作者"));
 
     const content = createElement("div", "post-content");
@@ -190,27 +332,80 @@
     return card;
   };
 
-  const renderPosts = (container, posts) => {
-    if (posts.length === 0) {
-      container.replaceChildren(createMessage("未能加载到朋友们的动态。"));
-    } else {
-      container.replaceChildren(...posts.map(createPostCard));
+  const attachAvatarFallback = container => {
+    if (containersWithAvatarHandler) {
+      if (containersWithAvatarHandler.has(container)) return;
+      containersWithAvatarHandler.add(container);
     }
-    container.dataset.friendsCircleReady = "true";
+    container.addEventListener("error", event => {
+      const target = event?.target;
+      if (!target || target.tagName !== "IMG" || !target.classList?.contains("author-avatar")) return;
+      if (typeof target.src === "string" && target.src.endsWith(FALLBACK_AVATAR)) return;
+      target.src = FALLBACK_AVATAR;
+    }, true);
   };
 
-  const loadPosts = async signal => {
+  const buildCardsFragment = posts => {
+    const fragment = document.createDocumentFragment();
+    for (let i = 0; i < posts.length; i++) {
+      fragment.appendChild(createPostCard(posts[i]));
+    }
+    return fragment;
+  };
+
+  const renderPosts = (container, posts, fingerprint = "") => {
+    attachAvatarFallback(container);
+    if (posts.length === 0) {
+      container.replaceChildren(createMessage("未能加载到朋友们的动态。"));
+    } else if (
+      fingerprint &&
+      fingerprint === cachedFingerprint &&
+      cachedTemplateFragment &&
+      typeof cachedTemplateFragment.cloneNode === "function"
+    ) {
+      container.replaceChildren(cachedTemplateFragment.cloneNode(true));
+    } else {
+      const fragment = buildCardsFragment(posts);
+      if (fingerprint && typeof fragment.cloneNode === "function") {
+        cachedTemplateFragment = fragment.cloneNode(true);
+      } else {
+        cachedTemplateFragment = null;
+      }
+      container.replaceChildren(fragment);
+    }
+    container.dataset.friendsCircleReady = "true";
+    if (fingerprint) container.dataset.friendsCircleFingerprint = fingerprint;
+  };
+
+  const loadPosts = async (signal, knownEtag = "") => {
     let lastError = null;
-    for (const path of FRIENDS_DATA_PATHS) {
+    for (let i = 0; i < FRIENDS_DATA_PATHS.length; i++) {
+      const path = FRIENDS_DATA_PATHS[i];
       try {
-        const response = await fetch(path, { signal, cache: "default" });
+        const useConditional = Boolean(knownEtag && isSameOriginPath(path));
+        const options = useConditional
+          ? { signal, cache: "no-cache", headers: { "If-None-Match": knownEtag } }
+          : { signal, cache: "default" };
+        const response = await fetch(path, options);
+        if (response.status === 304 && cachedPosts) {
+          return {
+            notModified: true,
+            etag: response.headers.get("etag") || knownEtag,
+            posts: cachedPosts,
+          };
+        }
         if (!response.ok) {
           lastError = new Error(`加载朋友圈数据失败：HTTP ${response.status}`);
           continue;
         }
-        const posts = await response.json();
-        if (!Array.isArray(posts)) throw new Error("朋友圈数据格式错误");
-        return posts.filter(post => post && post.link && post.title);
+        const rawPosts = await response.json();
+        if (!Array.isArray(rawPosts)) throw new Error("朋友圈数据格式错误");
+        const posts = rawPosts.filter(post => post && post.link && post.title);
+        return {
+          notModified: false,
+          etag: response.headers.get("etag") || "",
+          posts,
+        };
       } catch (error) {
         if (error?.name === "AbortError") throw error;
         lastError = error;
@@ -219,20 +414,63 @@
     throw lastError || new Error("朋友圈接口不可用");
   };
 
+  const findContainer = () => document.querySelector("#friends-circle-container, #fcircle-container");
+
   const abort = () => {
     requestVersion += 1;
     activeRequest?.abort();
     activeRequest = null;
   };
 
+  const revalidateInBackground = async container => {
+    if (activeRequest) return;
+    const currentVersion = requestVersion;
+    const controller = new AbortController();
+    activeRequest = controller;
+
+    try {
+      const result = await loadPosts(controller.signal, cachedEtag);
+      if (currentVersion !== requestVersion) return;
+
+      cachedAt = Date.now();
+      if (result.notModified) {
+        if (result.etag) cachedEtag = result.etag;
+        storePosts(cachedPosts, cachedEtag, cachedFingerprint);
+        return;
+      }
+
+      const nextFingerprint = computePostsFingerprint(result.posts);
+      const changed = nextFingerprint !== cachedFingerprint;
+      cachedPosts = result.posts;
+      cachedEtag = result.etag || "";
+      if (changed) {
+        cachedFingerprint = nextFingerprint;
+        cachedTemplateFragment = null;
+      }
+      storePosts(cachedPosts, cachedEtag, cachedFingerprint);
+
+      if (changed && findContainer() === container) {
+        renderPosts(container, cachedPosts, cachedFingerprint);
+      }
+    } catch {
+      // SWR background refresh failed: keep displaying the cached posts silently
+    } finally {
+      if (activeRequest === controller) activeRequest = null;
+    }
+  };
+
   const init = async () => {
-    const container = document.querySelector("#friends-circle-container, #fcircle-container");
+    const container = findContainer();
     if (!container || container.dataset.friendsCircleReady === "true") return;
 
     if (!cachedPosts) readStoredPosts();
 
-    if (cachedPosts && Date.now() - cachedAt < CACHE_TTL) {
-      renderPosts(container, cachedPosts);
+    if (cachedPosts) {
+      if (!cachedFingerprint) cachedFingerprint = computePostsFingerprint(cachedPosts);
+      renderPosts(container, cachedPosts, cachedFingerprint);
+      if (Date.now() - cachedAt >= FRESH_TTL) {
+        revalidateInBackground(container);
+      }
       return;
     }
 
@@ -243,14 +481,17 @@
     container.replaceChildren(createLoading());
 
     try {
-      const posts = await loadPosts(controller.signal);
-      if (currentVersion !== requestVersion || document.querySelector("#friends-circle-container, #fcircle-container") !== container) return;
-      cachedPosts = posts;
+      const result = await loadPosts(controller.signal, "");
+      if (currentVersion !== requestVersion || findContainer() !== container) return;
+      cachedPosts = result.posts;
       cachedAt = Date.now();
-      storePosts(posts);
-      renderPosts(container, posts);
+      cachedEtag = result.etag || "";
+      cachedFingerprint = computePostsFingerprint(cachedPosts);
+      cachedTemplateFragment = null;
+      storePosts(cachedPosts, cachedEtag, cachedFingerprint);
+      renderPosts(container, cachedPosts, cachedFingerprint);
     } catch (error) {
-      if (error.name === "AbortError" || currentVersion !== requestVersion) return;
+      if (error?.name === "AbortError" || currentVersion !== requestVersion) return;
       console.error("Error building friends circle:", error);
       container.replaceChildren(createMessage("加载朋友圈失败，请稍后重试。", true));
     } finally {

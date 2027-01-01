@@ -167,179 +167,215 @@ P.S. [送明信片的活动](/posts/postcard-v1/)还在，长期有效哦 AWA
 
 ---
 
-## Linux 下如何系统优化 Chrome：兼顾省内存、低功耗与流畅度
+## Linux 上的 Chrome，怎么省内存又省电？
 
-- Title: Linux 下如何系统优化 Chrome：兼顾省内存、低功耗与流畅度
+- Title: Linux 上的 Chrome，怎么省内存又省电？
 - URL: https://blog.noah0932.top/posts/Chrome-Linux-Optimization-Guide/
 - Author: Noah
 - Published: 2026-12-20
-- Updated: 2026-12-28
+- Updated: 2027-01-02
 - Categories: 教程
 - Tags: 教程, 软件工具, Linux, 性能优化
-- Summary: 基于 Intel 12 代标压 + Iris Xe 核显 + 2.8K OLED 的 Linux 笔记本调优记录：避开常见的“负优化”启动参数，正确开启原生内存/节能双开关与 Intel iHD VA-API 视频硬解，兼顾省内存、低功耗与日常流畅度。
+- Summary: 开着几十个标签页，风扇一直转，到底该关哪一个？用 Chrome 任务管理器找出吃资源的网页，在 Deepin 25 上核对 Intel 核显视频硬解，再用 UPower 比较调整前后的耗电速度。
 
-Chrome 常年被吐槽是“内存杀手”和“笔记本续航刺客”，一搜教程满屏都是往启动命令里塞一堆“极限优化参数”。但实际测下来会发现，很多老教程里的参数其实是在**用省一点点内存，换更多的 CPU 耗电和卡顿**。
+我的 Chrome 标签栏经常挤到只剩一排小图标。查资料开的文档、刚翻到一半的帖子、过会儿还要看的视频，哪个都舍不得关。你们应该也有这种时候吧 qwq
 
-这篇基于我自己在 `Intel 12 代标压 + Iris Xe 核显 + 2.8K OLED` 的 Linux（Deepin 25 / Debian 系）笔记本上的折腾记录，整理一套**既省内存、又真正降功耗、还不牺牲体验**的 Chrome 优化方案。
+真等风扇转起来，我一般先按 **Shift + Esc**。有时关掉一个标签页，比清掉半排文档还管用。
 
----
+<link rel="stylesheet" href="/css/chrome-linux.css">
 
-## 一、先避开 3 个常见的“负优化”坑
+我用的是 Deepin 25，笔记本是 i5-12500H、Iris Xe 核显和一块 2.8K OLED 屏。下面用这台机器举例。驱动那段是给 Intel 核显用户写的，换了别的显卡也可以直接看浏览器里的检查方法。
 
-在动手改配置之前，先把网上流传很广、但对**笔记本续航**往往起反效果的 3 个操作排掉：
+<nav class="cl-index" aria-label="按使用场景跳转">
+  <a href="#标签页开得多">
+01
+标签页开得多<small>看内存和 CPU</small></a>
+  <a href="#看视频时风扇响">
+02
+看视频时风扇响<small>查当前解码器</small></a>
+  <a href="#拔电以后掉电快">
+03
+拔电以后掉电快<small>量整机放电功率</small></a>
+</nav>
 
-| 常见做法 | 真实后果 | 建议 |
-| :--- | :--- | :--- |
-| `--disable-features=BackForwardCache` | 省了一点点缓存内存，但每次点**后退/前进**都要整页重新请求网络、重新解析执行 JS，**更费电也更慢** | **保留开启**（去掉该禁用项） |
-| `--js-flags=--optimize-for-size` | V8 引擎为了压缩代码体积会牺牲 JIT 优化效率，脚本执行耗费更多 CPU 周期 | **追求续航时移除** |
-| 盲目降低屏幕分辨率（如 2.8K → 1080p） | OLED/LCD 的物理像素点依然全部发光，非整数缩放还会让字体发糊，**对续航几乎零帮助** | 保持原生分辨率，改用 **`60 Hz` + 深色主题 + 适中亮度** |
+## 标签页开得多
 
-> **小提示**：`--disable-gpu-driver-bug-workarounds` 会跳过 Chromium 针对特定显卡驱动的已知 Bug 规避逻辑，在 Intel/X11 环境下有时反而引发异常唤醒或渲染问题。除非你确认自己的驱动版本需要它，否则建议测试对比后再决定是否保留。
+按 <kbd>Shift</kbd> + <kbd>Esc</kbd> 打开 [Chrome 任务管理器](https://support.google.com/chrome/answer/157179?hl=zh-Hans)。我会把同一张表排两次序。
 
----
+**第一次按内存占用排。** 如果前几名都是暂时用不着的文档，打开 `chrome://settings/performance`，把「省内存模式」设成「平衡」。闲置的标签页还留在原来的位置，切回去时会重新加载。
 
-## 二、第一步：开启 Chrome 原生“内存 + 节能”双开关（全平台通用）
+**第二次按 CPU 排。** 把手从鼠标上拿开，等十几秒，看谁还在往前排挤。一个早就切到后台的直播间、一张不断刷新的监控大屏，甚至某个扩展，都值得单独关掉或暂停一下，再看读数。
 
-打开浏览器访问 `chrome://settings/performance`，建议按如下配置：
+为什么要看两遍？假设一页文档占了 600 MB 内存，CPU 一直接近零。旁边的网页只占 150 MB，却一直在刷新图表。要给编译腾内存，我会先收起文档。想让风扇歇一会儿，我会先停掉那张图表。
 
-1. **内存节省程序（Memory Saver）**：设为 **“最大（积极）”**
-   - 自动释放长期不看标签页的内存，重新切回去时再按需重载。
-   - **收益**：常开 30～50 个标签页时，内存占用通常可降掉 30%～50%。
-2. **节能模式（Energy Saver）**：设为 **“电脑使用电池时启用”**
-   - 拔电后自动限制后台标签页的 JS 定时器、动图/GIF 帧率和平滑滚动开销，对**多网页党**效果极佳。
-3. **OLED 屏幕用户加分项：深色模式**
-   - OLED 的纯黑像素几乎零功耗。除系统与扩展主题外，也可在 `chrome://flags` 中按需开启 `Auto Dark Mode for Web Contents`（强制深色网页，遇到个别网页配色异常可随时关掉）。
+<strong>经常切回去的页面，给它留个例外</strong>
 
-### 进阶：离线直接写入 `Local State`（适合脚本化批量配置）
+我最烦的就是查完资料切回在线编辑器，先看它转半天圈。可以在同一页的「始终让这些网站保持活动状态」里加上编辑器域名。要是开着一堆很少回看的资料页，内存还是紧张，再试「最大值」。
 
-先**完全退出 Chrome**，备份 `~/.config/google-chrome/Local State`，再检查或写入 `performance_tuning` 字段（以下为 Chromium 常见枚举值：`high_efficiency_mode.state = 2` 表示按策略启用、`aggressiveness = 2` 表示更积极回收；`battery_saver_mode.state = 2` 表示“使用电池时启用”）：
+正在通话、播放音频、下载文件或填写表单的页面，Chrome 可能会让它继续工作。[官方说明](https://support.google.com/chrome/answer/12929150?hl=zh-Hans)里列了更多例外。没保存的稿子，还是先按一下保存最踏实。
 
-```json
-{
-  "performance_tuning": {
-    "high_efficiency_mode": {
-      "aggressiveness": 2,
-      "state": 2
-    },
-    "battery_saver_mode": {
-      "state": 2
-    }
-  }
-}
+## 看视频时风扇响
+
+有个很容易误判的地方。打开 `chrome://gpu`，找到绿色的 `Hardware accelerated`，是不是就可以收工了？
+
+我还会再看一眼播放器。同一个网站，画质从 1080p 调到 4K，有时连视频编码都换了。**显卡能解哪些格式、Chrome 能用哪些格式、眼前这段视频实际交给了谁**，得分开看。
+
+<ol class="cl-route">
+  <li><b>系统驱动</b>
+在终端运行 <code>vainfo</code>，找到视频编码对应的 <code>VAEntrypointVLD</code> 解码条目。
+</li>
+  <li><b>浏览器支持</b>
+在 <code>chrome://gpu</code> 的 Video Acceleration Information 里核对编码和分辨率。列表为空时，往下翻到 Log Messages 看报错。
+</li>
+  <li><b>当前播放器</b>
+让视频继续播放，另开 <code>chrome://media-internals</code>。按网址找到对应的播放器，在属性里搜索 <code>decoder</code>。
+</li>
+</ol>
+
+[Chromium 的排查文档](https://chromium.googlesource.com/chromium/src/+/HEAD/docs/gpu/vaapi.md)用 `GpuVideoDecoder` 举例。不同版本的字段名和显示方式会变，别只盯着 `VaapiVideoDecoder` 这一个名字。要是看到 `Dav1dVideoDecoder`，这段 AV1 视频走的就是软件解码。
+
+<details>
+<summary>我这台 Deepin 笔记本的实际输出</summary>
+
+下面是我在 i5-12500H 上跑出来的结果，挑了三行常见格式。驱动版本是 Intel iHD 24.2.2。
+
+```text
+VAProfileH264High    : VAEntrypointVLD
+VAProfileVP9Profile0 : VAEntrypointVLD
+VAProfileAV1Profile0 : VAEntrypointVLD
 ```
 
-> 修改后重启 Chrome，前往 `chrome://settings/performance` 核对界面显示是否与预期一致。
+假如播放器用的是 AV1，我就拿最后一行去对照 Chrome 的加速列表。只查到 H.264 那一行，还回答不了这段 AV1 视频能不能硬解。
 
----
+</details>
+<details>
+<summary>没有 vainfo，或者驱动没加载</summary>
 
-## 三、第二步：Linux 下开启 Intel 核显硬解（VA-API）与 GPU 加速
-
-很多网页里藏着自动播放的视频、直播封面、动图。如果 Linux 版 Chrome 没走核显硬解，CPU 软解一瞬间就能把整机功耗拉高 **5～8 W**。
-
-### 1. 安装并确认 Intel 驱动（Debian / Ubuntu / Deepin）
-
-Intel 11 代及更新平台（Iris Xe / UHD / Arc）需要 `intel-media-va-driver-non-free`（提供 `iHD` 驱动）：
+在使用 APT 的 Deepin、Debian 上，先看看软件源里有哪些包，哪些已经装过。
 
 ```bash
-sudo apt update
-sudo apt install intel-media-va-driver-non-free vainfo
-
-# 验证硬解支持（输出中应能看到 VAProfileH264 / VP9 / HEVC / AV1 等 VLD 项）
-LIBVA_DRIVER_NAME=iHD vainfo
+apt-cache policy vainfo \
+  intel-media-va-driver \
+  intel-media-va-driver-non-free
 ```
 
-### 2. 配置用户级 `.desktop` 启动项（升级不丢）
-
-不要直接改 `/usr/share/applications/google-chrome.desktop`（软件更新会被覆盖），先复制到用户目录并做一份备份：
+已经有可用的驱动，只缺检查工具，装 `vainfo` 就行。
 
 ```bash
-mkdir -p ~/.local/share/applications
-cp -a /usr/share/applications/google-chrome.desktop ~/.local/share/applications/google-chrome.desktop
-cp -a ~/.local/share/applications/google-chrome.desktop ~/.local/share/applications/google-chrome.desktop.bak
+sudo apt install vainfo
+vainfo
 ```
 
-用编辑器打开 `~/.local/share/applications/google-chrome.desktop`，在所有 `Exec=` 行（主启动项、新建窗口、无痕窗口）中使用如下推荐参数（**把 `/path/to/google-chrome` 替换为你原文件中实际的 Chrome 可执行路径**，例如 Deepin 下通常是 `/opt/apps/cn.google.chrome-pre/files/google/chrome/google-chrome`，Ubuntu/Debian 下通常是 `/usr/bin/google-chrome-stable`）：
+我这台机器装的是 `intel-media-va-driver-non-free`。[Debian 也提供 intel-media-va-driver](https://packages.debian.org/trixie/intel-media-va-driver)。先按自己的显卡和发行版选驱动，已有正常的解码条目就不必为了跟我一样去换包。
+
+如果终端连不上图形会话，可以指定渲染设备。先列出本机的设备节点，下面第二条命令用的是我这台机器上的路径。
 
 ```bash
-Exec=env LIBVA_DRIVER_NAME=iHD /path/to/google-chrome \
-  --disable-background-networking \
-  --no-default-browser-check \
-  --process-per-site \
-  --renderer-process-limit=16 \
-  --enable-gpu-rasterization \
-  --enable-zero-copy \
-  --enable-features=CanvasOopRasterization,ThrottleDisplayNoneAndVisibilityHiddenCrossOriginIframes,AcceleratedVideoDecodeLinuxGL,AcceleratedVideoDecodeLinuxZeroCopyGL \
-  --disable-features=SpareRendererForSitePerProcess %U
+ls /dev/dri/renderD*
+vainfo --display drm \
+  --device /dev/dri/renderD128
 ```
 
-> **重要格式提醒**：上面是为了方便阅读做的折行；写入 `.desktop` 文件时**必须合并成同一行**，不能带反斜杠 `\`！且无痕窗口行需保留原本的 `--incognito`、后两行不带 `%U`。
+有独显的笔记本可能会列出多个节点。确认查的是哪张卡，再和 Chrome 对照。
 
-### 3. 逐条参数解析（知其所以然）
+</details>
 
-| 参数 | 作用 | 取舍说明 |
-| :--- | :--- | :--- |
-| `env LIBVA_DRIVER_NAME=iHD` | 强制指定 Intel 新一代 `iHD` 硬解驱动 | 避免误加载老旧的 `i965` 驱动 |
-| `AcceleratedVideoDecodeLinuxGL` | 启用 Linux OpenGL 路径 VA-API 视频硬解 | 核心省电项，大幅降低视频播放功耗 |
-| `AcceleratedVideoDecodeLinuxZeroCopyGL` | 启用硬解零拷贝，减少内存与总线搬运 | 若播放视频偶发花屏/绿屏，**单独去掉这一项**即可 |
-| `--enable-gpu-rasterization` / `--enable-zero-copy` / `CanvasOopRasterization` | 把网页光栅化与 Canvas 渲染卸载到 GPU | 滚动更跟手、减少 CPU 拷贝开销 |
-| `ThrottleDisplayNoneAndVisibilityHiddenCrossOriginIframes` | 节流隐藏的跨域 iframe（常见广告、埋点统计） | 多标签页场景非常实用 |
-| `--process-per-site` + `--renderer-process-limit=16` | 同站点共享渲染进程并限制进程总数上限 | 明显压低内存，但同站点崩溃影响面略大；追求极端稳定可去掉 |
-| `--disable-features=SpareRendererForSitePerProcess` | 禁止常驻预热一个空白渲染进程 | 少占一份基础内存 |
-| `--disable-background-networking` | 关闭部分非必要后台联网请求 | 减少唤醒与流量 |
+如果系统能解，Chrome 那一栏却是空的，我会先看「设置 → 系统」里的图形加速开关。调整后按提示重新启动浏览器，再播放**同一段视频、同一个清晰度**。Linux 下 VA-API 的可用性还取决于浏览器构建和图形环境，单靠一串启动参数很难保证结果。
 
-### 4. 校验并刷新桌面快捷方式缓存
+## 拔电以后掉电快
+
+不少教程写到这里，会让你去「性能」里打开「节能模式」。可我用的是 Linux。[Chrome 帮助页](https://support.google.com/chrome/answer/12929150?hl=zh-Hans)列出的适用设备是带电池的 Windows 电脑、Mac 和 Chromebook。你的设置里要是没有这个开关，可以直接往下看。
+
+屏幕这边我习惯保留原生分辨率，先调到看着舒服的亮度。如果平时开高刷，出门可以试试 60 Hz。滚动长网页时很容易感觉到区别，值不值得换，就看下面这组对照了。
+
+在装有 [UPower](https://upower.freedesktop.org/docs/Device.html) 的笔记本上，拔掉充电器，在终端里运行下面两行。
 
 ```bash
-desktop-file-validate ~/.local/share/applications/google-chrome.desktop
-update-desktop-database ~/.local/share/applications
+bat=$(upower -e | grep -m1 '/battery_')
+LC_ALL=C upower -i "$bat"
 ```
 
----
+确认 `state` 是 `discharging`。接着找两个容易看混的值。
 
-## 四、第三步：多标签页党的额外省电利器
+<dl class="cl-units">
 
-1. **轻量广告拦截（强烈推荐）**：安装 **uBlock Origin Lite**（兼容 Manifest V3）。很多网页耗电大头不是正文，而是后台不断轮询的广告脚本、追踪器与动态横幅。
-2. **配合系统层省电**：
-   - 在 **TLP / 电源管理**中确保离电启用 `PCIE_ASPM=powersupersave` 与 **NVMe APST**，让 CPU 在阅读网页的间隙能顺利进入 `PC8 / PC10` 深度休眠；
-   - OLED 屏幕离电建议切到 **`60 Hz`**（实测与 `120 Hz` 差距明显）。
-3. **养成用完即关的习惯**：视频直播流、WebGL 3D 展示页、在线绘图/编辑器这类持续重绘的页面，就算切到后台也容易拉高唤醒，看完顺手关闭最省心。
+<dt>energy <small>Wh</small></dt><dd>电池里还剩多少电。估算还能用多久，看这一项。</dd>
 
----
+<dt>energy-rate <small>W</small></dt><dd>整台电脑此刻的放电功率。屏幕、CPU、显卡都算在内。</dd>
 
-## 五、第四步：验证优化是否真正生效
+</dl>
 
-全部关闭并重新启动 Chrome 后，逐项检查：
+如果第一条命令没找到电池，先单独运行 `upower -e` 核对设备路径。有两块电池的机器要留意选中了哪一块。插着电或者电池没在放电时，看到 0 W 也很正常。
 
-1. **性能开关**：打开 `chrome://settings/performance`，确认 **内存节省程序（最大）** 与 **节能模式（使用电池时启用）** 均为开启状态。
-2. **GPU 与视频硬解**：打开 `chrome://gpu`，查看：
-   - `Graphics Feature Status` 中 `Rasterization`、`Canvas`、`Video Decode` 应显示 **`Hardware accelerated`**；
-   - 下方 `Video Acceleration Information` 列表中应能看到 H.264 / VP9 / HEVC / AV1 等硬解格式。
-3. **播放实测**：打开一个 1080p/4K 视频后，另开标签访问 `chrome://media-internals`，点击对应播放器记录，确认 `kVideoDecoderName` 显示为 **`VaapiVideoDecoder`**（而非 `FFmpegVideoDecoder` / `Dav1dVideoDecoder` 等软解）。
-4. **回滚方法**：如果更新后出现渲染异常或视频花屏，先尝试移除 `AcceleratedVideoDecodeLinuxZeroCopyGL`；想完全还原只需用备份覆盖即可：
+## 省下的电能多用多久
 
-```bash
-cp -a ~/.local/share/applications/google-chrome.desktop.bak ~/.local/share/applications/google-chrome.desktop
-update-desktop-database ~/.local/share/applications
-```
+举个例子，电池还剩 36 Wh，整机平均功率从 12 W 降到 9 W。看上去就差 3 W，换算下来，能从 3 小时用到 4 小时。下面填的是这组**示例数字**，可以换成你自己的读数。
 
----
+<chrome-runtime class="cl-calc">
 
-## 总结：一张速查表收尾
+<strong>续航对照</strong><button type="button" hidden>恢复示例</button>
 
-| 目标 | 最值得做的操作 |
-| :--- | :--- |
-| **降内存** | 内存节省程序（最大） + `--process-per-site` + `--renderer-process-limit=16` + 禁预热进程 |
-| **降待机/网页功耗** | 节能模式（离电自动开） + uBlock Origin Lite + 保持 `BackForwardCache` + 移除 `--optimize-for-size` |
-| **降视频功耗** | `intel-media-va-driver-non-free` + `LIBVA_DRIVER_NAME=iHD` + `AcceleratedVideoDecodeLinuxGL` |
-| **OLED 屏幕省电** | `60 Hz` 刷新率 + 深色主题 + 适中亮度（**不要降分辨率**） |
+    <label>剩余电量
+<input type="number" value="36" min="0.1" max="1000" step="any" inputmode="decimal" aria-label="剩余电量，瓦时">Wh
+</label>
+    <label>调整前
+<input type="number" value="12" min="0.1" max="1000" step="any" inputmode="decimal" aria-label="调整前平均功率，瓦">W
+</label>
+    <label>调整后
+<input type="number" value="9" min="0.1" max="1000" step="any" inputmode="decimal" aria-label="调整后平均功率，瓦">W
+</label>
 
-如果你也是 Linux 笔记本用户，配完这套后平时看文档、挂网页和看视频的功耗表现都会稳不少。遇到花屏或某些驱动版本的兼容问题，欢迎在评论区一起交流排查~
+调整前
+<i><b style="width:75%"></b></i><strong>3 小时</strong>
+
+调整后
+<i><b style="width:100%"></b></i><strong>4 小时</strong>
+
+  <output aria-live="polite">按相同的剩余电量估算，调整后多用约 1 小时。</output>
+</chrome-runtime>
+
+算法就是**剩余电量 ÷ 平均放电功率**。出门能不能真多撑一小时，还得看你接下来是在读博客，还是在编译一个 Rust 项目（笑）。
+
+要是想把这个对照做得靠谱点，我会这样测。
+
+1. 固定亮度、网络和电源模式，选一段能重复播放的视频，锁定画质。等视频播稳，先记下几次功率，取个平均值。
+2. 只改一项。比如把刷新率从 120 Hz 调到 60 Hz。同一段视频从头再放一次，按刚才的间隔记录同样多的读数。
+3. 再切回原来的设置跑一轮。如果两次 120 Hz 的结果相差得比换刷新率还多，这一轮我就不急着下结论。
+
+## 以前加过的启动参数怎么办
+
+打开 `chrome://version`，找到「命令行」。要是以前照着教程改过启动器，先留一份原样备份。我会优先检查这几项。
+
+<details>
+<summary>点后退要等页面重载</summary>
+
+看看有没有 `--disable-features=BackForwardCache`。Chrome 的[往返缓存](https://web.dev/articles/bfcache?hl=zh-cn)可以保留符合条件的页面状态，连滚动位置和脚本状态都能恢复。若这个开关里写了多个功能名，只移除其中的 `BackForwardCache`，再试一次刚才的页面。
+
+</details>
+<details>
+<summary>为了省内存，限制过进程数</summary>
+
+我会先撤掉自己加的 `--renderer-process-limit=16` 和 `--process-per-site`，重新检查最常开的那组标签页。进程少了几个，不能直接说明省下了多少内存。切回编辑器要不要等、开视频会不会卡，也都得算进去。
+
+</details>
+<details>
+<summary>改完启动项后，视频花屏了</summary>
+
+先恢复自己改动前的启动配置，让 Chrome 按默认方式选择图形路径。尤其留意手动指定的 `LIBVA_DRIVER_NAME`、零拷贝实验选项和 `--disable-gpu-driver-bug-workarounds`。保存工作，完全退出 Chrome，再从原来的入口启动，回到 `chrome://version` 核对参数是否已撤掉。
+
+要是改的是用户目录下的 `.desktop` 文件，记得保留原有的启动路径、网址占位符和无痕窗口参数。不同发行版的文件名和路径可能不同，别把整行照搬过去。
+
+</details>
+
+折腾到最后，我还是舍不得关那一排标签页。能让放了几天的资料页安静待着，切回正在写的文章不用等，拔电看完一集视频风扇也能歇会儿，我就挺满意了。
+
+要是你也碰到「明明显示支持硬解，播放时 CPU 还是很高」，欢迎在评论区贴一下显卡型号、Chrome 版本、视频编码和解码器名称。播放器里带私人链接的部分记得打码。
 
 ## 延伸阅读
 
-- [我把小米互联服务（HyperConnect）移植到了 Linux：支持互传、剪贴板与妙享桌面](/posts/HyperConnect-Linux/)
-- [深入拆解 HyperConnect Linux 守护进程：用 Rust 实现 mDNS 发现、ECDH 握手与 KCP 可靠传输](/posts/HyperConnect-Rust-Protocol-Deep-Dive/)
-- [3 分钟实现手机、平板与电脑远程操控 Windows 云电脑（服务器）](/posts/windowsapp/)
+- [我把小米互联服务（HyperConnect）移植到了 Linux！](/posts/HyperConnect-Linux/)
+- [一张照片怎么传到 Linux？拆解 HyperConnect 的 Rust 守护进程](/posts/HyperConnect-Rust-Protocol-Deep-Dive/)
+- [用手机、平板和电脑连接 Windows 云电脑](/posts/windowsapp/)
 
 ---
 
@@ -349,7 +385,7 @@ update-desktop-database ~/.local/share/applications
 - URL: https://blog.noah0932.top/posts/AI-Gateway-SSE-Backpressure-Failover/
 - Author: Noah
 - Published: 2026-12-04
-- Updated: 2026-12-28
+- Updated: 2026-12-25
 - Categories: 技术笔记
 - Tags: 网络协议, AI, 性能优化, 边缘计算, Next.js, 架构
 - Summary: 结合自建 AI 站点的网关实践，拆解 LLM 流式 SSE 代理中的 UTF-8 分片边界、Web Streams 背压传导、TTFT 首字超时与总超时解耦、客户端断连止损及多上游熔断切换。
@@ -661,371 +697,346 @@ export class UpstreamCircuitPool {
 
 ---
 
-## 深入拆解 HyperConnect Linux 守护进程：用 Rust 实现 mDNS 发现、ECDH 握手与 KCP 可靠传输
+## 一张照片怎么传到 Linux？拆解 HyperConnect 的 Rust 守护进程
 
-- Title: 深入拆解 HyperConnect Linux 守护进程：用 Rust 实现 mDNS 发现、ECDH 握手与 KCP 可靠传输
+- Title: 一张照片怎么传到 Linux？拆解 HyperConnect 的 Rust 守护进程
 - URL: https://blog.noah0932.top/posts/HyperConnect-Rust-Protocol-Deep-Dive/
 - Author: Noah
 - Published: 2026-12-02
-- Updated: 2026-12-28
+- Updated: 2027-01-02
 - Categories: 项目
-- Tags: 网络协议, Linux, 性能优化, 项目, Rust, 架构
-- Summary: 深入复盘小米互联 Linux 兼容层守护进程（continuity-runtime-linux）的底层实现：多网卡虚拟网桥下的 mDNS 组播过滤、P-256 ECDH + HKDF 信道协商，以及基于 Tokio 的 KCP 低延迟传输状态机调优。
+- Tags: 网络协议, Linux, 性能优化, HyperConnect, Rust, 架构
+- Summary: 小米互传的进度到了 100%，为什么下载目录里还没有文件？从一个 4 字节的 Rust 测试出发，跟着一张照片走过 mDNS 发现、Lyra 身份校验、KCP 控制消息和 TCP 文件流。
 
-上一篇介绍了我给 Linux 桌面做的 [小米互联服务（HyperConnect）兼容层](/posts/HyperConnect-Linux/) 的功能和使用方法，发出来之后有不少对底层实现感兴趣的盆友在问：为什么不直接全部用 Node/Electron 写，非要单独用 **Rust** 搓一个 `continuity-runtime-linux` 守护进程？
+[上篇写小米互传](/posts/HyperConnect-Linux/)时，我从手机往 Linux 桌面传了一张照片。给接收端写测试时，我把照片换成了 sample.bin，里面只有 4 个字节，拼起来就是 data。
 
-简单说就是：**Electron 主进程管 UI 窗口和系统托盘很顺手，但一旦碰到局域网多网卡组播、高频加密帧加解密、毫秒级 KCP 状态机驱动，以及和底层 `adb` / X11 剪贴板交互，还是把协议栈沉到一个独立异步 Rust 守护进程里最干净、最可控**。
+有一条断言看着挺奇怪。**4 个字节都收齐了，下载目录里还不能出现 sample.bin。**
 
-这篇不聊安装教程，专门把 `continuity-runtime-linux` 里最硬核的三块底层实现——**多网卡 mDNS 发现、P-256 ECDH 加密握手、Tokio 驱动的 KCP 传输状态机**——拎出来做一次完整复盘。
+<link rel="stylesheet" href="/css/hyperconnect-linux.css">
+<link rel="stylesheet" href="/css/hyperconnect-protocol.css">
 
----
+按字节数算，进度已经是 100% 了。点一下「收到结束记录」，看看哪一项变了。
 
-## 一、控制面与数据面分离的架构设计
+<fieldset class="hc-demo">
+  <legend>文件接收过程示意</legend>
 
-整个守护进程基于 `tokio` 多路异步运行时构建，Electron 前端只通过本地 Unix Domain Socket（UDS）发指令和收状态推送，协议握手与大文件分片完全不出 Rust 进程：
+sample.bin
+<small>文件流 7 · 共 4 字节</small>
 
-```text
-  ┌──────────────────────────┐        UDS / JSON-RPC         ┌──────────────────────────────────────┐
-  │   Electron Workbench     │◄─────────────────────────────►│     continuity-runtime-linux (Rust)  │
-  │  (UI / Tray / Drag&Drop) │   lanConnected / adbReady     │                                      │
-  └──────────────────────────┘                               │  1. Discovery Actor                  │
-                                                             │     ├─ mDNS Multicast (NIC filtered) │
-                                                             │     └─ Unicast IP Probe + 20s TTL    │
-                                                             │  2. Crypto & Session Actor           │
-                                                             │     └─ P-256 ECDH + HKDF + AES-GCM   │
-                                                             │  3. Data Plane & Device State        │
-                                                             │     ├─ Tokio UDP + KCP (nodelay)     │
-                                                             │     └─ ADB Track + scrcpy Launcher   │
-                                                             └──────────────────────────────────────┘
-                                                                          ▲            ▲
-                                                        UDP (mDNS / KCP)  │            │ TCP / USB
-                                                                          ▼            ▼
-                                                                 [ Xiaomi / REDMI Phone ]
-```
+    <label><input type="radio" name="hc-receive" value="start">
+开始接收
+</label>
+    <label><input type="radio" name="hc-receive" value="bytes" checked>
+收齐 4 字节
+</label>
+    <label><input type="radio" name="hc-receive" value="end">
+收到结束记录
+</label>
 
-把这三层拆开之后，之前前端最容易互相污染的状态也彻底解耦了——比如我在 [工作台](/assets/images/hyperconnect-device-workbench.png) 里区分「局域网连接（投屏未配对）」和「局域网连接 · 投屏已就绪」，本质上就是 Session Actor 的 `lan_connected` 和 ADB Tracker 的 `adb_ready` 两个独立原子状态在驱动。
+d
 
----
+a
 
-## 二、大坑一：Linux 桌面多网卡环境下的 mDNS 组播地狱
+t
 
-照着 RFC 6762 写一个监听 `224.0.0.251:5353` 的 UDP Socket 只要二十行代码，但拿到真正在跑的 Linux 桌面上一测，十台电脑里有八台扫不到手机，或者手机端扫出一个完全连不上的 IP。
+a
 
-原因很现实：**现代 Linux 开发者电脑上的虚拟网卡实在太多了**——Docker 的 `docker0` / `br-*` / `veth*`、KVM/Libvirt 的 `virbr0`、Tailscale/WireGuard 的 `tailscale0` / `wg0`，还有各种代理工具创建的 Clash/Mihomo `Meta` / `tun0` 虚拟网卡。
+<b>已接收 0 / 4 字节</b>
+临时文件已创建，等待第一块数据。
 
-如果直接用 `Ipv4Addr::UNSPECIFIED`（`0.0.0.0`）去调用 `join_multicast_v4`，内核只会把组播路由绑定到**默认路由对应的那一块接口**上（开着 TUN 代理时甚至直接进了 `tun0` 黑洞）；或者在回包 PTR/A 记录时把 `172.17.0.1` 广播给了手机，手机自然握手超时。
+<b>已接收 4 / 4 字节</b>
+数据还在临时文件里，目录中看不到 sample.bin。
 
-解决办法是：**枚举本机所有活动网卡，显式过滤虚拟桥接与点对点隧道，再逐个物理局域网接口绑定独立 Socket 加入组播组**：
+<b>已接收 4 / 4 字节</b>
+结束记录和长度都通过校验，sample.bin 可以打开了。
 
-```rust
-use if_addrs::{get_if_addrs, IfAddr};
-use socket2::{Domain, Protocol, Socket, Type};
-use std::net::{Ipv4Addr, SocketAddrV4};
+</fieldset>
 
-const MDNS_ADDR: Ipv4Addr = Ipv4Addr::new(224, 0, 0, 251);
-const MDNS_PORT: u16 = 5353;
+文件大小没变，文件却能打开了。手机最后发来的那条记录里，连一个字节的照片数据都没有。为什么少了它就不行？咱们从工作台上那台手机是怎么冒出来的说起。
 
-fn is_virtual_or_tunnel(name: &str) -> bool {
-    const PREFIXES: &[&str] = &[
-        "lo", "docker", "br-", "veth", "virbr", "vmnet", "vboxnet", "tun", "tap", "wg", "tailscale",
-        "mihomo", "Meta",
-    ];
-    PREFIXES.iter().any(|p| name.starts_with(p))
-}
+## 谁在跟手机说话
 
-pub fn collect_lan_ipv4_interfaces() -> std::io::Result<Vec<(String, Ipv4Addr)>> {
-    let mut result = Vec::new();
-    for iface in get_if_addrs()? {
-        if iface.is_loopback() || is_virtual_or_tunnel(&iface.name) {
-            continue;
-        }
-        if let IfAddr::V4(v4) = iface.addr {
-            let ip = v4.ip;
-            // 仅保留私网地址段 (10/8, 172.16/12, 192.168/16)，跳过链路本地 169.254/16
-            if ip.is_private() && !ip.is_link_local() {
-                result.push((iface.name, ip));
-            }
-        }
-    }
-    Ok(result)
-}
+在 Linux 上打开小米互联，窗口和托盘归 Electron 管。进程列表里还有个叫 `mi-continuity-linux` 的家伙，它就是我用 Rust 写的守护进程。下文的代码都取自 [v2.0.5.610-2](https://github.com/Noah0932/hyperconnect-linux/tree/v2.0.5.610-2/continuity-runtime-linux)。
 
-pub fn bind_mdns_socket_for_interface(local_ip: Ipv4Addr) -> std::io::Result<std::net::UdpSocket> {
-    let socket = Socket::new(Domain::IPV4, Type::DGRAM, Some(Protocol::UDP))?;
-    socket.set_reuse_address(true)?;
-    #[cfg(unix)]
-    socket.set_reuse_port(true)?;
+拿设备列表举个例子。手机上线，Rust 端把新列表装进一条 JSON-RPC 通知，前面加上 4 个字节的大端长度，再交给专门的写线程。Electron 从本机的 Unix Socket 读到这条通知，就知道该更新工作台了。
 
-    socket.bind(&SocketAddrV4::new(Ipv4Addr::UNSPECIFIED, MDNS_PORT).into())?;
-    socket.set_multicast_if_v4(&local_ip)?;
-    socket.join_multicast_v4(&MDNS_ADDR, &local_ip)?;
-    socket.set_multicast_loop_v4(false)?;
-    socket.set_nonblocking(true)?;
-    Ok(socket.into())
-}
-```
-
-另外为了应对部分校园网/企业路由器直接丢弃 `224.0.0.251` 组播包的情况，我在 Discovery Actor 里做了两层兜底：
-
-1. **严格 20 秒缓存 TTL**：手机切飞行模式或换 Wi-Fi 时经常发不出 mDNS goodbye（`TTL=0`）包，因此节点超过 `20s` 未续期自动逐出在线表；
-2. **定向单播探测**：允许用户在弹窗里输入手机局域网 IP，直接向手机端口发起单播服务查询，绕开 AP 组播隔离。
-
----
-
-## 三、P-256 ECDH + HKDF 信道协商与抗重放帧设计
-
-小米互联底层的 Lyra 传输链路要求对互传文件流和剪贴板荷载做端到端加密。在守护进程里，每次会话建立时双方会交换临时椭圆曲线公钥，并通过 **P-256 ECDH** 协商出共享密钥，再经过 **HKDF-SHA256**（绑定握手双方身份上下文 `info`）派生出双向独立的 **AES-256-GCM** 会话密钥与 IV 前缀：
+<details>
+<summary>
+看一条通知怎么装帧
+<small>main.rs</small></summary>
 
 ```rust
-use aes_gcm::{
-    aead::{Aead, KeyInit, Payload},
-    Aes256Gcm, Nonce,
-};
-use hkdf::Hkdf;
-use p256::{ecdh::EphemeralSecret, EncodedPoint, PublicKey};
-use rand_core::OsRng;
-use sha2::Sha256;
-
-pub struct SessionCipher {
-    cipher: Aes256Gcm,
-    iv_prefix: [u8; 4],
-    tx_seq: u64,
-    rx_max_seq: u64,
-}
-
-impl SessionCipher {
-    pub fn derive_from_handshake(
-        my_secret: EphemeralSecret,
-        peer_pub_bytes: &[u8],
-        transcript_salt: &[u8],
-        role_info: &[u8],
-    ) -> Result<Self, &'static str> {
-        let peer_point = EncodedPoint::from_bytes(peer_pub_bytes).map_err(|_| "invalid peer point")?;
-        let peer_pub = PublicKey::from_encoded_point(&peer_point)
-            .into_option()
-            .ok_or("invalid P-256 public key")?;
-
-        let shared = my_secret.diffie_hellman(&peer_pub);
-        let hk = Hkdf::<Sha256>::new(Some(transcript_salt), shared.raw_secret_bytes());
-
-        let mut okm = [0u8; 36]; // 32B AES-256 key + 4B fixed nonce salt
-        hk.expand(role_info, &mut okm).map_err(|_| "hkdf expand failed")?;
-
-        let cipher = Aes256Gcm::new_from_slice(&okm[..32]).map_err(|_| "cipher init failed")?;
-        let mut iv_prefix = [0u8; 4];
-        iv_prefix.copy_from_slice(&okm[32..36]);
-
-        Ok(Self {
-            cipher,
-            iv_prefix,
-            tx_seq: 1,
-            rx_max_seq: 0,
-        })
-    }
-
-    fn build_nonce(&self, seq: u64) -> Nonce<aes_gcm::aes::cipher::consts::U12> {
-        let mut raw = [0u8; 12];
-        raw[..4].copy_from_slice(&self.iv_prefix);
-        raw[4..].copy_from_slice(&seq.to_be_bytes());
-        *Nonce::from_slice(&raw)
-    }
-
-    pub fn encrypt_frame(&mut self, aad: &[u8], plaintext: &[u8]) -> Result<(u64, Vec<u8>), &'static str> {
-        let seq = self.tx_seq;
-        self.tx_seq = self.tx_seq.checked_add(1).ok_or("nonce sequence overflow")?;
-        let nonce = self.build_nonce(seq);
-        let ct = self
-            .cipher
-            .encrypt(&nonce, Payload { msg: plaintext, aad })
-            .map_err(|_| "encrypt failed")?;
-        Ok((seq, ct))
-    }
-
-    pub fn decrypt_frame(&mut self, seq: u64, aad: &[u8], ciphertext: &[u8]) -> Result<Vec<u8>, &'static str> {
-        // KCP 保证按序交付后，严格递增校验即可阻断重放与 Nonce 重用
-        if seq <= self.rx_max_seq {
-            return Err("replayed or out-of-order nonce");
-        }
-        let nonce = self.build_nonce(seq);
-        let pt = self
-            .cipher
-            .decrypt(&nonce, Payload { msg: ciphertext, aad })
-            .map_err(|_| "decrypt authentication failed")?;
-        self.rx_max_seq = seq;
-        Ok(pt)
+fn send_frame(tx: &mpsc::Sender<Vec<u8>>, val: &Value) {
+    if let Ok(bytes) = serde_json::to_vec(val) {
+        let len = (bytes.len() as u32).to_be_bytes();
+        let mut frame = Vec::with_capacity(4 + bytes.len());
+        frame.extend_from_slice(&len);
+        frame.extend_from_slice(&bytes);
+        let _ = tx.send(frame);
     }
 }
 ```
 
-这里最关键的一点是 **12 字节 GCM Nonce 由 `4B HKDF 随机前缀 + 8B 单调递增序列号` 拼接**，且发送/接收方向使用不同的 `role_info`（如 `b"hyperconnect-c2p-v1"` / `b"hyperconnect-p2c-v1"`）派生独立密钥，彻底杜绝双向信道在同一个序列号下撞 Nonce 导致 GCM 密钥流泄漏的风险。
+[查看发送通知的完整实现](https://github.com/Noah0932/hyperconnect-linux/blob/v2.0.5.610-2/continuity-runtime-linux/src/main.rs#L329-L347)
 
----
+</details>
 
-## 四、基于 Tokio 驱动的 KCP 状态机与背压调优
+这里我用的是 [Rust 标准库的线程和通道](https://github.com/Noah0932/hyperconnect-linux/blob/v2.0.5.610-2/continuity-runtime-linux/src/main.rs#L1990-L2058)。不同设备的连接任务可以各自跑，往工作台回消息时，都把完整的一帧交给同一个写线程。这样两台手机同时上线，也不会把两段 JSON 写到一起。
 
-小米互传的数据通道走的是 **UDP 之上的 KCP 协议**（`miLyraShareTransfer`）。相比 TCP，KCP 在宿舍/家庭 Wi-Fi 偶发丢包（1%~5% 丢包率）下不需要走慢启动折半降窗，而是通过快速重传和极速模式把文件传输抖动压得很低。
+[设备列表](https://github.com/Noah0932/hyperconnect-linux/blob/v2.0.5.610-2/continuity-runtime-linux/src/main.rs#L227-L273)里有几个字段，正好能解释上一篇里那个容易让人误会的现象。`online` 表示设备在线，`fileTransfer` 表示能不能互传，`adbReady` 则是给投屏看的。**手机已经能收照片了，点开妙享桌面却还要配对**，这两个状态完全可以同时成立。
 
-但在异步 Rust（Tokio）里驱动 KCP 有两个经典陷阱：
+## mDNS 怎么找到手机
 
-1. **空转轮询烧 CPU**：很多入门示例会写一个每 `10ms` 唤醒一次的 `tokio::time::interval` 去无脑调 `kcp.update(now)`。桌面守护进程常驻后台时，哪怕没有任何文件在传，每 10ms 唤醒一次也会让笔记本一直掉不出深睡。
-   - **正解**：利用 `kcp.check(now)` 算出下一次**真正需要触发重传或 ACK 刷新的时间点**，动态更新 `tokio::time::sleep_until(next_deadline)`，空闲时只靠 `4s` 心跳包维持，CPU 占用直接贴近 `0%`。
-2. **发送窗口爆内存**：大文件（比如几个 GB 的录屏视频）读取速度远超 Wi-Fi 吞吐量，如果不限流地往 `kcp.send()` 灌数据，待确认队列会瞬间膨胀到几百 MB。
-   - **正解**：当 `kcp.wait_snd() >= snd_wnd * 2` 时暂停从文件读取 channel 拉新分片，等对端 ACK 腾出窗口后再恢复 `poll` 文件流；同时配合 `4s` 主动 Ping + `10s` 空闲超时，手机切出局域网后 10 秒内必定清理会话并刷新 UI 状态。
+假设笔记本连着 Wi-Fi，又插了网线，还开着代理。往组播地址发一个包，它会从哪张网卡出去？
+
+我在 [mdns.rs](https://github.com/Noah0932/hyperconnect-linux/blob/v2.0.5.610-2/continuity-runtime-linux/src/mdns.rs#L29-L67) 里先用 `getifaddrs` 枚举 IPv4 地址。接口要处于启用状态、支持组播，还要排除回环和点对点接口。地址也得再筛一遍，比如代理常用的 `198.18.0.0/15` 就会被跳过。光看网卡名，很容易漏掉换过名字的接口。
+
+接下来，守护进程让**同一个 UDP 套接字**在选中的各个接口上加入 224.0.0.251 组播组。发包前，再用 `IP_MULTICAST_IF` 指定出口。Wi-Fi 和有线网都符合条件，那就各问一遍。
+
+这里有个挺折腾人的兼容性细节。我要找 Lyra 服务、无线调试连接端口和配对端口。把三个问题塞进同一份 mDNS 报文，小米的 Lyra 服务会忽略它。最后的写法很朴素，**一包只问一个问题**。
+
+<details>
+<summary>
+三个服务，三份 PTR 查询
+<small>mdns.rs</small></summary>
 
 ```rust
-use kcp::Kcp;
-use std::time::{Duration, Instant};
-use tokio::net::UdpSocket;
-use tokio::sync::mpsc;
-
-pub async fn run_kcp_session(
-    socket: UdpSocket,
-    mut tx_rx: mpsc::Receiver<Vec<u8>>,
-    conv: u32,
-) -> std::io::Result<()> {
-    let start = Instant::now();
-    let now_ms = || start.elapsed().as_millis() as u32;
-
-    let mut kcp = Kcp::new(conv, UdpSink { socket: &socket });
-    // nodelay=true, interval=10ms, resend=2(两次跨越即快速重传), nc=true(关闭拥塞退避)
-    kcp.set_nodelay(true, 10, 2, true);
-    kcp.set_wndsize(256, 256);
-    kcp.set_mtu(1350)?;
-
-    let mut udp_buf = vec![0u8; 2048];
-    let mut last_peer_alive = Instant::now();
-    let ping_interval = Duration::from_secs(4);
-    let dead_timeout = Duration::from_secs(10);
-
-    loop {
-        let current = now_ms();
-        let next_update_ms = kcp.check(current);
-        let sleep_dur = Duration::from_millis(next_update_ms.saturating_sub(current) as u64)
-            .min(ping_interval);
-
-        // 背压控制：在途未确认分片超过两倍发送窗口时，暂停从上游读取文件分片
-        let can_accept_tx = kcp.wait_snd() < 512;
-
-        tokio::select! {
-            res = socket.recv(&mut udp_buf) => {
-                let n = res?;
-                if kcp.input(&udp_buf[..n]).is_ok() {
-                    last_peer_alive = Instant::now();
-                    kcp.update(now_ms())?;
-                }
-            }
-            Some(frame) = tx_rx.recv(), if can_accept_tx => {
-                kcp.send(&frame)?;
-                kcp.flush()?;
-            }
-            _ = tokio::time::sleep(sleep_dur) => {
-                let elapsed_since_alive = last_peer_alive.elapsed();
-                if elapsed_since_alive >= dead_timeout {
-                    return Err(std::io::Error::new(
-                        std::io::ErrorKind::TimedOut,
-                        "KCP peer heartbeat timeout (10s)",
-                    ));
-                }
-                if elapsed_since_alive >= ping_interval {
-                    // 发送轻量级应用层 Ping 维持 NAT 映射与存活探测
-                    kcp.send(b"\x00PING")?;
-                }
-                kcp.update(now_ms())?;
-            }
-        }
-    }
-}
+let services = [
+    "_lyra-mdns._udp.local",
+    "_adb-tls-connect._tcp.local",
+    "_adb-tls-pairing._tcp.local",
+];
+let mcast_packets: Vec<Vec<u8>> = services
+    .iter()
+    .map(|s| build_ptr_query(s, false))
+    .collect();
+let ucast_packets: Vec<Vec<u8>> = services
+    .iter()
+    .map(|s| build_ptr_query(s, true))
+    .collect();
 ```
 
-### 参数与体验对比
+如果手头已经有手机的 IP，还可以单独往这个地址发查询。第二组报文设置了 QU 位，请对方直接单播回复。
 
-| 配置项 | 默认参数 | 调优后参数 | 实际效果 |
-| :--- | :--- | :--- | :--- |
-| KCP 模式 | `nodelay(false, 40, 0, false)` | `nodelay(true, 10, 2, true)` | 弱网 Wi-Fi 下传大视频吞吐提升约 2.4x，剪贴板同步延迟稳定在 `< 25ms` |
-| 心跳与掉线判定 | 依赖系统 mDNS 过期 | `4s` Ping / `10s` 空闲剔除 + `20s` mDNS TTL | 手机切移动网络后 10s 内立即从在线态切换为离线，不再出现假连接 |
-| 投屏与局域网状态 | 单一 `connected` 布尔值 | 拆分为 `lanConnected` + `adbReady` | 杜绝「没配对无线 ADB 就点亮投屏按钮」导致的无响应 |
+[查看选择出口和发送查询的代码](https://github.com/Noah0932/hyperconnect-linux/blob/v2.0.5.610-2/continuity-runtime-linux/src/mdns.rs#L235-L285)
 
----
+</details>
 
-## 五、一点收尾感悟
+回包里还有个容易拿错的值。找无线调试端口时可以直接读 SRV 记录。找 Lyra 时，得从 TXT 记录里取出 `AppData`，做 Base64 解码，再从[设备广播数据](https://github.com/Noah0932/hyperconnect-linux/blob/v2.0.5.610-2/continuity-runtime-linux/src/mdns.rs#L421-L453)里读出 KCP 端口。拿着 IP 和这个端口，守护进程才知道该往哪儿发第一条握手消息。
 
-把这套守护进程从零用 Rust 写完、跨架构打通 `x86_64` 与 `ARM64` 打包、再到日常拿它天天传照片、贴代码、开妙享窗口，最大的体会是：**跨平台兼容层真正的难点从来不在某一个孤立 API，而在真实桌面环境里无数个边界条件的组合**——虚拟网卡、代理 TUN、路由表漂移、内存对齐断言、包管理签名源……每一个坑踩过去之后才能跑出丝滑的体验 QWQ。
+有时候手机刚断开 Wi-Fi，电脑还能翻出它的地址。[发现列表](https://github.com/Noah0932/hyperconnect-linux/blob/v2.0.5.610-2/continuity-runtime-linux/src/mdns.rs#L300-L320)会保留最近 20 秒见过的 Lyra 设备。已经连上的手机则有[另一套计时](https://github.com/Noah0932/hyperconnect-linux/blob/v2.0.5.610-2/continuity-runtime-linux/src/handshake.rs#L732-L753)，空闲 4 秒开始发心跳，连续 10 秒没收到对端的动静就判定超时。**记得手机的地址，和手机还在线，是两回事。**
 
-项目源码和发行包都放在 [GitHub](https://github.com/Noah0932/hyperconnect-linux) 和 [CNB 镜像](https://cnb.cool/noah0932/hyperconnect-linux) 里了，如果你也在用 Rust 折腾局域网协议或者 Linux 桌面工具，欢迎交流！
+## Lyra 怎么确认对方的身份
+
+同一个 Wi-Fi 下可能有好几台小米手机。刚才那份广播告诉了我一个地址，接下来还得确认，对面这台手机跟电脑登录的是不是同一个账号。
+
+**先算出共享秘密。** 守护进程为这次连接生成一对 P-256 临时密钥，把公钥放进 ClientHello。拿到手机的临时公钥后，双方各自用 ECDH 算出共享秘密。Linux 端用它解开手机发来的加密凭据。
+
+**再核对设备和账号。** [凭据校验](https://github.com/Noah0932/hyperconnect-linux/blob/v2.0.5.610-2/continuity-runtime-linux/src/handshake.rs#L161-L230)会检查证书的签发者、签名和有效期，也会比对账号与设备类型。有个细节值得单独拎出来。手机的签名覆盖了这次握手双方的临时公钥。这样才能把证书里的设备身份和眼前这次连接对应起来。电脑也要用自己的设备私钥签名，交给手机验证。
+
+**最后确认双方算出了同一把会话密钥。** [verify_finished](https://github.com/Noah0932/hyperconnect-linux/blob/v2.0.5.610-2/continuity-runtime-linux/src/handshake.rs#L232-L268) 用 HKDF-SHA256，结合共享秘密和双方这次握手提供的上下文，派生出 32 字节的会话密钥。守护进程用 AES-256-GCM 验证并解开手机的 Finished 消息，核对内容后才把连接标成已认证。
+
+握手完成后，双方还得交换各自支持的服务。比如[互传能力判断](https://github.com/Noah0932/hyperconnect-linux/blob/v2.0.5.610-2/continuity-runtime-linux/src/networking.rs#L135-L145)就要同时看到 `miLyraShare` 和 `miLyraShareTransfer`。这也解释了为什么工作台要把「在线」和「可以互传」分开显示。
+
+## KCP 怎么把乱序的包拼回来
+
+握手消息走 UDP，发得早的包不一定先到。为了让上层按顺序读到它们，我给协商通道写了一套精简的 KCP 收发逻辑。假设把 `hello world` 拆成两片，后半截先到了，接着又来了一份一模一样的后半截。上层会读到两个 world 吗？
+
+我把 [transport.rs 里的乱序测试](https://github.com/Noah0932/hyperconnect-linux/blob/v2.0.5.610-2/continuity-runtime-linux/src/transport.rs#L226-L241)按到达顺序列了一遍。注意看最后一列。
+
+收到的分片
+
+接收端的动作
+
+交给上层
+
+<i>1</i>world
+
+存起来，等第 0 片
+
+无
+
+<i>1</i>world
+
+重复，跳过
+
+无
+
+<i>0</i>hello␠
+
+两片到齐，按序拼接
+
+hello world
+
+<i>0</i>hello␠
+
+已经交付，跳过
+
+无
+
+表里的 ␠ 代表空格。接收端用一张按序号排序的 `BTreeMap` 暂存分片，再用 `receive_next` 记住下一片该读谁。第 0 片没到，第 1 片就在表里等。等缺口补上，按序读到分片倒计数为 0，才把完整消息交给上层。
+
+<details>
+<summary>
+看看测试里的四次收包
+<small>transport.rs</small></summary>
+
+```rust
+let tail = wire::packet(81, 0, 1, 0, b"world");
+t.ingest(&tail).unwrap();
+t.ingest(&tail).unwrap();
+assert!(t.ready.is_empty());
+let mut head = wire::packet(81, 0, 0, 0, b"hello ");
+head[5] = 1;
+t.ingest(&head).unwrap();
+assert_eq!(t.ready.pop_front().unwrap(), b"hello world");
+t.ingest(&head).unwrap();
+assert!(t.ready.is_empty());
+```
+
+这里的 `head[5] = 1` 表示这一片后面还有一片。只有第三次调用 `ingest` 后，队列里才有一条完整消息。
+
+</details>
+
+如果第 0 片一直没到呢？发送端会保留还没收到确认的分片。距离上次发送满 350 毫秒，下一次执行 [flush](https://github.com/Noah0932/hyperconnect-linux/blob/v2.0.5.610-2/continuity-runtime-linux/src/transport.rs#L94-L113) 时就会重发。这个协商通道把发送时的单包上限定在 1200 字节，扣掉 24 字节的头，每片最多装 1176 字节。
+
+## 照片到底走哪条路
+
+这时候如果拿照片大小除以 1176，算出来的包数可就差远了。刚才拼的是**协商消息**。在手机相册里选一张照片，点「小米互传」，接下来有两条通道要配合。
+
+<dl class="hc-lanes">
+
+<dt>KCP
+双向
+</dt><dd><strong>互传控制消息</strong>手机发来文件名和大小，电脑确认接收、请求文件流，保存后再回执。</dd>
+
+<dt>TCP
+手机 → 电脑
+</dt><dd><strong>照片数据</strong>手机把照片分成一条条加密记录发过来，最后再发一条内容为空的结束记录。</dd>
+
+</dl>
+
+互传的[控制通道](https://github.com/Noah0932/hyperconnect-linux/blob/v2.0.5.610-2/continuity-runtime-linux/src/file_channel.rs#L433-L463)单独用了 kcp 库，MTU 设为 1400，发送和接收窗口分别是 32 和 128。源码里还有个很诱人的数字，`set_nodelay` 的第二个参数是 20。它表示协议更新间隔为 20 毫秒，拿它当实测延迟就闹笑话了 qwq
+
+在 [TCP 接收端](https://github.com/Noah0932/hyperconnect-linux/blob/v2.0.5.610-2/continuity-runtime-linux/src/file_channel.rs#L378-L429)，一次读取可能连头都没收全，也可能顺带读进了下一条记录。我的做法是先攒够 10 字节的头，读出长度，等整条记录收齐，再交给 [file_stream.rs](https://github.com/Noah0932/hyperconnect-linux/blob/v2.0.5.610-2/continuity-runtime-linux/src/file_stream.rs#L58-L124) 做 AES-128-GCM 校验和解密。文件流用的是单独的密钥。
+
+调转方向，从 Linux 往手机发照片，还能看到一个很具体的背压问题。假设这次准备写 16 KiB，套接字只接下了前 6 KiB，剩下的 10 KiB 怎么办？
+
+[发送端](https://github.com/Noah0932/hyperconnect-linux/blob/v2.0.5.610-2/continuity-runtime-linux/src/share_sender.rs#L402-L460)把没写完的记录留在 `pending` 里，用 `pending_offset` 记下写到哪儿了。碰到 `WouldBlock` 就先退出这轮写入，下次从原处继续。**上一条没写完，就不读下一块文件。** 这样即使手机接收得慢，电脑也不会一个劲儿地往内存里塞照片。
+
+## 最后那条空记录
+
+现在回到开头的 sample.bin。测试直接给接收器送入解码后的数据块。第一块属于 7 号文件流，从偏移 0 开始，内容是 data。写完以后，进度确实已经到了 4 / 4。
+
+```rust
+assert!(
+    !directory
+        .join("sample.bin")
+        .exists()
+);
+```
+
+注意 `directory` 前面那个感叹号。这一行检查的是文件还不存在。那 4 个字节此时都在接收目录下的隐藏临时文件里。手机还得明确告诉我，**7 号流到偏移 4 为止，已经发完了**。这就是那条空记录的用处。它和普通数据一样要通过认证，拔掉网线造成的 TCP 断开可替代不了它。
+
+<details>
+<summary>
+从最后一块数据到文件可见
+<small>file_stream.rs</small></summary>
+
+```rust
+anyhow::ensure!(
+    chunk.stream == self.stream && chunk.offset == file.received(),
+    "File stream identity or offset mismatch"
+);
+let ended = chunk.data.is_empty();
+file.write(&chunk.data)?;
+self.received = file.received();
+if ended {
+    self.file.take().unwrap().commit(None)?;
+}
+Ok(ended)
+```
+
+[查看接收器](https://github.com/Noah0932/hyperconnect-linux/blob/v2.0.5.610-2/continuity-runtime-linux/src/file_stream.rs#L36-L54) · [查看开头的完整测试](https://github.com/Noah0932/hyperconnect-linux/blob/v2.0.5.610-2/continuity-runtime-linux/src/file_stream.rs#L189-L263)
+
+</details>
+
+收到结束记录，[commit](https://github.com/Noah0932/hyperconnect-linux/blob/v2.0.5.610-2/continuity-runtime-linux/src/file_store.rs#L87-L131) 还会核对实际字节数和清单里的文件大小。长度对得上，才调用 `sync_all` 同步文件内容，再用硬链接让完整文件以正式名字出现在目录里。已有同名照片，就试试「照片 (1).jpg」，原图留着。
+
+测试里还藏了另一个文件 partial.bin。清单写着 5 字节，实际只传了一个字母 x，就发来了结束记录。这回结束记录倒是到了，长度却对不上，目录里同样找不到 partial.bin。
+
+所以，进度条走到头，只能说明字节数够了。**接收端敢把文件交给你打开，才算这一张真的传完了。**
+
+## 在本地跑一遍
+
+在[项目仓库](https://github.com/Noah0932/hyperconnect-linux)根目录下，一条命令就能跑完这三个测试，分别对应 mDNS 查询、乱序重排和最后那条空记录。准备好 Rust 工具链和项目依赖就行，不用连手机。
+
+```bash
+cd continuity-runtime-linux
+cargo test --locked --lib -- \
+    filters_tun \
+    reorders_fragments \
+    receiver_requires_matching
+```
+
+跑完可以再看一眼[最后一个测试](https://github.com/Noah0932/hyperconnect-linux/blob/v2.0.5.610-2/continuity-runtime-linux/src/file_stream.rs#L189-L263)的开头。我故意先送了两块内容一模一样的 data，一块写错了流编号，另一块的偏移从 1 开始。它们都被拒绝了。算上最后那条空记录，为了收下这 4 个字节，接收器还真够挑剔的。
+
+[GitHub 源码](https://github.com/Noah0932/hyperconnect-linux) · [CNB 镜像](https://cnb.cool/noah0932/hyperconnect-linux) · [上一篇的功能演示和安装指南](/posts/HyperConnect-Linux/)
 
 ## 延伸阅读
 
-- [我把小米互联服务（HyperConnect）移植到了 Linux：功能演示与多发行版安装指南](/posts/HyperConnect-Linux/)
-- [Linux 下如何系统优化 Chrome：兼顾省内存、低功耗与流畅度](/posts/Chrome-Linux-Optimization-Guide/)
-- [高并发 AI 网关实战：Next.js 与流式 SSE 代理中的首字延迟优化、背压控制与多上游熔断](/posts/AI-Gateway-SSE-Backpressure-Failover/)
+- [Linux 下如何系统优化 Chrome，兼顾省内存、低功耗与流畅度](/posts/Chrome-Linux-Optimization-Guide/)
+- [高并发 AI 网关实战，聊聊 SSE 流式代理里的背压和首字延迟](/posts/AI-Gateway-SSE-Backpressure-Failover/)
 
 ---
 
-## 我把小米互联服务（HyperConnect）移植到了Linux！
+## 我把小米互联服务（HyperConnect）移植到了 Linux！
 
-- Title: 我把小米互联服务（HyperConnect）移植到了Linux！
+- Title: 我把小米互联服务（HyperConnect）移植到了 Linux！
 - URL: https://blog.noah0932.top/posts/HyperConnect-Linux/
 - Author: Noah
 - Published: 2026-12-01
-- Updated: 2026-12-28
+- Updated: 2027-01-02
 - Categories: 项目
-- Tags: 网络协议, 开源项目, Linux, 项目, Rust
-- Summary: 用 Rust 从零重写底层守护进程，将小米澎湃互联服务（HyperConnect）完整移植到 Linux 桌面！原生支持小米互传双向文件收发、跨设备剪贴板、妙享桌面多应用独立窗口与无线 ADB 配对，支持 APT、DNF、Pacman 与 AppImage 一键安装。
+- Tags: 网络协议, Linux, 项目, HyperConnect, Rust
+- Summary: 一台 REDMI，三个 Linux 窗口。我用 Rust 写了小米互联服务的 Linux 守护进程，打通了小米互传、跨设备剪贴板和妙享桌面。这篇记录怎么安装、怎么配对，以及发一张照片就闪退的原因。
 
-各位好鸭，好久没更新技术折腾向的项目啦 QWQ。
+各位好鸭，好久没写折腾电脑的事了 qwq
 
-因为我是一直拿Linux当主力桌面系统，平时主力机的话用的是小米/REDMI 手机，好眼馋的 Windows 端的小米互联服务——电脑上直接收发手机文件、跨设备复制粘贴、甚至开几个独立的手机应用窗口在桌面上划拉T T
+先看我的 Linux 桌面。左边是小米笔记，中间是相册，右边是手机桌面。**三个窗口，连的是同一台 REDMI K90 Ultra。**
 
-可惜官方一直只管 Windows 和 macOS，Linux 这边基本处于放飞自我的状态。前阵子抽空研究了下官方客户端的架构，于是索性直接用 **Rust** 从零给 Linux 端重写了一套原生互联守护进程（`mi-continuity-linux`），再把桌面端串起来，打包了 `x86_64` 和 `ARM64` 全套格式并刚刚把项目开源到了 GitHub 和 CNB 上面，欢迎各位佬来体验和围观 AWA！🎈
+<link rel="stylesheet" href="/css/hyperconnect-linux.css">
 
-![Linux 桌面多窗口妙享投屏实景](/assets/images/hyperconnect-mirrored-windows.jpg)
+  ![Linux 桌面上并排打开的手机笔记、相册和整屏镜像](/assets/images/hyperconnect-mirrored-windows.jpg)
 
----
+笔记和相册各有一个窗口，手机还停在桌面。
 
-## 目前已经搞定了哪些功能？
+我平时拿 Linux 当主力系统，手机用的是小米。写博客的时候，编辑器开在电脑上，配图在手机相册里，零零碎碎的想法又记在小米笔记里。光是把它们凑到一起就挺折腾的。
 
-简单来说，只要电脑和小米手机连在同一个局域网（或者插根 USB 线），下面这些日常高频功能基本都跑通了：
+眼馋了好久 Windows 上的小米互联服务，最后还是自己动手了 AWA
 
-- **妙享桌面 & 单应用独立窗口**：不仅支持完整手机屏幕镜像，还可以直接在工作台点开「相册」「笔记」「文件管理」「设置」等应用图标，通过 `scrcpy --new-display` 拉起独立虚拟屏幕窗口，互不打架，支持高清（`2400px / 6M`）和流畅（`1600px / 3M`）模式一键切换，插上 USB 线还能自动切满画质。
-- **小米互传双向文件收发**：走的是原生的 Lyra ECDH/ECDSA + KCP 加密链路（`miLyraShareTransfer`），手机分享菜单直接出现本机设备球，电脑拖文件到球上也能直接发给手机，接收的文件默认落在 `~/Downloads/HyperConnect`。
-- **跨设备剪贴板**：电脑和手机两边复制文字、图片，甚至 X11 文件管理器里复制的文件都可以直接互相粘贴。
-- **应用内无线 ADB 配对弹窗**：以前在 Linux 上配对无线调试都要手动敲命令行或者靠 `zenity` 弹黑框，这次直接把配对码和局域网 IP 探测做进了同主题的应用内弹窗里，哪怕路由器拦了 mDNS 组播也能手填 IP 定向探测。
-- **云服务与超级小爱**：像小米云相册、云笔记、查找设备、超级小爱对话以及米家家庭权限列表这些界面也能正常登录使用。
+我保留了 HyperConnect 原来的 Electron 界面，用 Rust 写了一个跑在 Linux 上的守护进程 `mi-continuity-linux`，负责发现手机、收发文件和同步剪贴板。投屏这块交给了 ADB 和 scrcpy，点一下工作台上的应用图标，就能单独开一个窗口。
 
-下面放几张实际截图大家感受下~
+这是我做的**非官方社区移植版**。只想传照片、复制粘贴的朋友，可以直接跳过后面的投屏设置。**这两项功能都不需要 ADB 授权。**
 
-![手机设备工作台与无线画质切换](/assets/images/hyperconnect-device-workbench.png)
+## 下载与安装
 
-![应用内无线调试配对弹窗](/assets/images/hyperconnect-wireless-pair.png)
+我打了 x86_64 和 ARM64 两套包。拿不准该下哪个，先在终端跑一下 `uname -m`。下载 deb 包时，`x86_64` 对应 amd64，`aarch64` 对应 arm64。
 
-![设备互联设置页](/assets/images/hyperconnect-settings-interconnect.png)
+  <a class="no-text-decoration" href="https://github.com/Noah0932/hyperconnect-linux/releases"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>GitHub 下载</a>
+  <a class="no-text-decoration" href="https://cnb.cool/noah0932/hyperconnect-linux/-/releases">CNB 国内镜像</a>
+  <a class="no-text-decoration" href="https://noah0932.github.io/hyperconnect-linux/">软件源 ↗</a>
 
-![小米互传设备球面板](/assets/images/hyperconnect-file-transfer.png)
+想先试试的话，下载对应架构的 **AppImage**，在文件属性里勾选「允许作为程序执行」，再双击打开就行。也可以解压 tar.gz，运行里面的 `./launch.sh`。
 
-![小米云相册与超级小爱](/assets/images/hyperconnect-cloud-album.png)
+习惯用包管理器的朋友，展开对应的一项就好。
 
-![超级小爱对话界面](/assets/images/hyperconnect-super-xiaoai.jpg)
+<details>
+<summary>
+Debian / Ubuntu / Deepin / Mint
+<small>APT</small></summary>
 
----
-
-## 折腾过程中踩过的几个大坑
-
-原本以为把握手协议和端口打通就完事了，结果真拿到真实桌面环境里天天用，还是踩出来不少离谱问题：
-
-1. **「手机没配对投屏也显示已连接」 & 离线状态延迟**
-   之前界面上只要 mDNS 扫描到了设备或者 Lyra 通了，工作台就会笼统显示在线/已连接，但其实 ADB 投屏通道还没授权。后来在守护进程里单独加了实时的 `adbReady` 状态追踪，把状态明确拆成了 **「局域网连接（投屏未配对）」** 和 **「局域网连接 · 投屏已就绪」**；顺便把 KCP 空闲心跳/超时（`4s` ping / `10s` 空闲超时）和 mDNS 缓存 TTL（`20s`）全收紧了一轮，手机断网后不会再挂个假在线状态在那儿。
-2. **小米互传一发图片就整个人没了（`SIGABRT` 闪退）**
-   在测试互传发送图片的时候，客户端每次生成缩略图都会直接核心转储退出，报错是 `VImage8.h` 里的断言失败。排查半天发现是原包内置的 `sharp 0.33.5`（`libvips 1.0.4`）和 Electron 40.2.1 的运行环境八字不合，直接把主程序运行时里的 `sharp` 升级替换成 `0.34.5`（`@img/sharp-libvips-*@1.2.4`）之后就彻底稳了。
-3. **Linux 桌面壳和 UI 细节适配**
-   原版客户端沿用 Windows/macOS 的 `titleBarOverlay` 思路，在 Linux 深色模态弹窗下右上角会莫名多一块不透明白块挡住界面，通知卡片也因为走了毛玻璃透明分支导致文字黑乎乎一片看不清、按钮还写着「前往访达查看」……于是干脆改成了纯 DOM 无边框标题栏 + 高对比通知卡片 + Linux 对应的「存储位置查看」文案，连设置页里的 `scrcpy` 快捷键也改成了实际生效的 `Alt+S` / `Alt+H` / `Alt+B`。
-
----
-
-## 怎么安装体验？（支持多发行版包管理器）
-
-为了方便各位直接上手，这次不仅构建了 `x86_64` 与 `ARM64` 的 `.deb`、`.rpm`、`.pkg.tar.zst`、`.AppImage`、`.tar.gz`，还顺便配好了几套常用的包管理器源：
-
-### 1. Debian / Ubuntu / Deepin / Mint（APT 源）
+下面的命令会添加项目的签名密钥和软件源，然后安装客户端。
 
 ```bash
 curl -fsSL https://noah0932.github.io/hyperconnect-linux/hyperconnect-ai.gpg \
@@ -1035,7 +1046,11 @@ echo "deb [signed-by=/usr/share/keyrings/hyperconnect-ai.gpg] https://github.com
 sudo apt update && sudo apt install hyperconnect-ai
 ```
 
-### 2. Fedora / RHEL / openSUSE（DNF / YUM 源）
+</details>
+<details>
+<summary>
+Fedora / RHEL
+<small>DNF</small></summary>
 
 ```bash
 sudo curl -fsSL https://noah0932.github.io/hyperconnect-linux/rpm/hyperconnect-ai.repo \
@@ -1043,53 +1058,158 @@ sudo curl -fsSL https://noah0932.github.io/hyperconnect-linux/rpm/hyperconnect-a
 sudo dnf install hyperconnect-ai
 ```
 
-### 3. Arch Linux / Manjaro / Arch ARM（Pacman 源）
+</details>
+<details>
+<summary>
+openSUSE
+<small>Zypper</small></summary>
 
-在 `/etc/pacman.conf` 末尾加上对应架构的仓库（`aarch64` 把 `x86_64` 换成 `aarch64`；国内网络也可以把 `Server` 换成 CNB 镜像地址 `https://cnb.cool/noah0932/hyperconnect-linux/-/releases/download/v2.0.5.610`）：
-
-```ini
-[hyperconnect-ai-x86_64]
-SigLevel = Optional TrustAll
-Server = https://github.com/Noah0932/hyperconnect-linux/releases/latest/download
-```
-
-然后安装即可：
+先从上面的下载页取回 rpm 包，在下载目录执行。下面以 x86_64 版为例，请把文件名换成你下载的版本。
 
 ```bash
-sudo pacman -Sy hyperconnect-ai
+sudo zypper install ./hyperconnect-ai-2.0.5.610-2.x86_64.rpm
 ```
 
-### 4. Homebrew（Linuxbrew）
+</details>
+<details>
+<summary>
+Arch Linux / Manjaro / Arch ARM
+<small>Pacman</small></summary>
+
+下载对应架构的 `.pkg.tar.zst`，在下载目录执行。下面以 x86_64 版为例，请按实际文件名替换。如果想跟着系统一起更新，也可以按[软件源页面](https://noah0932.github.io/hyperconnect-linux/)的说明添加仓库。
+
+```bash
+sudo pacman -U ./hyperconnect-ai-2.0.5.610-2-x86_64.pkg.tar.zst
+```
+
+</details>
+<details>
+<summary>
+Homebrew for Linux
+<small>brew</small></summary>
 
 ```bash
 brew tap Noah0932/tap
 brew install hyperconnect-ai
 ```
 
-如果不习惯加源，也可以直接去 Releases 页面下载单包（比如 `.AppImage` 双击即跑）：
+</details>
 
-- **GitHub Releases**：https://github.com/Noah0932/hyperconnect-linux/releases
-- **CNB Releases（国内高速镜像）**：https://cnb.cool/noah0932/hyperconnect-linux/-/releases
-- **软件源汇总页**：https://noah0932.github.io/hyperconnect-linux/
+装完系统包，在应用菜单里搜「小米互联服务」，或者在终端运行 `hyperconnect-ai`。ARM64 的朋友如果还想投屏，记得用系统包管理器装上 `adb` 和 `scrcpy`。
 
-> **手机端小提醒**：如果要用「妙享桌面 / 应用窗口」投屏功能，记得在手机「开发者选项」里打开 **无线调试** 和 **USB 调试（安全设置）**，这样鼠标点击和虚拟屏体验才完整；另外 ARM64 电脑因为没有通用静态预编译 `scrcpy`，投屏前请先用系统包管理器顺手装一下 `scrcpy` 和 `adb`。
+## 先传一张照片
 
----
+电脑和手机接入同一个局域网，登录同一个小米账号。到手机的「设置 → 更多连接」或「设备互联」里，把小米互传和跨设备剪贴板打开。
 
-## 项目开源与说明
+在手机相册挑一张图，点 **分享 → 小米互传 → 我的 Linux**。对，就算旁边画的是一台苹果笔记本，点它也没错。手机端暂时没有 Linux 专用图标，换个设备类型，连名字都会被改成「小米笔记本」……
 
-- **GitHub 仓库**：https://github.com/Noah0932/hyperconnect-linux
-- **CNB 镜像仓库**：https://cnb.cool/noah0932/hyperconnect-linux
+电脑上点「接收」，照片默认会存到 `~/Downloads/HyperConnect`。反过来发也很简单，把文件或文件夹拖到电脑上的手机工作台，再在手机上确认接收。
 
-> 原创 Rust 守护进程 `continuity-runtime-linux` 及构建脚本以 **All Rights Reserved + PolyForm Strict 1.0.0** 协议公开源码，供个人/非商业本地运行、学习与研究；小米官方客户端界面、图标等相关权益归小米公司所有，本项目仅作为社区兼容层实验实现，与小米公司无官方关联。
+    ![小米互传页面中央显示已发现的 REDMI 手机](/assets/images/hyperconnect-file-transfer.png)
 
-目前已经公开到 GitHub 和 CNB 了，如果使用中遇到什么兼容问题，欢迎直接去提 Issue 或者在评论区交流呀 QWQ！
+从电脑发文件，直接拖到手机图标上。
+
+    ![设备互联设置中的跨设备剪贴板开关和接收文件夹路径](/assets/images/hyperconnect-settings-interconnect.png)
+
+想换保存目录，去「设置 → 设备互联」。
+
+要是只想摘几句话，连文件都不用传。在手机上复制一段笔记，把光标挪回电脑上的编辑器，按 <kbd>Ctrl</kbd> + <kbd>V</kbd> 就行。图片也能这样粘贴。电脑文件管理器里复制的文件，则要看手机上的应用支不支持粘贴文件。
+
+在 Wayland 桌面上，守护进程会优先用原生剪贴板接口。桌面环境没有提供这个接口时，它会尝试通过 X11 或 XWayland 同步。
+
+## 妙享桌面与投屏
+
+要像开头那样把笔记和相册并排放在桌面上，还得在手机上给这台电脑授予 ADB 调试权限。
+
+**用数据线最省事。** 在手机「开发者选项」里打开「USB 调试」，插上数据线，在手机上允许这台电脑调试，就能从工作台打开「妙享桌面」了。
+
+**第一次用无线投屏，需要先配对。**
+
+1. 手机打开「设置 → 我的设备 → 全部参数与信息」，连续点「OS 版本」，直到提示已开启开发者选项。
+2. 回到「更多设置 → 开发者选项」，打开「USB 调试」和「无线调试」，点进「无线调试 → 使用配对码配对设备」。
+3. 电脑上点「扫码添加」。名字里虽然有个「扫」字，Linux 版不用拿相机扫屏幕。第一栏填手机配对页上的 `IP:端口`，第二栏填 **6 位配对码**，再点「配对并启动投屏」。
+
+    ![无线投屏配对弹窗，第一栏为 IP 和端口，第二栏为六位配对码](/assets/images/hyperconnect-wireless-pair.png)
+
+地址和配对码都看手机上刚弹出的那一页。
+
+    ![手机工作台下方的妙享桌面、相册、笔记、文件管理和设置入口](/assets/images/hyperconnect-device-workbench.png)
+
+点「妙享桌面」看整屏，点应用图标开独立窗口。
+
+如果局域网里一直搜不到手机，第一栏可以只填手机 IP，先试试定向探测。等工作台显示「投屏已就绪」，分别点「笔记」和「相册」，scrcpy 就会为它们各建一块虚拟屏幕。
+
+无线高清模式的画面长边上限是 2400 像素，码率 6 Mbps。要是画面一卡一卡的，就切到「流畅」（1600 像素、3 Mbps），**关掉投屏窗口再打开**，新设置才会生效。
+
+插上数据线会自动用手机的原生分辨率。如果画面能看、鼠标却点不准，可以再检查手机开发者选项里的「USB 调试（安全设置）」。
+
+投屏时，按 <kbd>Alt + B</kbd> 返回上一级，<kbd>Alt + H</kbd> 回到手机桌面，<kbd>Alt + S</kbd> 看最近任务。
+
+## 云相册和超级小爱
+
+开头那张图里，中间的「相册」跑在手机上。如果你只是想翻一下已经同步到小米云的照片，直接点电脑客户端左侧的「相册」就好，连投屏这一步都可以省掉。
+
+同一栏还能打开云笔记、查找设备，或者找超级小爱聊两句。想让小爱访问哪个米家家庭，可以在「设置 → 米家」里自己选。
+
+    ![小米云服务中的相册页面](/assets/images/hyperconnect-cloud-album.png)
+
+云相册里看的是已经同步的照片。
+
+    ![超级小爱的桌面端对话窗口](/assets/images/hyperconnect-super-xiaoai.jpg)
+
+和超级小爱对话时，也能带上电脑里的文件。
+
+## 移植时的三个坑
+
+本来以为最难的是让手机认出这台 Linux 电脑。真拿来天天用以后，最让我哭笑不得的，反而是下面这几件事。
+
+### 已连接，怎么投不了屏？
+
+一开始，只要 mDNS 扫到了手机，或者负责互传的 Lyra 通道连上了，我就在工作台写「已连接」。然后一点妙享桌面，手机还在等我授权。
+
+后来我让守护进程单独跟踪 `adbReady`。现在看一眼设备名下面那行字，就知道下一步该做什么了。
+
+<dl class="hc-status">
+
+<dt>局域网连接（投屏未配对）</dt><dd>互传和剪贴板可用。投屏还需 ADB 授权。</dd>
+
+<dt>局域网连接 · 投屏已就绪</dt><dd>可打开妙享桌面或单独的应用窗口。</dd>
+
+</dl>
+
+断网后手机还挂在线上，是另一个问题。我把 KCP 空闲心跳调到每 4 秒一次，连续 10 秒没收到手机的回应就判离线，mDNS 发现记录也只保留 20 秒。
+
+### 一发照片，客户端就没了
+
+点一下发送，整个窗口直接消失。翻了下崩溃日志，`VImage8.h` 里的一条断言触发了 SIGABRT。照片还没发出去，程序先在生成缩略图这一步崩了。
+
+我把 Electron 40.2.1 里打包的 sharp 从 0.33.5 升到 0.34.5，配套的 libvips 二进制包也从 1.0.4 换成了 1.2.4。再发同一张图，终于能看到传输进度了。
+
+### Linux 上哪来的「访达」？
+
+文件收到了，通知让我「前往访达查看」。
+
+好家伙，我上哪儿给你找个访达去 T T
+
+顺着这个按钮改下去，又发现深色弹窗右上角有块白底，通知碰上深色壁纸时，字也快和背景融为一体了。我把标题栏换成了自己绘制的无边框版本，给通知补了深浅两套底色，按钮也终于改成了「在文件夹中显示」。
+
+  ![小米互传通知的浅色和深色样式，依次展示接收请求、发送进度和接收完成](/assets/images/hyperconnect-midrop-notifications.png)
+
+传到一半点「隐藏」只会收起通知，文件还会继续传。
+
+## 源码与反馈
+
+守护进程和打包脚本放在 [GitHub](https://github.com/Noah0932/hyperconnect-linux) 和 [CNB](https://cnb.cool/noah0932/hyperconnect-linux)。我写的这部分源码按 [PolyForm Strict 1.0.0](https://github.com/Noah0932/hyperconnect-linux/blob/main/LICENSE) 许可公开。小米客户端、图标等仍归原权利人所有。
+
+Windows 版的免调试投屏和热点共享还没移植过来。遇到问题可以先翻翻[使用指南](https://github.com/Noah0932/hyperconnect-linux/blob/main/USAGE.md)，也欢迎[提个 Issue](https://github.com/Noah0932/hyperconnect-linux/issues) 或直接在下面留言。
+
+记得带上你的 Linux 发行版、桌面环境、手机型号，还有卡在哪一步。比如「照片能收到，点相册没反应」，我就知道可以先去查投屏这一头了 qwq
 
 ## 延伸阅读
 
-- [深入拆解 HyperConnect Linux 守护进程：用 Rust 实现 mDNS 发现、ECDH 握手与 KCP 可靠传输](/posts/HyperConnect-Rust-Protocol-Deep-Dive/)
-- [Linux 下如何系统优化 Chrome：兼顾省内存、低功耗与流畅度](/posts/Chrome-Linux-Optimization-Guide/)
-- [3 分钟实现手机、平板与电脑远程操控 Windows 云电脑（服务器）](/posts/windowsapp/)
+- [这台 Linux 电脑是怎么被手机发现的？聊聊 Rust 守护进程里的 mDNS、握手和 KCP](/posts/HyperConnect-Rust-Protocol-Deep-Dive/)
+- [我在 Linux 下是怎么优化 Chrome 的](/posts/Chrome-Linux-Optimization-Guide/)
+- [用手机、平板和电脑远程操控 Windows 云电脑](/posts/windowsapp/)
 
 ---
 
@@ -1099,7 +1219,7 @@ brew install hyperconnect-ai
 - URL: https://blog.noah0932.top/posts/Hexo-Zero-External-CDN-Pipeline/
 - Author: Noah
 - Published: 2026-11-26
-- Updated: 2026-12-28
+- Updated: 2026-12-25
 - Categories: 教程
 - Tags: 教程, 前端工程化, CDN, 性能优化, Hexo
 - Summary: 针对公共 CDN 抽风导致博客首屏瘫痪的痛点，从零设计一套哨兵域名映射、CSS 依赖递归重写、Hexo 内存缓存过滤与构建产物零外链 CI 门禁流水线，顺带把 db.json 从 131MB 压到 886KB。
@@ -1264,7 +1384,7 @@ ignore:
 - URL: https://blog.noah0932.top/posts/Aliyun-ESA-Edge-RSS-Aggregator/
 - Author: Noah
 - Published: 2026-11-20
-- Updated: 2026-12-28
+- Updated: 2026-12-25
 - Categories: 云服务
 - Tags: 前端工程化, 阿里云ESA, 边缘计算, Hexo, 网络安全
 - Summary: 抛弃笨重的后端爬虫与数据库，利用阿里云 ESA 边缘函数按需聚合友链 RSS/Atom 订阅源：详解边缘子请求预算控制、故障隔离、HTML 实体安全解码，以及基于 DOMParser 白名单的前端 XSS 沙箱与多级缓存设计。
@@ -1462,7 +1582,7 @@ const sanitizeSummaryHtml = (html, baseUrl) => {
 - URL: https://blog.noah0932.top/posts/free-more-Edgeone-plan/
 - Author: Noah
 - Published: 2026-07-19
-- Updated: 2026-12-28
+- Updated: 2026-12-25
 - Categories: 云服务
 - Tags: 资源福利, EdgeOne, 阿里云ESA, CDN
 - Summary: 腾讯云 EdgeOne 国内站开放多渠道免费 CDN 套餐领取汇总！无需护照海外实名即可直接使用中国大陆加速节点与 EdgeOne Pages，附宝塔联名及周年活动 4 个免费套餐直达链接，并与阿里云 ESA 免费版对比。
@@ -1501,7 +1621,7 @@ const sanitizeSummaryHtml = (html, baseUrl) => {
 - URL: https://blog.noah0932.top/2026/07/15/%E4%B8%80%E6%96%87%E6%95%99%E4%BD%A0%E5%A6%82%E4%BD%95%E7%94%B3%E8%AF%B7%E5%85%8D%E8%B4%B9%E7%89%88%E7%9A%84%E9%98%BF%E9%87%8C%E4%BC%81%E4%B8%9A%E9%82%AE%E7%AE%B1/
 - Author: Noah
 - Published: 2026-07-15
-- Updated: 2026-12-28
+- Updated: 2026-12-25
 - Categories: 教程
 - Tags: 教程, 资源福利, 邮箱服务, DNS
 - Summary: 详细图解如何绕过隐藏入口免费申请开通阿里云企业邮箱（免费版）：只需实名阿里云账号与自有域名即可 0 元绑定开通专属域名后缀邮箱，附 0 元账单异常处理、DNS MX 解析配置与域名更换完整指南。
@@ -1636,7 +1756,7 @@ const sanitizeSummaryHtml = (html, baseUrl) => {
 - URL: https://blog.noah0932.top/posts/deepseek-v4-pro-Usage-Notes/
 - Author: Noah
 - Published: 2026-05-16
-- Updated: 2026-12-28
+- Updated: 2026-12-25
 - Categories: 技术笔记
 - Tags: AI, 科技资讯, 前端工程化
 - Summary: 深度实测国产开源大模型 DeepSeek-V4 Pro 在 OpenCode 与 OpenClaw 中的真实编码表现：横向对比 Claude、Gemini 与 GPT 在老项目重构、前端审美、指令遵从度及 Token 性价比上的优劣。
@@ -1677,9 +1797,9 @@ const sanitizeSummaryHtml = (html, baseUrl) => {
 - URL: https://blog.noah0932.top/posts/ICBC&&Jiaotong%20Bank/
 - Author: Noah
 - Published: 2025-12-14
-- Updated: 2026-12-28
+- Updated: 2026-12-25
 - Categories: 生活日常
-- Tags: 生活, 校园日常, 随笔感悟
+- Tags: 生活, 随笔感悟, 校园日常
 - Summary: 线下银行网点办卡日常记录：面对当下严格的个人储蓄卡开户风控审核，成功在办妥中国工商银行储蓄卡之后顺路一并申请开出交通银行个人借记卡，晒出线下柜台业务受理回执单纪念。
 
 不给开不给开，还不是被我想办法开出来了
@@ -1700,7 +1820,7 @@ const sanitizeSummaryHtml = (html, baseUrl) => {
 - URL: https://blog.noah0932.top/posts/alipay-xhs/
 - Author: Noah
 - Published: 2025-12-14
-- Updated: 2026-12-28
+- Updated: 2026-12-25
 - Categories: 生活日常
 - Tags: 生活, 科技资讯, 校园日常
 - Summary: 日常冲浪趣图随手记：当大量海外用户涌入小红书引发跨文化友好互动热潮时，支付宝生活圈社区也紧跟热点玩起了“海的那边是什么”的经典动漫名梗，用一张截图记录这一有趣的中文互联网名场面。
@@ -1721,9 +1841,9 @@ const sanitizeSummaryHtml = (html, baseUrl) => {
 - URL: https://blog.noah0932.top/posts/Zootropolis%202/
 - Author: Noah
 - Published: 2025-12-14
-- Updated: 2026-12-28
+- Updated: 2026-12-25
 - Categories: 生活日常
-- Tags: 生活, 校园日常, 随笔感悟
+- Tags: 生活, 随笔感悟, 校园日常
 - Summary: 《疯狂动物城 2》（Zootopia 2）院线观影随笔感想：被台词“也许我们并不需要证明什么”深深触动，聊聊放下世俗眼光与专注做好自己的感悟，顺带吐槽影片中频繁出镜的 Google 与 YouTube 彩蛋。
 
 电影看完了
@@ -1755,7 +1875,7 @@ P.S.:话说迪士尼为啥要给Google打广告
 - URL: https://blog.noah0932.top/posts/bengbuzhule-tongyongjishu&xinxijishukaoshi/
 - Author: Noah
 - Published: 2025-12-14
-- Updated: 2026-12-28
+- Updated: 2026-12-25
 - Categories: 生活日常
 - Tags: 软件工具, 生活, 校园日常
 - Summary: 高中校园日常欢乐吐槽记录：晒出通用技术与信息技术考试复习卷里让人忍俊不禁的神奇题目与抽象选项——从“道德为零”“巨大价值”到试卷里突然乱入的金山毒霸，记录学生时代的快乐碎片。
@@ -1787,9 +1907,9 @@ P.S.:话说迪士尼为啥要给Google打广告
 - URL: https://blog.noah0932.top/posts/Pick-up-a-fallen-autumn-leaf/
 - Author: Noah
 - Published: 2025-11-15
-- Updated: 2026-12-28
+- Updated: 2026-12-25
 - Categories: 生活日常
-- Tags: 生活, 校园日常, 随笔感悟
+- Tags: 生活, 随笔感悟, 校园日常
 - Summary: 深秋校园生活散文随笔：记录多年拾取腊梅、金桂、银杏与法国梧桐落叶夹入厚书压制叶脉书签标本的习惯，在叶片色泽沉淀中感悟时光流转与互联网相遇的奇妙缘分，附校园秋叶标本实拍。
 
 世界上从来不是缺少美，而是缺少发现美的眼睛。
@@ -1837,7 +1957,7 @@ Noah
 - URL: https://blog.noah0932.top/posts/edu-mail/
 - Author: Noah
 - Published: 2025-11-09
-- Updated: 2026-12-28
+- Updated: 2026-12-25
 - Categories: 资源分享
 - Tags: 资源福利, 校园日常, 邮箱服务
 - Summary: 公益开放希腊诺亚学院专属 edu.gr 高权重教育邮箱报名申请（非烂大街的 edu.kg 或 edu.pl 后缀）！基于 CloudMail 搭建，滥用率极低，实测支持 GitHub 学生包、AWS 与 Voxi 等多项学生教育认证。
@@ -1902,7 +2022,7 @@ P.S.:回复别匿名啊，匿名了我咋回复
 - URL: https://blog.noah0932.top/posts/postcard-v1/
 - Author: Noah
 - Published: 2025-08-29
-- Updated: 2026-12-28
+- Updated: 2026-12-25
 - Categories: 生活日常
 - Tags: 资源福利, 生活, 随笔感悟
 - Summary: NoahのBlog 长期有效的手写明信片免费寄送活动：在即时通信飞速流转的数字时代，用钢笔墨迹与邮戳传递慢节奏的真实问候与祝福，展示多款星空、森林与晴空主题精选明信片，欢迎博友留言索取互寄。
@@ -1965,7 +2085,7 @@ P.S.:回复别匿名啊，匿名了我咋回复
 - URL: https://blog.noah0932.top/posts/Hexo-Git-error/
 - Author: Noah
 - Published: 2025-08-27
-- Updated: 2026-12-28
+- Updated: 2026-12-25
 - Categories: 技术笔记
 - Tags: 教程, 建站运维, Hexo, DNS
 - Summary: 排查修复 Hexo 博客执行 hexo deploy 无法通过 Git 推送至 GitHub 的连接超时故障：通过在 .ssh/config 中将 ssh.github.com 切换至 443 端口并配合系统 hosts 域名映射快速恢复部署。
@@ -2031,7 +2151,7 @@ Port 443
 - URL: https://blog.noah0932.top/posts/CouldFlare-Worker-nginx/
 - Author: Noah
 - Published: 2025-08-27
-- Updated: 2026-12-28
+- Updated: 2026-12-25
 - Categories: 项目
 - Tags: EdgeOne, 阿里云ESA, Cloudflare, 边缘计算, 项目
 - Summary: 零服务器成本利用 Cloudflare Workers、阿里云 ESA 边缘函数与腾讯云 EdgeOne 边缘函数搭建轻量级 HTTPS 请求反向代理与海外服务加速器：附三平台完整部署源码、CORS 跨域配置及大文件下载限速对比。
@@ -2783,7 +2903,7 @@ https://cnmnmsl.baby/https://example.com/api/data
 - URL: https://blog.noah0932.top/posts/Microsoft-Update-MAPP/
 - Author: Noah
 - Published: 2025-08-25
-- Updated: 2026-12-28
+- Updated: 2026-12-25
 - Categories: 科技资讯
 - Tags: 软件工具, 科技资讯, 网络安全
 - Summary: 网络安全资讯速递：微软正式调整主动防护计划（MAPP）漏洞共享规则，限制部分国内信息安全厂商提前获取高危漏洞预警与概念验证代码（PoC）的权限，改为仅在补丁发布当日提供基础书面描述。
@@ -2810,7 +2930,7 @@ MAPP根据调整后的计划，微软将不再提前向中国厂商提供<u>PoC<
 - URL: https://blog.noah0932.top/posts/China-DNS/
 - Author: Noah
 - Published: 2025-08-25
-- Updated: 2026-12-28
+- Updated: 2026-12-25
 - Categories: 云服务
 - Tags: 建站运维, CDN, Cloudflare, DNS
 - Summary: 横向实测国内与海外主流免费域名 DNS 解析服务商表现：对比阿里云云解析 DNS、腾讯云 DNSPod、Cloudflare DNS、华为云 DNS、OneDNS 与 114DNS 的解析延迟、海外节点覆盖与分线路解析能力。
@@ -2872,7 +2992,7 @@ CouldFlare：提供免费的CDN加速服务
 - URL: https://blog.noah0932.top/posts/EdgeOne-Aliyun-ESA-Network/
 - Author: Noah
 - Published: 2025-08-25
-- Updated: 2026-12-28
+- Updated: 2026-12-25
 - Categories: 云服务
 - Tags: EdgeOne, 阿里云ESA, CDN, Cloudflare, 边缘计算
 - Summary: 实测使用腾讯云 EdgeOne 与阿里云 ESA（包括 CDN 加速节点与边缘函数）反向代理加速 GitHub 大文件下载的真实限速表现：对比 Cloudflare Workers 直连 15MB/s 与国内边缘节点限速差异。
@@ -2930,7 +3050,7 @@ emmmmmmmm
 - URL: https://blog.noah0932.top/posts/Bing-daily-image/
 - Author: Noah
 - Published: 2025-08-22
-- Updated: 2026-12-28
+- Updated: 2026-12-25
 - Categories: 资源分享
 - Tags: 软件工具, 资源福利, 生活
 - Summary: 精选必应 Bing 每日一图高清桌面壁纸本地化收藏展示：定格全球自然风光、人文建筑与摄影美学瞬间，非常适合作为电脑超清桌面背景、个人主页首屏视觉素材或独立博客文章封面配图灵感参考。
@@ -2951,7 +3071,7 @@ emmmmmmmm
 - URL: https://blog.noah0932.top/posts/Typora-free/
 - Author: Noah
 - Published: 2025-08-22
-- Updated: 2026-12-28
+- Updated: 2026-12-25
 - Categories: 资源分享
 - Tags: 软件工具, 资源福利, 开源项目
 - Summary: 分享经典所见即所得 Markdown 编辑器 Typora 最后一个无内置过期限制的免费正式版本（v0.9.96 Windows 64 位安装包 GitHub 转存直链），支持实时渲染且核心写作体验与付费新版几乎无异。
@@ -2983,7 +3103,7 @@ emmmmmmmm
 - URL: https://blog.noah0932.top/posts/EdgeOne-Network/
 - Author: Noah
 - Published: 2025-08-21
-- Updated: 2026-12-28
+- Updated: 2026-12-25
 - Categories: 云服务
 - Tags: 建站运维, 网络协议, EdgeOne, CDN, 网络安全
 - Summary: 完整汇总整理腾讯云 EdgeOne 边缘安全加速平台官方回源 IPv4 与 IPv6 CIDR 网段列表，方便站长在源站服务器防火墙（iptables、ufw、安全组）及 Nginx real_ip 中精准配置回源白名单，防止源站真实 IP 暴露被绕过攻击。
@@ -3011,7 +3131,7 @@ IPV6:
 - URL: https://blog.noah0932.top/posts/halo-hao-Settings/
 - Author: Noah
 - Published: 2025-08-20
-- Updated: 2026-12-28
+- Updated: 2026-12-25
 - Categories: 教程
 - Tags: 教程, 建站运维, 开源项目
 - Summary: 针对 Halo 博客系统热门 Hao 主题后台设置繁琐复杂的问题，分享一份踩坑调优完成的 Halo-Hao 主题 JSON 配置文件，只需在 Halo 控制台主题管理页一键导入即可快速复刻清爽美观的博客外观。
@@ -3064,7 +3184,7 @@ awa，是不是很不错？(因为坑我都踩过一遍了..........
 - URL: https://blog.noah0932.top/posts/paypal-world/
 - Author: Noah
 - Published: 2025-08-20
-- Updated: 2026-12-28
+- Updated: 2026-12-25
 - Categories: 科技资讯
 - Tags: 网络协议, 生活, 科技资讯
 - Summary: 聚焦 PayPal 推出的首个全球数字钱包互联平台 PayPal World：携手腾讯财付通 Tenpay Global（微信支付）、印度 UPI、Venmo 与拉美 Mercado Pago，覆盖超 20 亿用户实现免换汇跨境支付。
@@ -3123,7 +3243,7 @@ Paypal World中国站：
 - URL: https://blog.noah0932.top/posts/hello-world/
 - Author: Noah
 - Published: 2025-08-20
-- Updated: 2026-12-28
+- Updated: 2026-12-25
 - Categories: 技术笔记
 - Tags: 教程, 建站运维, Hexo
 - Summary: NoahのBlog 建站首篇纪念文档与 Hexo 静态博客快速上手命令速查：涵盖 hexo new 新建文章、hexo server 本地预览调试、hexo generate 构建静态产物与 hexo deploy 一键部署。
@@ -3178,7 +3298,7 @@ More info: [Deployment](https://hexo.io/docs/one-command-deployment.html)
 - URL: https://blog.noah0932.top/posts/free-aliyun-ESA/
 - Author: Noah
 - Published: 2025-08-20
-- Updated: 2026-12-28
+- Updated: 2026-12-25
 - Categories: 云服务
 - Tags: 教程, 资源福利, EdgeOne, 阿里云ESA, CDN
 - Summary: 阿里云边缘安全加速（阿里云 ESA）免费基础版套餐上线实测与领取分享：每月提供 50GB 免费加速流量，第一时间将 Halo 独立博客接入阿里云 ESA 节点并使用 ITDOG 测试全国访问延迟与加速表现。
@@ -3218,9 +3338,9 @@ More info: [Deployment](https://hexo.io/docs/one-command-deployment.html)
 - URL: https://blog.noah0932.top/posts/gaokao/
 - Author: Noah
 - Published: 2025-08-20
-- Updated: 2026-12-28
+- Updated: 2026-12-25
 - Categories: 生活日常
-- Tags: 生活, 校园日常, 随笔感悟
+- Tags: 生活, 随笔感悟, 校园日常
 - Summary: 专为 2026 届高三学子制作的 2026 年高考实时倒计时与趣味心愿祝福互动页面：内置精确到秒的高考倒计时器、飘落励志寄语弹幕与心仪目标大学 100% 录取祝福彩蛋，愿大家六月金榜题名如愿以偿。
 
 距离2026年高考还剩
@@ -3248,7 +3368,7 @@ Best wishes!
 - URL: https://blog.noah0932.top/posts/Personal-Homepage-Update/
 - Author: Noah
 - Published: 2025-08-20
-- Updated: 2026-12-28
+- Updated: 2026-12-25
 - Categories: 项目
 - Tags: 建站运维, 前端工程化, 开源项目, 项目
 - Summary: 开源个人主页项目 Noah-zero 重构更新：全面梳理目录结构并将站长资料、社交链接与文案抽离至独立配置文件，无需修改业务源码即可开箱定制，支持一键免费部署至 EdgeOne Pages、Vercel 与 Cloudflare Pages。
@@ -3293,7 +3413,7 @@ Best wishes!
 - URL: https://blog.noah0932.top/posts/Personal-Homepage/
 - Author: Noah
 - Published: 2025-08-18
-- Updated: 2026-12-28
+- Updated: 2026-12-25
 - Categories: 项目
 - Tags: 建站运维, 前端工程化, 开源项目, 项目
 - Summary: 发布自研轻量级开源响应式个人主页模板 Noah-zero（GitHub 开源可免费商用定制）：采用简洁现代的卡片式视觉布局集中展示个人简介、社交入口与作品导航，欢迎独立开发者 Star、提 Issue 或参与 PR 贡献。
@@ -3324,9 +3444,9 @@ Best wishes!
 - URL: https://blog.noah0932.top/posts/about-yellophotos-China-police/
 - Author: Noah
 - Published: 2025-08-18
-- Updated: 2026-12-28
+- Updated: 2026-12-25
 - Categories: 生活日常
-- Tags: 生活, 校园日常, 随笔感悟
+- Tags: 生活, 随笔感悟, 校园日常
 - Summary: 日常冲浪随笔：记录在 QQ 频道看到一则网络热议截图后特地下载微博客户端并通过 AI 智搜求证时间线的经过，发现原是 2023 年的旧闻动态，顺便和大家聊聊理性吃瓜与求证信息源的看法。
 
 最近在QQ频道里看到一个相当那啥的东西(如图)
@@ -3373,7 +3493,7 @@ Best wishes!
 - URL: https://blog.noah0932.top/posts/vercel-umami/
 - Author: Noah
 - Published: 2025-08-16
-- Updated: 2026-12-28
+- Updated: 2026-12-25
 - Categories: 教程
 - Tags: 教程, 建站运维, 开源项目, Next.js
 - Summary: 零成本自建隐私友好的开源网站流量监控系统：图文详解利用 Vercel 部署 Umami 网站统计分析平台的全流程，涵盖 Fork 官方仓库、创建 Vercel Storage Postgres 数据库、配置环境变量及绑定自定义域名。
@@ -3493,7 +3613,7 @@ ByeBYe~
 - URL: https://blog.noah0932.top/posts/windowsapp/
 - Author: Noah
 - Published: 2025-06-01
-- Updated: 2026-12-28
+- Updated: 2026-12-25
 - Categories: 教程
 - Tags: 教程, 建站运维, 软件工具, 网络协议
 - Summary: 手把手教你使用微软官方新版 Windows App 替代已下架的旧版 RD 客户端，在 Android 手机、iPad 平板与电脑上 3 分钟配置 RDP 远程桌面连接 Windows 云服务器，并附剪贴板同步、闪退修复与动态分辨率避坑指南。

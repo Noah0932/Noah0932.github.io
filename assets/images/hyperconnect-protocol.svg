@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" fill="none">
+  <title>小米互传的两条通道</title>
+  <desc>Linux 笔记本与手机通过 KCP 双向传递控制消息，照片数据通过 TCP 从手机传向电脑。</desc>
+  <defs>
+    <radialGradient id="sky" cx="54%" cy="45%" r="70%">
+      <stop stop-color="#1c4f78"/><stop offset=".58" stop-color="#102b50"/><stop offset="1" stop-color="#0b1933"/>
+    </radialGradient>
+    <linearGradient id="surface" x2="1" y2="1">
+      <stop stop-color="#376898"/><stop offset=".42" stop-color="#193b68"/><stop offset="1" stop-color="#102749"/>
+    </linearGradient>
+    <linearGradient id="rim" x2="1" y2=".85">
+      <stop stop-color="#cdeaff"/><stop offset=".45" stop-color="#66b6fa"/><stop offset="1" stop-color="#4279ca"/>
+    </linearGradient>
+    <linearGradient id="photo" x2=".25" y2="1">
+      <stop stop-color="#7bdedb"/><stop offset="1" stop-color="#258ba9"/>
+    </linearGradient>
+    <linearGradient id="screen" x2="0" y2="1">
+      <stop stop-color="#122e51"/><stop offset="1" stop-color="#0b1c38"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M0 40V0h40" stroke="#7abef1" stroke-opacity=".14" stroke-width="1.4"/>
+      <circle cx="1" cy="1" r="1.5" fill="#8dd3ff" opacity=".36"/>
+    </pattern>
+    <filter id="bloom" x="-60%" y="-100%" width="220%" height="300%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <g id="image">
+      <rect width="124" height="100" rx="11" fill="#143d52" stroke="#8cf7e6" stroke-width="3.5"/>
+      <circle cx="87" cy="27" r="10" fill="#bcffe5"/>
+      <path d="M11 84 41 39l24 31 15-16 32 30Z" fill="url(#photo)"/>
+      <path d="m11 84 30-45 24 31 15-16 32 30" stroke="#afffee" stroke-width="3" stroke-linejoin="round"/>
+    </g>
+    <g id="chip">
+      <rect x="-14" y="-10" width="28" height="20" rx="5" fill="#173956" stroke="#70efe0" stroke-width="3"/>
+      <path d="M-6 0H6" stroke="#affff4" stroke-width="3"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1200v675H0z"/>
+  <path fill="url(#grid)" d="M0 0h1200v675H0z"/>
+  <g opacity=".42" stroke="#79c6ff" stroke-width="2">
+    <path d="M62 167v-38h38m1000 0h38v38M62 504v38h38m1000 0h38v-38"/>
+    <path d="M216 139h157m566 389h85" stroke-dasharray="2 9" stroke-width="5"/>
+  </g>
+  <!-- 工作台 -->
+  <rect x="129" y="211" width="380" height="246" rx="19" fill="#071934" opacity=".8"/>
+  <rect x="126" y="203" width="380" height="246" rx="19" fill="url(#surface)" stroke="url(#rim)" stroke-width="4"/>
+  <rect x="140" y="217" width="352" height="218" rx="9" fill="url(#screen)" stroke="#609ce1" stroke-width="2"/>
+  <path d="M140 257h352" stroke="#375d8c" stroke-width="2"/>
+  <g fill="#88bdfa"><circle cx="164" cy="237" r="5"/><circle cx="181" cy="237" r="5" opacity=".65"/><circle cx="198" cy="237" r="5" opacity=".4"/></g>
+  <path d="M125 449h382l51 27v6q0 10-20 10H94q-20 0-20-10v-6Z" fill="#254977" stroke="#71aff7" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M76 476h480l-50-27H126Z" fill="url(#surface)" stroke="url(#rim)" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M269 466h94l-10-10h-74Z" fill="#0f294d"/>
+  <use href="#image" x="169" y="292"/>
+  <g stroke-linecap="round" stroke-width="7">
+    <path d="M329 305h65m-65 22h128" stroke="#80bcff"/>
+    <path d="M329 349h102" stroke="#4c709f"/>
+    <path d="M329 382h128" stroke="#275675"/><path d="M329 382h97" stroke="#68e2d2"/>
+  </g>
+  <!-- KCP 与 TCP -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M524 280H850M525 391h327" stroke="#63cfff" stroke-width="14" opacity=".7" filter="url(#bloom)"/>
+    <path d="M533 280h318" stroke="#85c1ff" stroke-width="4" stroke-dasharray="12 13"/>
+    <path d="m548 267-17 13 17 13m284-26 17 13-17 13" stroke="#b2d8ff" stroke-width="5"/>
+    <path d="M532 391h318m-301-14-17 14 17 14" stroke="#76efdf" stroke-width="5"/>
+  </g>
+  <use href="#chip" x="619" y="391"/><use href="#chip" x="672" y="391"/><use href="#chip" x="725" y="391"/>
+  <g font-family="ui-monospace,monospace" font-size="34" letter-spacing="4" text-anchor="middle" font-weight="600">
+    <text x="689" y="249" fill="#c2e2ff">KCP</text>
+    <text x="689" y="452" fill="#95fae9">TCP</text>
+  </g>
+  <!-- 手机 -->
+  <rect x="884" y="155" width="202" height="360" rx="35" fill="#0a1834" stroke="#3972a7" stroke-width="4"/>
+  <rect x="877" y="151" width="200" height="360" rx="34" fill="url(#surface)" stroke="url(#rim)" stroke-width="4"/>
+  <rect x="889" y="163" width="176" height="336" rx="24" fill="url(#screen)" stroke="#578ccc" stroke-width="2"/>
+  <rect x="951" y="176" width="52" height="9" rx="5" fill="#05203a"/>
+  <use href="#image" x="915" y="244"/>
+  <path d="M938 371h78m-58 106h38" stroke="#88b2d7" stroke-width="6" stroke-linecap="round"/>
+  <path d="M968 415h18m-8-8 8 8-8 8" stroke="#7cebdd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="977" cy="415" r="21" stroke="#7cebdd" stroke-width="2"/>
+</svg>

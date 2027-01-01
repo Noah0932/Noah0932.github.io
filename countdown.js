@@ -1,98 +1,113 @@
 const CountdownTimer = (() => {
+    if (window.__noahCountdownInstance) {
+        return window.__noahCountdownInstance;
+    }
+
     const config = {
         targetDate: "2025-09-01",
         targetName: "开学",
-        units: {
-            day: { text: "今日", unit: "小时" },
-            week: { text: "本周", unit: "天" },
-            month: { text: "本月", unit: "天" },
-            year: { text: "本年", unit: "天" }
-        }
+        units: [
+            ["day", "今日", "小时"],
+            ["week", "本周", "天"],
+            ["month", "本月", "天"],
+            ["year", "本年", "天"]
+        ]
     };
 
-    const calculators = {
-        day: () => {
-            const hours = new Date().getHours();
-            return {
-                remaining: 24 - hours,
-                percentage: (hours / 24) * 100
-            };
-        },
-        week: () => {
-            const day = new Date().getDay();
-            const passed = day === 0 ? 6 : day - 1;
-            return {
-                remaining: 6 - passed,
-                percentage: ((passed + 1) / 7) * 100
-            };
-        },
-        month: () => {
-            const now = new Date();
-            const total = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
-            const passed = now.getDate() - 1;
-            return {
-                remaining: total - passed,
-                percentage: (passed / total) * 100
-            };
-        },
-        year: () => {
-            const now = new Date();
-            const year = now.getFullYear();
-            const start = new Date(year, 0, 1);
-            const isLeap = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
-            const total = isLeap ? 366 : 365;
-            const passed = Math.floor((now - start) / 86400000);
-            return {
-                remaining: total - passed,
-                percentage: (passed / total) * 100
-            };
+    const [TARGET_Y, TARGET_M, TARGET_D] = config.targetDate.split("-").map(Number);
+    const TARGET_DAY_MS = new Date(TARGET_Y, TARGET_M - 1, TARGET_D).getTime();
+    const DAY_MS = 86400000;
+
+    let timer = 0;
+    let cachedHourKey = "";
+    let cachedSnapshot = null;
+
+    function computeSnapshot(now) {
+        const year = now.getFullYear();
+        const month = now.getMonth();
+        const date = now.getDate();
+        const hours = now.getHours();
+        const hourKey = `${year}-${month}-${date}-${hours}`;
+
+        if (cachedSnapshot && cachedHourKey === hourKey) {
+            return cachedSnapshot;
         }
-    };
+
+        const todayMs = new Date(year, month, date).getTime();
+        const diffDays = Math.round((TARGET_DAY_MS - todayMs) / DAY_MS);
+
+        const dayOfWeek = now.getDay();
+        const weekPassed = dayOfWeek === 0 ? 6 : dayOfWeek - 1;
+
+        const monthTotal = new Date(year, month + 1, 0).getDate();
+        const monthPassed = date - 1;
+
+        const yearStartMs = new Date(year, 0, 1).getTime();
+        const isLeap = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+        const yearTotal = isLeap ? 366 : 365;
+        const yearPassed = Math.floor((now.getTime() - yearStartMs) / DAY_MS);
+
+        const metrics = {
+            day: { remaining: 24 - hours, percentage: (hours / 24) * 100 },
+            week: { remaining: 6 - weekPassed, percentage: ((weekPassed + 1) / 7) * 100 },
+            month: { remaining: monthTotal - monthPassed, percentage: (monthPassed / monthTotal) * 100 },
+            year: { remaining: yearTotal - yearPassed, percentage: (yearPassed / yearTotal) * 100 }
+        };
+
+        let rightHtml = "";
+        for (let i = 0; i < config.units.length; i++) {
+            const [key, text, unit] = config.units[i];
+            const { remaining, percentage } = metrics[key];
+            rightHtml += `<div class="cd-count-item"><div class="cd-item-name">${text}</div><div class="cd-item-progress"><div class="cd-progress-bar" style="width: ${percentage}%; opacity: ${percentage / 100}"></div><span class="cd-percentage ${percentage >= 46 ? "cd-many" : ""}">${percentage.toFixed(2)}%</span><span class="cd-remaining ${percentage >= 60 ? "cd-many" : ""}"><span class="cd-tip">还剩</span>${remaining}<span class="cd-tip">${unit}</span></span></div></div>`;
+        }
+
+        cachedHourKey = hourKey;
+        cachedSnapshot = {
+            hourKey,
+            labelText: diffDays < 0 ? "已过去" : "距离",
+            absDays: String(Math.abs(diffDays)),
+            rightHtml
+        };
+        return cachedSnapshot;
+    }
 
     function updateCountdown() {
-        const elements = ['eventName', 'eventDate', 'daysUntil', 'countRight']
-            .map(id => document.getElementById(id));
+        const countRight = document.getElementById("countRight");
+        if (!countRight) return;
+        const eventName = document.getElementById("eventName");
+        const eventDate = document.getElementById("eventDate");
+        const daysUntil = document.getElementById("daysUntil");
+        if (!eventName || !eventDate || !daysUntil) return;
 
-        if (elements.some(el => !el)) return;
+        const snapshot = computeSnapshot(new Date());
+        if (countRight.dataset.cdHourKey === snapshot.hourKey) return;
 
-        const [eventName, eventDate, daysUntil, countRight] = elements;
-        const now = new Date();
-        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-        const [y, m, d] = config.targetDate.split('-').map(Number);
-        const target = new Date(y, m - 1, d);
-        const diffDays = Math.round((target - today) / 86400000);
-        const labelEl = eventName.closest('.cd-count-left')?.querySelector('.cd-text');
-
-        if (labelEl) {
-            labelEl.textContent = diffDays < 0 ? '已过去' : '距离';
+        const labelEl = eventName.closest(".cd-count-left")?.querySelector(".cd-text");
+        if (labelEl && labelEl.textContent !== snapshot.labelText) {
+            labelEl.textContent = snapshot.labelText;
         }
-        eventName.textContent = config.targetName;
-        eventDate.textContent = config.targetDate;
-        daysUntil.textContent = Math.abs(diffDays);
+        if (eventName.textContent !== config.targetName) {
+            eventName.textContent = config.targetName;
+        }
+        if (eventDate.textContent !== config.targetDate) {
+            eventDate.textContent = config.targetDate;
+        }
+        if (daysUntil.textContent !== snapshot.absDays) {
+            daysUntil.textContent = snapshot.absDays;
+        }
 
-        countRight.innerHTML = Object.entries(config.units)
-            .map(([key, {text, unit}]) => {
-                const {remaining, percentage} = calculators[key]();
-                return `
-                    <div class="cd-count-item">
-                        <div class="cd-item-name">${text}</div>
-                        <div class="cd-item-progress">
-                            <div class="cd-progress-bar" style="width: ${percentage}%; opacity: ${percentage/100}"></div>
-                            <span class="cd-percentage ${percentage >= 46 ? 'cd-many' : ''}">${percentage.toFixed(2)}%</span>
-                            <span class="cd-remaining ${percentage >= 60 ? 'cd-many' : ''}">
-                                <span class="cd-tip">还剩</span>${remaining}<span class="cd-tip">${unit}</span>
-                            </span>
-                        </div>
-                    </div>
-                `;
-            }).join('');
+        countRight.innerHTML = snapshot.rightHtml;
+        countRight.dataset.cdHourKey = snapshot.hourKey;
     }
 
     function injectStyles() {
         if (document.getElementById("countdown-widget-style")) return;
-        const styles = `
+        const styleSheet = document.createElement("style");
+        styleSheet.id = "countdown-widget-style";
+        styleSheet.textContent = `
             .card-countdown .item-content {
                 display: flex;
+                contain: layout style;
             }
             .cd-count-left {
                 position: relative;
@@ -186,24 +201,47 @@ const CountdownTimer = (() => {
                 opacity: 0;
             }
         `;
-
-        const styleSheet = document.createElement("style");
-        styleSheet.id = "countdown-widget-style";
-        styleSheet.textContent = styles;
         document.head.appendChild(styleSheet);
     }
 
-    let timer;
-    const start = () => {
-        if (!document.getElementById('countRight')) return;
-        if (timer) clearInterval(timer);
+    function stop() {
+        if (timer) {
+            clearInterval(timer);
+            timer = 0;
+        }
+    }
+
+    function start() {
+        stop();
+        if (!document.getElementById("countRight")) return;
         injectStyles();
         updateCountdown();
-        timer = setInterval(updateCountdown, 600000);
-    };
+        if (!document.hidden) {
+            timer = setInterval(updateCountdown, 600000);
+        }
+    }
 
-    ['pjax:complete', 'DOMContentLoaded'].forEach(event => document.addEventListener(event, start));
-    document.addEventListener('pjax:send', () => timer && clearInterval(timer));
+    document.addEventListener("pjax:send", stop);
+    document.addEventListener("pjax:complete", start);
+    document.addEventListener(
+        "visibilitychange",
+        () => {
+            if (document.hidden) {
+                stop();
+            } else {
+                start();
+            }
+        },
+        { passive: true }
+    );
 
-    return { start, stop: () => timer && clearInterval(timer) };
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", start, { once: true });
+    } else {
+        start();
+    }
+
+    const api = { start, stop };
+    window.__noahCountdownInstance = api;
+    return api;
 })();

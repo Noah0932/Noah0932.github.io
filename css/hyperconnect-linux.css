@@ -1,0 +1,276 @@
+/* 只在两篇 HyperConnect 文章使用的布局。 */
+/* 用封面右边的电脑和手机衬托标题，避开封面上已有的字。 */
+body:has(#hc-linux) #page-header.post-bg {
+  height: clamp(380px, 30vw, 470px);
+  background: linear-gradient(115deg, #101f3c, #193d74 56%, #365890);
+}
+body:has(#hc-linux) #page-header #post-top-cover {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(49vw, 820px);
+  margin: 0;
+  transform: none;
+  filter: none;
+  mask-image: linear-gradient(to right, transparent 17%, #000 49%);
+}
+body:has(#hc-linux) #page-header #post-top-cover #post-top-bg {
+  position: absolute;
+  right: 0;
+  width: 133%;
+  filter: none;
+  max-width: none;
+  min-width: 0;
+  object-position: right center;
+}
+body:has(#hc-linux) #page-header #post-top-cover::after {
+  display: block;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#102141b8, #1021410d 32%, #142b5412 70%, #0f203e91);
+  box-shadow: none;
+}
+body:has(#hc-linux) #post-info .post-title {
+  display: block;
+  max-width: 60%;
+  font-size: clamp(23px, 2.9vw, 45px);
+  -webkit-line-clamp: unset;
+  line-height: 1.42;
+  text-wrap: balance;
+  overflow: visible;
+  color: #fff;
+}
+
+#article-container:has(#hc-linux) {
+  max-width: 52em;
+  margin-inline: auto;
+  font-size: 17px;
+  line-height: 1.95;
+  color: var(--hc-text);
+  overflow-wrap: anywhere;
+  line-break: strict;
+  text-wrap: pretty;
+}
+#article-container:has(#hc-linux) strong { color: var(--hc-ink); font-weight: 650; }
+#post #hc-linux h2 {
+  margin: 2em 0 .75em;
+  padding: 1.1em 0 0;
+  border-top: 1px solid var(--hc-rule);
+  color: var(--hc-ink);
+  font-size: 1.48em;
+  line-height: 1.45;
+}
+#hc-linux :is(h2,h3) { scroll-margin-top: 76px; }
+#article-container #hc-linux a.headerlink { line-height: 1.2; }
+#article-container #hc-linux :not(pre) > code,
+#article-container #hc-linux kbd {
+  margin: 0 .08em;
+  padding: .12em .36em;
+  font-size: .88em;
+  line-height: inherit;
+  color: var(--hc-accent);
+  background: var(--hc-soft);
+  border-radius: 5px;
+  box-shadow: none;
+}
+#article-container #hc-linux :not(pre) > code { white-space: nowrap; }
+#article-container #hc-linux kbd {
+  border: 1px solid var(--hc-rule);
+  border-bottom-width: 2px;
+  color: var(--hc-ink);
+  font-size: .82em;
+}
+#article-container #hc-linux :is(p,li) a:not(.headerlink) {
+  padding: 0;
+  color: var(--hc-accent);
+  border-bottom: 1px solid currentColor;
+  background: none;
+  box-shadow: none;
+}
+#article-container #hc-linux :is(p,li) a:hover { color: var(--hc-ink); }
+#hc-linux :is(a,summary):focus-visible { outline: 2px solid var(--hc-accent); outline-offset: 4px; }
+#article-container #hc-linux :is(ol,ul) { padding-left: 0; }
+#article-container #hc-linux ol > li::before {
+  background: var(--hc-soft);
+  color: var(--hc-accent);
+  font-weight: 650;
+}
+#article-container #hc-linux ul > li::before {
+  border-color: var(--hc-accent);
+  background: var(--hc-accent);
+}
+
+/* 图注保留在原文中，避免和主题根据 alt 自动生成的图注重复。 */
+#hc-linux .hc-shot { margin: 1.4em auto; min-width: 0; }
+#hc-linux .hc-shot .img-alt { display: none; }
+#hc-linux .hc-shot a { display: block; }
+#article-container #hc-linux .hc-shot img {
+  display: block;
+  margin: 0;
+  width: 100%;
+  height: auto;
+  filter: none;
+  border-radius: 10px;
+  outline: 1px solid var(--hc-rule);
+  outline-offset: -1px;
+}
+#hc-linux .hc-shot figcaption {
+  margin-top: .65em;
+  text-align: center;
+  color: var(--hc-muted);
+  font-size: .84em;
+  line-height: 1.65;
+}
+#hc-linux .hc-notice { max-width: 640px; }
+#hc-linux .hc-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1em;
+  margin: 1.5em 0;
+}
+#hc-linux .hc-pair .hc-shot { margin: 0; }
+@media (min-width: 769px) {
+  #hc-linux .hc-cloud { grid-template-columns: 1.276fr 1fr; }
+}
+
+/* 各发行版只展开一层，命令仍使用主题的复制按钮。 */
+#hc-linux .hc-downloads {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .6em;
+  margin: 1.2em 0;
+}
+#article-container #hc-linux .hc-downloads a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45em;
+  padding: .55em 1.1em;
+  border-radius: 9px;
+  color: var(--hc-accent);
+  font-weight: 600;
+  font-size: .93em;
+  line-height: 1.6;
+}
+#article-container #hc-linux .hc-downloads a:first-child { color: #fff; background: #2463d5; }
+#article-container #hc-linux .hc-downloads a:nth-child(2) { background: var(--hc-soft); }
+#article-container #hc-linux .hc-downloads a:hover { box-shadow: inset 0 0 0 2px currentColor; }
+#hc-linux .hc-install {
+  border: 1px solid var(--hc-rule);
+  border-radius: 12px;
+  margin: 1em 0 1.4em;
+}
+#hc-linux details { padding: 0 1.1em; }
+#hc-linux details + details { border-top: 1px solid var(--hc-rule); }
+#hc-linux details > summary {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  min-height: 3.4em;
+  padding: .75em 0;
+  cursor: pointer;
+  color: var(--hc-ink);
+  line-height: 1.5;
+  font-weight: 600;
+}
+#hc-linux summary::-webkit-details-marker { display: none; }
+#hc-linux summary small { white-space: nowrap; margin-left: auto; color: var(--hc-muted); font-weight: 500; }
+#hc-linux summary::after {
+  content: "";
+  flex: 0 0 .44em;
+  height: .44em;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-20%) rotate(45deg);
+}
+#hc-linux details[open] summary::after { transform: translateY(20%) rotate(225deg); }
+#hc-linux details[open] summary, #hc-linux summary:hover { color: var(--hc-accent); }
+#hc-linux details p { font-size: .93em; }
+#article-container #hc-linux details figure.highlight {
+  margin-bottom: 1.2em;
+  box-shadow: none;
+  font-size: 14px;
+}
+#article-container #hc-linux figure.highlight pre {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--hc-text);
+  white-space: pre;
+}
+#article-container #hc-linux .highlight .line::before,
+#article-container #hc-linux .highlight .code-expand-btn { display: none; }
+#article-container #hc-linux .highlight table { height: auto; overflow-x: auto; scrollbar-width: thin; }
+#hc-linux .highlight .built_in { color: var(--hc-accent); }
+#hc-linux .highlight .string { color: #197349; }
+[data-theme="dark"] #hc-linux .highlight .string { color: #98d4b4; }
+
+/* 让三个小故事各有标题，并将两个易混的状态对齐展示。 */
+#hc-linux .hc-debug { counter-reset: issue; }
+#hc-linux .hc-debug h3 {
+  margin: 1.65em 0 .65em;
+  color: var(--hc-ink);
+  font-size: 1.17em;
+  line-height: 1.6;
+}
+#hc-linux .hc-debug h3::before {
+  margin-left: 0;
+  counter-increment: issue;
+  content: counter(issue, decimal-leading-zero);
+  color: var(--hc-accent);
+  font: 600 .83em ui-monospace, monospace;
+  padding-right: .7em;
+  margin-right: .75em;
+  border-right: 1px solid var(--hc-rule);
+}
+#hc-linux .hc-status {
+  margin: 1.25em 0;
+  padding: .35em 1.15em;
+  background: var(--hc-soft);
+  border-radius: 10px;
+  font-size: .93em;
+  line-height: 1.7;
+}
+#hc-linux .hc-status div {
+  display: grid;
+  grid-template-columns: 15em 1fr;
+  gap: .75em;
+  padding: .8em 0;
+}
+#hc-linux .hc-status div + div { border-top: 1px solid var(--hc-rule); }
+#hc-linux .hc-status dt { color: var(--hc-ink); font-weight: 600; }
+#hc-linux .hc-status dt::before {
+  content: "";
+  display: inline-block;
+  width: .48em;
+  height: .48em;
+  border-radius: 50%;
+  background: #dc9732;
+  margin: 0 .72em .12em 0;
+}
+#hc-linux .hc-status div + div dt::before { background: #22ac80; }
+#hc-linux .hc-status dd { margin: 0; }
+
+@media (max-width: 980px) {
+  body:has(#hc-linux) #post-firstinfo .article-meta.tags { display: none; }
+}
+@media (max-width: 768px) {
+  #hc-linux .hc-status div { grid-template-columns: 1fr; gap: .3em; }
+  body:has(#hc-linux) #page-header.post-bg { min-height: 0; height: 365px; }
+  body:has(#hc-linux) #page-header #post-top-cover { width: 100%; opacity: .19; mask-image: none; }
+  body:has(#hc-linux) #page-header #post-top-cover #post-top-bg { width: 165%; }
+  body:has(#hc-linux) #page-header #post-info { padding-top: 1.5em; }
+  body:has(#hc-linux) #post-info .post-title { max-width: 100%; font-size: clamp(23px, 5vw, 30px); }
+  #article-container:has(#hc-linux) { font-size: 16px; line-height: 1.88; }
+  #post #hc-linux h2 { font-size: 1.33em; margin-top: 1.65em; }
+  #hc-linux .hc-debug h3 { font-size: 1.1em; }
+  #hc-linux .hc-pair { grid-template-columns: 1fr; gap: 1.25em; }
+  #hc-linux details { padding: 0 .85em; }
+  #hc-linux details > summary { gap: .65em; font-size: .92em; }
+  #article-container #hc-linux .hc-downloads a { padding: .65em .7em; font-size: .88em; }
+  #hc-linux .hc-downloads { gap: .35em; }
+  #article-container #hc-linux .hc-downloads a:last-child { padding-inline: .35em; }
+}
+@media (max-width: 365px) {
+  #hc-linux .hc-debug h3 { font-size: 1em; }
+  #article-container #hc-linux .hc-downloads a { padding-inline: .45em; font-size: .82em; }
+}

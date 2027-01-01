@@ -1,0 +1,206 @@
+/* 仅在有文章正文时生效，PJAX 换页后自动退出。 */
+body:has(#post #article-container) {
+  --read-accent: #225dc0;
+  --read-soft: #eff5ff;
+  --read-ink: #1e2c43;
+  --read-text: #36445a;
+  --read-muted: #5d6c82;
+  --read-rule: #dce4ef;
+}
+[data-theme="dark"] body:has(#post #article-container) {
+  --read-accent: #95bfff;
+  --read-soft: #242e40;
+  --read-ink: #f1f4fb;
+  --read-text: #cbd1dc;
+  --read-muted: #a5b1c4;
+  --read-rule: #39404c;
+}
+
+/* 让星空留在页边，正文和目录不再透出亮点。 */
+body:has(#post #article-container) #post,
+body:has(#post #article-container) #aside-content { isolation: isolate; z-index: 2; }
+body:has(#post #article-container) #aside-content #card-toc .toc-content .toc-link {
+  padding: 6px 9px;
+  border-radius: 6px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--read-muted);
+  cursor: pointer;
+}
+body:has(#post #article-container) #aside-content #card-toc .toc-content .toc-link span {
+  filter: none;
+  opacity: 1;
+  color: inherit;
+}
+body:has(#post #article-container) #aside-content #card-toc .toc-content .toc-link:is(.active, :hover) {
+  background: var(--read-soft);
+  color: var(--read-accent);
+}
+body:has(#post #article-container) #aside-content #card-toc .toc-child .toc-link { font-size: 14px; }
+
+/* 主题在平板宽度隐藏侧栏，保留其中可切换的浮动目录。 */
+@media (min-width: 769px) and (max-width: 1200px) {
+  body:has(#post #article-container):not(.read-mode) #aside-content,
+  body:has(#post #article-container) #aside-content .sticky_layout { display: contents; }
+  body:has(#post #article-container) #aside-content .card-widget:not(#card-toc) { display: none; }
+  body:has(#post #article-container) #rightside #mobile-toc-button { display: block; }
+  body:has(#post #article-container) #rightside #hide-aside-btn { display: none; }
+  body:has(#post #article-container) #aside-content #card-toc { right: 55px !important; }
+}
+@media (max-width: 768px) {
+  /* 配合主题滚动时切换的行内位移，将工具收在底栏，避免遮住文末和目录。 */
+  html:has(#post #article-container) { scroll-padding-bottom: 56px; }
+  body:has(#post #article-container) #aside-content #card-toc {
+    right: 12px;
+    bottom: calc(58px + env(safe-area-inset-bottom));
+    max-width: calc(100vw - 24px);
+  }
+  body:has(#post #article-container) #rightside {
+    width: 100%;
+    bottom: 0;
+    right: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--anzhiyu-card-bg);
+    border-top: 1px solid var(--read-rule);
+    transform: translateY(100%);
+    transition: transform .2s;
+  }
+  body:has(#post #article-container) #rightside[style*="translateX"] {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  body:has(#post #article-container) #rightside > div {
+    display: flex;
+    justify-content: space-evenly;
+  }
+  body:has(#post #article-container) #rightside #rightside-config-hide:not(.show,.status) { visibility: hidden; }
+  body:has(#post #article-container) #rightside > div > :is(button,a) {
+    background: none;
+    color: var(--read-ink);
+    height: 44px;
+    width: 22%;
+    line-height: 44px;
+    margin: 0;
+  }
+}
+
+/* 两篇专栏文章沿用原有的局部变量和封面布局。 */
+body:has(#hc-linux) {
+  --hc-accent: var(--read-accent);
+  --hc-soft: var(--read-soft);
+  --hc-ink: var(--read-ink);
+  --hc-text: var(--read-text);
+  --hc-muted: var(--read-muted);
+  --hc-rule: var(--read-rule);
+}
+
+/* 给没有封面或外部图片未返回的页面保留可读的底色。 */
+body:has(#post #article-container):not(:has(#hc-linux)) #page-header.post-bg {
+  background-color: #1b3454;
+}
+body:has(#post #article-container):not(:has(#hc-linux)) #post-info .post-title {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+  line-height: 1.43;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+#post #article-container:not(:has(#hc-linux)) {
+  max-width: 52em;
+  margin-inline: auto;
+  font-size: 17px;
+  line-height: 1.94;
+  line-break: strict;
+  text-wrap: pretty;
+  color: var(--read-text);
+  overflow-wrap: anywhere;
+}
+#post #article-container :is(h2,h3,h4) { scroll-margin-top: 76px; }
+#post #article-container:not(:has(#hc-linux)) h2 {
+  margin: 1.8em 0 .72em;
+  line-height: 1.48;
+  font-size: 1.46em;
+  color: var(--read-ink);
+}
+#post #article-container > h2:first-child { margin-top: .35em; }
+#post #article-container > hr {
+  border: 0;
+  height: 1px;
+  margin: 2.2em 0 0;
+  background: var(--read-rule);
+}
+#post #article-container > hr::before { display: none; }
+#post #article-container:not(:has(#hc-linux)) > hr + h2 { margin-top: 1.1em; }
+#post #article-container:not(:has(#hc-linux)) :is(p,li,td,h2,h3,h4,blockquote) strong {
+  font-weight: 650;
+  color: var(--read-ink);
+}
+#post #article-container:not(:has(#hc-linux)) :not(pre) > code,
+#post #article-container:not(:has(#hc-linux)) kbd {
+  margin: 0 .07em;
+  padding: .13em .34em;
+  font-size: .88em;
+  line-height: inherit;
+  border-radius: 5px;
+  background: var(--read-soft);
+  color: var(--read-accent);
+  box-shadow: none;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+#post #article-container:not(:has(#hc-linux)) kbd {
+  font-size: .84em;
+  color: var(--read-ink);
+  border: 1px solid var(--read-rule);
+  border-bottom-width: 2px;
+}
+#post #article-container:not(:has(#hc-linux)) :is(p,li,td) a:not(.headerlink,.fancybox):not(:has(img)) {
+  color: var(--read-accent);
+  background: none;
+  border-bottom: 1px solid currentColor;
+  padding: 0;
+  box-shadow: none;
+}
+#post #article-container:not(:has(#hc-linux)) :is(p,li,td) a:not(.headerlink):hover { color: var(--read-ink); }
+#post #article-container:not(:has(#hc-linux)) :is(ul,ol) { padding-left: 0; }
+#post #article-container:not(:has(#hc-linux)) ol > li::before { color: var(--read-accent); background: var(--read-soft); }
+#post #article-container:not(:has(#hc-linux)) ul > li::before { background: var(--read-accent); border-color: var(--read-accent); }
+#post #article-container:not(:has(#hc-linux)) .table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  font-size: .93em;
+}
+#post #article-container:not(:has(#hc-linux)) .table-wrap :is(td,th) {
+  padding: .62em .9em;
+  line-height: 1.65;
+  border-color: var(--read-rule);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#post #article-container:not(:has(#hc-linux)) .table-wrap th {
+  background: var(--read-soft);
+  color: var(--read-ink);
+}
+#post #article-container:not(:has(#hc-linux)) figure.highlight { box-shadow: none; }
+#post #article-container:not(:has(#hc-linux)) figure.highlight table { overflow-x: auto; scrollbar-width: thin; }
+#post #article-container:not(:has(#hc-linux)) figure.highlight pre {
+  white-space: pre;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--read-text);
+}
+#post #article-container:not(:has(#hc-linux)) .highlight .line::before { display: none; }
+#post #article-container:not(:has(#hc-linux)) .highlight :is(.built_in,.keyword,.type) { color: var(--read-accent); }
+#post #article-container:not(:has(#hc-linux)) .highlight .string { color: #17704c; }
+[data-theme="dark"] #post #article-container:not(:has(#hc-linux)) .highlight .string { color: #9edfc4; }
+@media (max-width: 768px) {
+  #post #article-container:not(:has(#hc-linux)) { font-size: 16px; line-height: 1.87; }
+  #post #article-container:not(:has(#hc-linux)) h2 { font-size: 1.31em; margin-top: 1.6em; }
+  body:has(#post #article-container):not(:has(#hc-linux)) #post-info .post-title { font-size: clamp(21px, 5vw, 29px); }
+  body:has(#post #article-container):not(:has(#hc-linux)) #post-firstinfo .article-meta.tags { display: none; }
+  #post #article-container:not(:has(#hc-linux)) .table-wrap :is(td,th) { padding: .6em; min-width: 6.5em; }
+}
