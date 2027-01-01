@@ -34,39 +34,39 @@
 ## 分类：教程
 
 - [Linux 上的 Chrome，怎么省内存又省电？](https://blog.noah0932.top/posts/Chrome-Linux-Optimization-Guide/): 开着几十个标签页，风扇一直转，到底该关哪一个？用 Chrome 任务管理器找出吃资源的网页，在 Deepin 25 上核对 Intel 核显视频硬解，再用 UPower 比较调整前后的耗电速度。 (2026-12-20)
-- [告别第三方公共 CDN 故障：给 Hexo 打造构建期静态资源全量本地化与 CI 审计流水线](https://blog.noah0932.top/posts/Hexo-Zero-External-CDN-Pipeline/): 针对公共 CDN 抽风导致博客首屏瘫痪的痛点，从零设计一套哨兵域名映射、CSS 依赖递归重写、Hexo 内存缓存过滤与构建产物零外链 CI 门禁流水线，顺带把 db.json 从 131MB 压到 886KB。 (2026-11-26)
-- [一文教你如何申请免费版的阿里企业邮箱](https://blog.noah0932.top/2026/07/15/%E4%B8%80%E6%96%87%E6%95%99%E4%BD%A0%E5%A6%82%E4%BD%95%E7%94%B3%E8%AF%B7%E5%85%8D%E8%B4%B9%E7%89%88%E7%9A%84%E9%98%BF%E9%87%8C%E4%BC%81%E4%B8%9A%E9%82%AE%E7%AE%B1/): 详细图解如何绕过隐藏入口免费申请开通阿里云企业邮箱（免费版）：只需实名阿里云账号与自有域名即可 0 元绑定开通专属域名后缀邮箱，附 0 元账单异常处理、DNS MX 解析配置与域名更换完整指南。 (2026-07-15)
+- [给 Hexo 搬完静态资源，为什么图标还是小方块？](https://blog.noah0932.top/posts/Hexo-Zero-External-CDN-Pipeline/): CSS 明明返回了 200，字体为什么还在报 404？沿着本站一枚 Font Awesome 图标，看看 Hexo 怎么处理相对路径、缓存清单和构建后的静态资源检查。 (2026-11-26)
+- [一文教你如何申请免费版的阿里企业邮箱](https://blog.noah0932.top/2026/07/15/%E4%B8%80%E6%96%87%E6%95%99%E4%BD%A0%E5%A6%82%E4%BD%95%E7%94%B3%E8%AF%B7%E5%85%8D%E8%B4%B9%E7%89%88%E7%9A%84%E9%98%BF%E9%87%8C%E4%BC%81%E4%B8%9A%E9%82%AE%E7%AE%B1/): 记录我用自有域名申请阿里企业邮箱免费版的经历，包括当时的入口、零元订单、域名解析和收发信检查。 (2026-07-15)
 - [Halo-Hao一键配置（直接导入就行）](https://blog.noah0932.top/posts/halo-hao-Settings/): 针对 Halo 博客系统热门 Hao 主题后台设置繁琐复杂的问题，分享一份踩坑调优完成的 Halo-Hao 主题 JSON 配置文件，只需在 Halo 控制台主题管理页一键导入即可快速复刻清爽美观的博客外观。 (2025-08-20)
-- [教你一键白嫖vercel部署umami监控系统](https://blog.noah0932.top/posts/vercel-umami/): 零成本自建隐私友好的开源网站流量监控系统：图文详解利用 Vercel 部署 Umami 网站统计分析平台的全流程，涵盖 Fork 官方仓库、创建 Vercel Storage Postgres 数据库、配置环境变量及绑定自定义域名。 (2025-08-16)
-- [3 分钟实现手机_平板_电脑操控 Windows 云电脑（服务器）](https://blog.noah0932.top/posts/windowsapp/): 手把手教你使用微软官方新版 Windows App 替代已下架的旧版 RD 客户端，在 Android 手机、iPad 平板与电脑上 3 分钟配置 RDP 远程桌面连接 Windows 云服务器，并附剪贴板同步、闪退修复与动态分辨率避坑指南。 (2025-06-01)
+- [用 Vercel 部署 Umami，给自己的博客做访问统计](https://blog.noah0932.top/posts/vercel-umami/): 记录我给博客部署 Umami 的过程，附新版 Vercel Marketplace 数据库入口、DATABASE_URL 与 APP_SECRET 配置，以及首次登录注意事项。 (2025-08-16)
+- [用手机、平板和电脑连接 Windows 云电脑](https://blog.noah0932.top/posts/windowsapp/): 用 Windows App 在手机和平板上添加远程电脑，核对连接证书，按需开启剪贴板与音频。附 Windows 电脑的连接入口和常见故障排查方法。 (2025-06-01)
 
 ## 分类：云服务
 
-- [基于阿里云 ESA 边缘函数自研友链朋友圈聚合器：并发控制、实体解码与前端 XSS 沙箱实践](https://blog.noah0932.top/posts/Aliyun-ESA-Edge-RSS-Aggregator/): 抛弃笨重的后端爬虫与数据库，利用阿里云 ESA 边缘函数按需聚合友链 RSS/Atom 订阅源：详解边缘子请求预算控制、故障隔离、HTML 实体安全解码，以及基于 DOMParser 白名单的前端 XSS 沙箱与多级缓存设计。 (2026-11-20)
+- [用阿里云 ESA 做友链朋友圈，为什么只抓了 7 个订阅源？](https://blog.noah0932.top/posts/Aliyun-ESA-Edge-RSS-Aggregator/): 友人帐里有 25 个站点，18 个填了 RSS，朋友圈一次最多拿到多少篇文章？用本站的聚合器跑一组模拟订阅，看看哪些文章会被跳过、缓存或合并。 (2026-11-20)
 - [Edgeone国内版开始发Free套餐啦！](https://blog.noah0932.top/posts/free-more-Edgeone-plan/): 腾讯云 EdgeOne 国内站开放多渠道免费 CDN 套餐领取汇总！无需护照海外实名即可直接使用中国大陆加速节点与 EdgeOne Pages，附宝塔联名及周年活动 4 个免费套餐直达链接，并与阿里云 ESA 免费版对比。 (2026-07-19)
-- [常用DNS解析对比](https://blog.noah0932.top/posts/China-DNS/): 横向实测国内与海外主流免费域名 DNS 解析服务商表现：对比阿里云云解析 DNS、腾讯云 DNSPod、Cloudflare DNS、华为云 DNS、OneDNS 与 114DNS 的解析延迟、海外节点覆盖与分线路解析能力。 (2025-08-25)
+- [给博客选 DNS，我当时比较了哪些服务？](https://blog.noah0932.top/posts/China-DNS/): 记录给博客选择域名解析服务时的体验，区分权威 DNS 和公共递归 DNS，附阿里云 DNS 与腾讯云 DNSPod 当时的免费套餐截图。 (2025-08-25)
 - [Tencent EdgeOne和Aliyun ESA限速加强了](https://blog.noah0932.top/posts/EdgeOne-Aliyun-ESA-Network/): 实测使用腾讯云 EdgeOne 与阿里云 ESA（包括 CDN 加速节点与边缘函数）反向代理加速 GitHub 大文件下载的真实限速表现：对比 Cloudflare Workers 直连 15MB/s 与国内边缘节点限速差异。 (2025-08-25)
-- [腾讯EdgeOne回源网段](https://blog.noah0932.top/posts/EdgeOne-Network/): 完整汇总整理腾讯云 EdgeOne 边缘安全加速平台官方回源 IPv4 与 IPv6 CIDR 网段列表，方便站长在源站服务器防火墙（iptables、ufw、安全组）及 Nginx real_ip 中精准配置回源白名单，防止源站真实 IP 暴露被绕过攻击。 (2025-08-21)
+- [腾讯云 EdgeOne 回源网段怎么查？附 2025 年记录](https://blog.noah0932.top/posts/EdgeOne-Network/): 保留 2025 年 8 月记录的 EdgeOne IPv4 和 IPv6 回源网段，附腾讯云源站防护控制台查询入口与更新说明。 (2025-08-21)
 - [阿里云ESA免费基础版套餐上线啦！](https://blog.noah0932.top/posts/free-aliyun-ESA/): 阿里云边缘安全加速（阿里云 ESA）免费基础版套餐上线实测与领取分享：每月提供 50GB 免费加速流量，第一时间将 Halo 独立博客接入阿里云 ESA 节点并使用 ITDOG 测试全国访问延迟与加速表现。 (2025-08-20)
 
 ## 分类：项目
 
 - [一张照片怎么传到 Linux？拆解 HyperConnect 的 Rust 守护进程](https://blog.noah0932.top/posts/HyperConnect-Rust-Protocol-Deep-Dive/): 小米互传的进度到了 100%，为什么下载目录里还没有文件？从一个 4 字节的 Rust 测试出发，跟着一张照片走过 mDNS 发现、Lyra 身份校验、KCP 控制消息和 TCP 文件流。 (2026-12-02)
 - [我把小米互联服务（HyperConnect）移植到了 Linux！](https://blog.noah0932.top/posts/HyperConnect-Linux/): 一台 REDMI，三个 Linux 窗口。我用 Rust 写了小米互联服务的 Linux 守护进程，打通了小米互传、跨设备剪贴板和妙享桌面。这篇记录怎么安装、怎么配对，以及发一张照片就闪退的原因。 (2026-12-01)
-- [利用CouldFlare Worker免费打造一个海外服务加速器](https://blog.noah0932.top/posts/CouldFlare-Worker-nginx/): 零服务器成本利用 Cloudflare Workers、阿里云 ESA 边缘函数与腾讯云 EdgeOne 边缘函数搭建轻量级 HTTPS 请求反向代理与海外服务加速器：附三平台完整部署源码、CORS 跨域配置及大文件下载限速对比。 (2025-08-27)
-- [个人主页项目更新啦，快来看看吧！](https://blog.noah0932.top/posts/Personal-Homepage-Update/): 开源个人主页项目 Noah-zero 重构更新：全面梳理目录结构并将站长资料、社交链接与文案抽离至独立配置文件，无需修改业务源码即可开箱定制，支持一键免费部署至 EdgeOne Pages、Vercel 与 Cloudflare Pages。 (2025-08-20)
+- [用 Cloudflare Workers、阿里云 ESA 和 EdgeOne 做请求转发](https://blog.noah0932.top/posts/CouldFlare-Worker-nginx/): 记录我用 Cloudflare Workers、阿里云 ESA 和腾讯云 EdgeOne 实现请求转发的经历，附当时的示例、网络表现与使用注意事项。 (2025-08-27)
+- [个人主页项目更新啦，快来看看吧！](https://blog.noah0932.top/posts/Personal-Homepage-Update/): 开源个人主页项目 Noah-zero 重构更新：全面梳理目录结构并将站长资料、社交链接与文案抽离至独立配置文件，无需修改业务源码即可开箱定制，支持部署至 EdgeOne Pages、Vercel 与 Cloudflare Pages。 (2025-08-20)
 - [最近搞了一个开源的个人主页，欢迎各位来看看AWA](https://blog.noah0932.top/posts/Personal-Homepage/): 发布自研轻量级开源响应式个人主页模板 Noah-zero（GitHub 开源可免费商用定制）：采用简洁现代的卡片式视觉布局集中展示个人简介、社交入口与作品导航，欢迎独立开发者 Star、提 Issue 或参与 PR 贡献。 (2025-08-18)
 
 ## 分类：技术笔记
 
-- [高并发 AI 网关实战：Next.js 与流式 SSE 代理中的首字延迟优化、背压控制与多上游熔断](https://blog.noah0932.top/posts/AI-Gateway-SSE-Backpressure-Failover/): 结合自建 AI 站点的网关实践，拆解 LLM 流式 SSE 代理中的 UTF-8 分片边界、Web Streams 背压传导、TTFT 首字超时与总超时解耦、客户端断连止损及多上游熔断切换。 (2026-12-04)
+- [AI 回答卡在半路，我怎么排查 Next.js 网关的 SSE 断流问题](https://blog.noah0932.top/posts/AI-Gateway-SSE-Backpressure-Failover/): 一个「你」字被拆成三块，网页什么时候才能显示它？从 11 个字节的例子开始，聊聊我在 Next.js 网关里怎么区分首字和心跳、处理慢连接、取消请求和切换上游。 (2026-12-04)
 - [Deepseek使用小记 (deepseek-v4-Pro) 2026.05](https://blog.noah0932.top/posts/deepseek-v4-pro-Usage-Notes/): 深度实测国产开源大模型 DeepSeek-V4 Pro 在 OpenCode 与 OpenClaw 中的真实编码表现：横向对比 Claude、Gemini 与 GPT 在老项目重构、前端审美、指令遵从度及 Token 性价比上的优劣。 (2026-05-16)
-- [今天在使用hexo时出现的突发状况（无法进行Git推送）](https://blog.noah0932.top/posts/Hexo-Git-error/): 排查修复 Hexo 博客执行 hexo deploy 无法通过 Git 推送至 GitHub 的连接超时故障：通过在 .ssh/config 中将 ssh.github.com 切换至 443 端口并配合系统 hosts 域名映射快速恢复部署。 (2025-08-27)
+- [Hexo 部署卡住了，GitHub 的 SSH 连不上怎么办？](https://blog.noah0932.top/posts/Hexo-Git-error/): Windows 上用 Hexo 部署博客时，GitHub 的 SSH 连接超时了。这篇记录怎么测试 443 端口、配置当前用户的 SSH 客户端，以及怎样区分网络超时和公钥认证失败。 (2025-08-27)
 - [Hello World](https://blog.noah0932.top/posts/hello-world/): NoahのBlog 建站首篇纪念文档与 Hexo 静态博客快速上手命令速查：涵盖 hexo new 新建文章、hexo server 本地预览调试、hexo generate 构建静态产物与 hexo deploy 一键部署。 (2025-08-20)
 
 ## 分类：资源分享
 
-- [【教育邮箱(非edu.kg，edu.pl等）】希腊诺亚学院正式开学啦！欢迎各位前来报名！](https://blog.noah0932.top/posts/edu-mail/): 公益开放希腊诺亚学院专属 edu.gr 高权重教育邮箱报名申请（非烂大街的 edu.kg 或 edu.pl 后缀）！基于 CloudMail 搭建，滥用率极低，实测支持 GitHub 学生包、AWS 与 Voxi 等多项学生教育认证。 (2025-11-09)
+- [希腊诺亚学院开学啦！聊聊我的 edu.gr 邮箱项目](https://blog.noah0932.top/posts/edu-mail/): 用 CloudMail 搭建的 edu.gr 公益邮箱项目，聊聊校徽、校训、邮箱申请和使用规则。 (2025-11-09)
 - [Bing每日一图](https://blog.noah0932.top/posts/Bing-daily-image/): 精选必应 Bing 每日一图高清桌面壁纸本地化收藏展示：定格全球自然风光、人文建筑与摄影美学瞬间，非常适合作为电脑超清桌面背景、个人主页首屏视觉素材或独立博客文章封面配图灵感参考。 (2025-08-22)
 - [Typora的最后一个免费版本下载](https://blog.noah0932.top/posts/Typora-free/): 分享经典所见即所得 Markdown 编辑器 Typora 最后一个无内置过期限制的免费正式版本（v0.9.96 Windows 64 位安装包 GitHub 转存直链），支持实时渲染且核心写作体验与付费新版几乎无异。 (2025-08-22)
 

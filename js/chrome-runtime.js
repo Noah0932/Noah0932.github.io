@@ -10,6 +10,19 @@ if (!customElements.get('chrome-runtime')) {
       if (!button || !output || fields.length !== 3 || rows.length !== 2) return;
       this.ready = true;
 
+      // The theme's PJAX handler otherwise changes the hash without scrolling.
+      const nav = this.closest('#chrome-linux')?.querySelector('.cl-index');
+      nav?.addEventListener('click', event => {
+        const link = event.target.closest('a[href^="#"]');
+        if (!link || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+        if (!heading) return;
+        event.preventDefault();
+        event.stopPropagation();
+        if (location.hash !== link.hash) history.pushState(history.state, '', link.hash);
+        heading.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }, true);
+
       function duration(minutes) {
         const whole = Math.round(minutes);
         if (!whole) return '不到 1 分钟';

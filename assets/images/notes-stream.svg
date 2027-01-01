@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" fill="none">
+  <title>把 SSE 数据流里的三个字节拼成「你」</title>
+  <defs>
+    <radialGradient id="bg" cx=".52" cy=".48" r=".6"><stop stop-color="#383570"/><stop offset="1" stop-color="#17182f"/></radialGradient>
+    <linearGradient id="surface" x2=".48" y2="1"><stop stop-color="#383570"/><stop offset="1" stop-color="#17182f"/></linearGradient>
+    <linearGradient id="rim" x2="1" y2=".6"><stop stop-color="#eefaff"/><stop offset="1" stop-color="#b7a5ff"/></linearGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.65" fill="#b7a5ff" opacity=".3"/></pattern>
+    <filter id="glow" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="16"/></filter>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/><rect width="1200" height="675" fill="url(#dots)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="ui-monospace,monospace" font-weight="600">
+
+  <rect x="130" y="123" width="747" height="425" rx="38" fill="#17182f" opacity=".5" transform="translate(8 22)"/>
+  <rect x="130" y="123" width="747" height="425" rx="38" fill="url(#surface)" stroke="url(#rim)" stroke-width="4"/>
+  <path d="M132 208H875" stroke="#b7a5ff" stroke-opacity=".5" stroke-width="2"/>
+  <g fill="#b7a5ff"><circle cx="182" cy="167" r="9"/><circle cx="217" cy="167" r="9" opacity=".7"/><circle cx="252" cy="167" r="9" opacity=".4"/></g>
+  <text x="802" y="180" font-size="34" fill="#b7a5ff" text-anchor="end" letter-spacing="6">SSE</text>
+  <path d="M191 269h198M191 464h221m25 0h58" stroke="#b7a5ff" stroke-opacity=".48" stroke-width="13"/>
+  <g stroke="#b7a5ff" stroke-width="3" fill="#302e56">
+    <rect x="184" y="316" width="119" height="88" rx="16"/><rect x="325" y="316" width="119" height="88" rx="16"/><rect x="466" y="316" width="119" height="88" rx="16"/>
+  </g>
+  <g fill="#e2dcff" text-anchor="middle" font-size="48"><text x="244" y="377">E4</text><text x="385" y="377">BD</text><text x="526" y="377">A0</text></g>
+  <path d="M620 360h119" stroke="#6be3dc" stroke-width="16" filter="url(#glow)"/>
+  <path d="M619 360h106m-21-20 24 20-24 20" stroke="#6be3dc" stroke-width="7"/>
+  <path d="M769 290q0-46 46-46h181q46 0 46 46v130q0 46-46 46H875l-68 53v-54q-38-5-38-45Z" fill="#1b3846" stroke="#6be3dc" stroke-width="5"/>
+  <text x="905" y="404" text-anchor="middle" font-family="sans-serif" font-size="139" fill="#baffef">你</text>
+
+  </g>
+</svg>

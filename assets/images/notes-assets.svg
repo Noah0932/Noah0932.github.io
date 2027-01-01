@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" fill="none">
+  <title>从样式表找到字体文件</title>
+  <defs>
+    <radialGradient id="bg" cx=".52" cy=".48" r=".6"><stop stop-color="#245681"/><stop offset="1" stop-color="#10263e"/></radialGradient>
+    <linearGradient id="surface" x2=".48" y2="1"><stop stop-color="#245681"/><stop offset="1" stop-color="#10263e"/></linearGradient>
+    <linearGradient id="rim" x2="1" y2=".6"><stop stop-color="#eefaff"/><stop offset="1" stop-color="#93caff"/></linearGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.65" fill="#93caff" opacity=".3"/></pattern>
+    <filter id="glow" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="16"/></filter>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/><rect width="1200" height="675" fill="url(#dots)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="ui-monospace,monospace" font-weight="600">
+
+  <g stroke="url(#rim)" stroke-width="4">
+    <path d="M156 188q0-25 25-25h180l60 61h288q28 0 28 28v224H156Z" fill="#235883"/>
+    <path d="M160 241h567q31 0 28 30l-35 223q-4 30-35 30H196q-29 0-34-27l-34-226q-4-30 32-30Z" fill="url(#surface)"/>
+  </g>
+  <g transform="translate(246 290)">
+    <rect width="270" height="166" rx="18" fill="#10263e" stroke="#93caff" stroke-width="3"/>
+    <path d="M29 37h88m-88 42h179m-157 37h126" stroke="#93caff" stroke-width="11" opacity=".6"/>
+    <path d="M52 79h66" stroke="#ffc176" stroke-width="11"/>
+  </g>
+  <path d="M548 376h117q37 0 37-37v-15q0-37 37-37h87" stroke="#ffc176" stroke-width="16" filter="url(#glow)"/>
+  <path d="M548 376h117q37 0 37-37v-15q0-37 37-37h87" stroke="#ffc176" stroke-width="6" stroke-dasharray="9 12"/>
+  <circle cx="548" cy="376" r="9" fill="#ffc176"/>
+  <path d="m800 266 26 21-26 21" stroke="#ffc176" stroke-width="6"/>
+  <g transform="translate(849 146)">
+    <path d="M0 27Q0 0 27 0h114l81 80v203q0 27-27 27H27q-27 0-27-27Z" fill="#1e374e" stroke="#ffc176" stroke-width="5"/>
+    <path d="M141 1v53q0 26 26 26h55" fill="#785c4d" stroke="#ffc176" stroke-width="4"/>
+    <text x="109" y="209" text-anchor="middle" font-size="132" font-family="serif" fill="#ffe1b9">Aa</text>
+    <path d="M49 249h121" stroke="#ffc176" stroke-width="6"/>
+  </g>
+
+  </g>
+</svg>

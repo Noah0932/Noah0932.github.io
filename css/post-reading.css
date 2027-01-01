@@ -95,8 +95,10 @@ body:has(#hc-linux) {
 }
 
 /* 给没有封面或外部图片未返回的页面保留可读的底色。 */
-body:has(#post #article-container):not(:has(#hc-linux)) #page-header.post-bg {
+body:has(#post #article-container):not(:has(#hc-linux,#chrome-linux,.tech-note)) #page-header.post-bg {
   background-color: #1b3454;
+  background-image: radial-gradient(ellipse at 85% 20%, #406685, transparent 56%),
+    linear-gradient(125deg,#10253f,#203b61 70%,#203d59);
 }
 body:has(#post #article-container):not(:has(#hc-linux)) #post-info .post-title {
   display: block;
@@ -148,8 +150,8 @@ body:has(#post #article-container):not(:has(#hc-linux)) #post-info .post-title {
   box-shadow: none;
   overflow-wrap: anywhere;
   white-space: normal;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+  -webkit-box-decoration-break: slice;
+  box-decoration-break: slice;
 }
 #post #article-container:not(:has(#hc-linux)) kbd {
   font-size: .84em;
@@ -203,4 +205,40 @@ body:has(#post #article-container):not(:has(#hc-linux)) #post-info .post-title {
   body:has(#post #article-container):not(:has(#hc-linux)) #post-info .post-title { font-size: clamp(21px, 5vw, 29px); }
   body:has(#post #article-container):not(:has(#hc-linux)) #post-firstinfo .article-meta.tags { display: none; }
   #post #article-container:not(:has(#hc-linux)) .table-wrap :is(td,th) { padding: .6em; min-width: 6.5em; }
+}
+#post #article-container > details {
+  border: 1px solid var(--read-rule);
+  border-radius: 10px;
+  margin: 1em 0;
+  padding-inline: 1em;
+  color: var(--read-text);
+  background: transparent;
+}
+#post #article-container > details > summary {
+  padding: .8em 0;
+  cursor: pointer;
+  line-height: 1.55;
+  color: var(--read-ink);
+  font-weight: 600;
+}
+#post #article-container > details[open] > summary { color: var(--read-accent); }
+/* 通用封面缩短留白，不改用独立插图和手记封面的文章。 */
+body:has(#post #article-container):not(:has(#hc-linux,#chrome-linux,#issue-replay,.tech-note)) #page-header.post-bg {
+  min-height: 0;
+  height: clamp(355px, 28vw, 435px);
+}
+body:has(#post #article-container):not(:has(#hc-linux,#chrome-linux,#issue-replay,.tech-note)) #post-info .post-title {
+  font-size: clamp(25px, 2.8vw, 43px);
+  max-width: 28em;
+}
+@media (max-width: 768px) {
+  body:has(#post #article-container):not(:has(#hc-linux,#chrome-linux,#issue-replay,.tech-note)) #page-header.post-bg { height: 350px; }
+  body:has(#post #article-container):not(:has(#hc-linux,#chrome-linux,#issue-replay,.tech-note)) #post-info {
+    padding-top: 2.8em;
+    justify-content: center;
+  }
+  body:has(#post #article-container):not(:has(#hc-linux,#chrome-linux,#issue-replay,.tech-note)) #post-info .post-title {
+    font-size: clamp(21px,5.1vw,29px);
+    max-width: 100%;
+  }
 }

@@ -200,13 +200,13 @@ P.S. [送明信片的活动](/posts/postcard-v1/)还在，长期有效哦 AWA
 
 ## 标签页开得多
 
-按 <kbd>Shift</kbd> + <kbd>Esc</kbd> 打开 [Chrome 任务管理器](https://support.google.com/chrome/answer/157179?hl=zh-Hans)。我会把同一张表排两次序。
+按 <kbd>Shift</kbd> + <kbd>Esc</kbd> 打开 [Chrome 任务管理器](https://support.google.com/chrome/answer/157179?hl=zh-Hans)。我会给同一张表排两次序。
 
 **第一次按内存占用排。** 如果前几名都是暂时用不着的文档，打开 `chrome://settings/performance`，把「省内存模式」设成「平衡」。闲置的标签页还留在原来的位置，切回去时会重新加载。
 
 **第二次按 CPU 排。** 把手从鼠标上拿开，等十几秒，看谁还在往前排挤。一个早就切到后台的直播间、一张不断刷新的监控大屏，甚至某个扩展，都值得单独关掉或暂停一下，再看读数。
 
-为什么要看两遍？假设一页文档占了 600 MB 内存，CPU 一直接近零。旁边的网页只占 150 MB，却一直在刷新图表。要给编译腾内存，我会先收起文档。想让风扇歇一会儿，我会先停掉那张图表。
+为什么要看两遍？假设一页文档占了 600 MB 内存，CPU 一直接近零。旁边的网页只占 150 MB，却一直在刷新图表。要给编译腾内存，我会先关掉暂时不用的文档。想让风扇歇一会儿，我会先停掉那张图表。
 
 <strong>经常切回去的页面，给它留个例外</strong>
 
@@ -232,7 +232,7 @@ P.S. [送明信片的活动](/posts/postcard-v1/)还在，长期有效哦 AWA
 </li>
 </ol>
 
-[Chromium 的排查文档](https://chromium.googlesource.com/chromium/src/+/HEAD/docs/gpu/vaapi.md)用 `GpuVideoDecoder` 举例。不同版本的字段名和显示方式会变，别只盯着 `VaapiVideoDecoder` 这一个名字。要是看到 `Dav1dVideoDecoder`，这段 AV1 视频走的就是软件解码。
+[Chromium 的排查文档](https://chromium.googlesource.com/chromium/src/+/HEAD/docs/gpu/vaapi.md)用 `GpuVideoDecoder` 举例。不同版本的字段名和显示方式会变，别只盯着 `VaapiVideoDecoder` 这一个名字。要是看到 `Dav1dVideoDecoder`，这段 AV1 视频走的就是[软件解码](https://chromium.googlesource.com/chromium/src/+/HEAD/media/filters/dav1d_video_decoder.cc)。
 
 <details>
 <summary>我这台 Deepin 笔记本的实际输出</summary>
@@ -339,7 +339,7 @@ LC_ALL=C upower -i "$bat"
 要是想把这个对照做得靠谱点，我会这样测。
 
 1. 固定亮度、网络和电源模式，选一段能重复播放的视频，锁定画质。等视频播稳，先记下几次功率，取个平均值。
-2. 只改一项。比如把刷新率从 120 Hz 调到 60 Hz。同一段视频从头再放一次，按刚才的间隔记录同样多的读数。
+2. 只改一项。比如把刷新率从 120 Hz 调到 60 Hz。同一段视频从头再放一次，按刚才的间隔记录同样多的读数。
 3. 再切回原来的设置跑一轮。如果两次 120 Hz 的结果相差得比换刷新率还多，这一轮我就不急着下结论。
 
 ## 以前加过的启动参数怎么办
@@ -379,321 +379,212 @@ LC_ALL=C upower -i "$bat"
 
 ---
 
-## 高并发 AI 网关实战：Next.js 与流式 SSE 代理中的首字延迟优化、背压控制与多上游熔断
+## AI 回答卡在半路，我怎么排查 Next.js 网关的 SSE 断流问题
 
-- Title: 高并发 AI 网关实战：Next.js 与流式 SSE 代理中的首字延迟优化、背压控制与多上游熔断
+- Title: AI 回答卡在半路，我怎么排查 Next.js 网关的 SSE 断流问题
 - URL: https://blog.noah0932.top/posts/AI-Gateway-SSE-Backpressure-Failover/
 - Author: Noah
 - Published: 2026-12-04
-- Updated: 2026-12-25
+- Updated: 2027-01-02
 - Categories: 技术笔记
 - Tags: 网络协议, AI, 性能优化, 边缘计算, Next.js, 架构
-- Summary: 结合自建 AI 站点的网关实践，拆解 LLM 流式 SSE 代理中的 UTF-8 分片边界、Web Streams 背压传导、TTFT 首字超时与总超时解耦、客户端断连止损及多上游熔断切换。
+- Summary: 一个「你」字被拆成三块，网页什么时候才能显示它？从 11 个字节的例子开始，聊聊我在 Next.js 网关里怎么区分首字和心跳、处理慢连接、取消请求和切换上游。
 
-各位好鸭，最近在维护自己那个 [Next.js AI 站](https://ai.noah0932.top/) 和给工作流接多模型推理网关的时候，又把 LLM 流式代理那一套代码从头到尾重构了一遍 QWQ。
+我在维护自己的 [AI 站](https://ai.noah0932.top/) 时碰到过一种挺磨人的卡顿。请求早就返回了 200，网络面板里隔几秒就有新数据，聊天框里的光标却还在原地闪。
 
-很多同学写 AI 站点的接口转发，第一版通常都是两行完事：拿 `fetch()` 请求上游 `/v1/chat/completions`，拿到 `upstreamRes.body` 后直接 `return new Response(upstreamRes.body, { headers: { "Content-Type": "text/event-stream" } })`。本地调试看着丝滑得很，但一放到公网高并发、多上游、移动端弱网环境下，各种离谱 bug 就全冒出来了：
+排查这种问题，我喜欢先把模型拿掉。让上游只回一个「你」字，再看看它在网关里走到哪一步了。
 
-- 模型思考时间一长，**首字还没吐出来就被网关 30s 硬超时掐断**；或者反过来，上游卡死在半截，连接一直挂到 Serverless 函数被强杀；
-- 用户在前端点了「停止生成」或者直接关掉标签页，**上游推理还在后台疯狂吐 token 扣余额**；
-- 某个中文汉字刚巧被 TCP chunk 劈成两半，前端渲染出满屏 ``（`\uFFFD`）乱码，或者一条 `data: {...}` JSON 被截成两次 `read()` 导致解析报错；
-- 手机端网络卡住时服务端还在全速拉上游流，内存一路飙升把 Node 进程顶炸。
+<link rel="stylesheet" href="/css/engineering-notes.css">
 
-这篇文章就把这次网关重构里踩过的坑和工程化方案完整拆出来记录一下。
+## 一个字，分三次到
 
----
+把 `data: 你\n\n` 编成 UTF-8，一共 11 个字节。「你」占其中 3 个，十六进制写作 `E4 BD A0`。我故意把第一刀落在 E4 后面，第二刀落在两个换行符中间。
 
-## 一、为什么裸透传 `fetch` 在生产环境必然翻车？
+<noah-demo data-kind="stream">
 
-LLM 的 SSE（Server-Sent Events）和普通静态文件流最大的区别在于：**它的带宽低、生命周期极长（动辄几十秒），且按语义帧（`data: ...\n\n`）而非字节块消费**。
+<strong>把「你」发给浏览器</strong><small>UTF-8 · 11 字节</small>
 
-```text
-  Client (Browser)                  Next.js Route Handler (Gateway)                    Upstream Pool
-  ────────────────                  ───────────────────────────────                    ─────────────
-         │                                         │                                         │
-         │── POST /api/chat ──────────────────────►│── Pick healthy node (CircuitBreaker) ──►│ [Primary]
-         │   (signal: clientAbort)                 │   start TTFT watchdog (8s)              │
-         │                                         │◄─ HTTP 429 / 502 / TTFT timeout ────────│ (Trip & Fallback)
-         │                                         │                                         │
-         │                                         │── Failover before header flush ────────►│ [Backup]
-         │                                         │◄─ 200 OK (chunked SSE) ─────────────────│
-         │                                         │   clear TTFT timer, start Idle (15s)    │
-         │◄─ 200 text/event-stream ────────────────│── TransformStream (pull-driven):        │
-         │   X-Accel-Buffering: no                 │   UTF-8 stream decode + line buffer     │
-         │                                         │   normalize chunk + desiredSize check   │
-         │── Click "Stop" (abort) ────────────────►│── AbortController.abort() ─────────────►│ Stop billing!
+    <button type="button" aria-pressed="true">第一块</button>
+    <button type="button" aria-pressed="false">再读一块</button>
+    <button type="button" aria-pressed="false">收到空行</button>
+
+64
+
+61
+
+74
+
+61
+
+3A
+
+20
+
+E4
+
+BD
+
+A0
+
+0A
+
+0A
+
+<b>读到 7 / 11 字节</b><samp>data: </samp>
+「你」只到了第一个字节。解码器暂时保留 E4。
+
+</noah-demo>
+
+点一下「再读一块」，「你」已经能解出来了。可如果你是聊天框的前端，这会儿还得再等一下。**最后一个换行符到了，才凑够分隔两条 SSE 事件的空行。**
+
+这也是我后来把解码和解析分开的原因。`reader.read()` 交给我的是一块字节，一块里可以挤着好几条事件，也可能只有某个汉字的前半截。
+
+<details>
+<summary>把这 11 个字节切开试试 <small>JavaScript</small></summary>
+
+把下面这段贴到浏览器控制台里，三次输出分别是 `"data: "`、`"你\n"` 和 `"\n"`。
+
+```js
+const bytes = new TextEncoder().encode('data: 你\n\n')
+const decoder = new TextDecoder()
+const chunks = [
+  bytes.slice(0, 7),
+  bytes.slice(7, 10),
+  bytes.slice(10)
+]
+for (const chunk of chunks) {
+  const part = decoder.decode(chunk, { stream: true })
+  console.log(JSON.stringify(part))
+}
+decoder.decode()
 ```
 
-只要把上面这条链路拆开看，就能发现**响应头有没有发给客户端（`headers flushed`）**是一道极其关键的分水岭：
+如果每次循环都新建一个解码器，下一块里的 BD 和 A0 就找不到前面的 E4 了。这里的 [stream 选项](https://developer.mozilla.org/en-US/docs/Web/API/TextDecoder/decode)让同一个解码器记住还没收齐的字节。
 
-| 阶段 | 故障类型 | 是否可对用户无感重试/切换上游 | 正确处理策略 |
-| :--- | :--- | :--- | :--- |
-| **建连与等待首字（TTFT）** | HTTP 429/500/502/503、TLS 超时、TTFT 超时 | **可以**（响应头尚未发出） | 立即 `abort` 当前上游，计入滑窗失败率，切换备用渠道重试 |
-| **流式传输中（Mid-stream）** | 上游突然断流、15s 无新块、上游返回 `error` 帧 | **不可直接重连替换**（HTTP 200 已发出） | 下发统一格式的错误 SSE 事件 + `[DONE]`，回收上游连接并扣减该节点健康分 |
-| **客户端主动断开** | 用户点停止、切走页面、TCP RST | **无需重试，必须立刻止损** | 通过 `request.signal` 联动 `AbortController` 掐断上游请求 |
+</details>
 
----
+## 收到数据，离首字还有多远
 
-## 二、TTFT 首字超时与流空闲超时的解耦
+假设网关拿到了一份这样的日志。下面的时间是为了说明问题举的例子，计时从网关发出上游请求开始。
 
-写过 LLM 代理的应该都踩过 `AbortSignal.timeout(30000)` 的坑：如果给整个 `fetch()` 设一个 30 秒总超时，短回答还好，遇到深度推理模型（比如输出 4000 token 要跑 50 秒），写到一半直接被你自己设的总超时杀掉了；如果为了长输出把超时放宽到 180 秒，那上游节点假死时用户得干等三分钟才看到报错。
+<dl class="note-track">
 
-正确的做法是把超时拆成**两段独立看门狗**：
+<dt>0.2 秒</dt><dd><strong>上游返回 HTTP 200</strong>响应头到了，正文可能还是空的。</dd>
 
-1. **TTFT 看门狗（例如 `8000ms`）**：从发出上游请求开始计时，只要拿到第一个合法的数据块（哪怕是 SSE 心跳或首个 token），立刻 `clearTimeout` 注销它；如果超时还没拿到响应头或首字节，直接触发 `upstreamController.abort('TTFT_TIMEOUT')`，并在响应尚未 flush 给浏览器前无缝切到下一个上游。
-2. **Idle Chunk 看门狗（例如 `15000ms`）**：进入流式读取阶段后，每收到上游一个 chunk 就重置一次 `15s` 计时器。只要模型还在正常往外吐字，哪怕跑 5 分钟也不会断；一旦上游卡死超过 15 秒不动，立刻掐断避免连接泄漏。
+<dt>2.0 秒</dt><dd><strong>收到一行 : ping</strong>这是一条 SSE 注释。连接还有动静，聊天框没有新内容。</dd>
 
-顺便提醒一句：反向代理（Nginx / EdgeOne / ESA）默认可能会开启响应缓冲，返回给前端的响应头务必显式带上：
+<dt>3.1 秒</dt><dd><strong>第一条事件带着角色字段</strong>知道接下来是谁说话了，可这条消息里一个字也没有。</dd>
 
-```ts
-const SSE_HEADERS = {
-  "Content-Type": "text/event-stream; charset=utf-8",
-  "Cache-Control": "no-cache, no-transform",
-  "Connection": "keep-alive",
-  "X-Accel-Buffering": "no",
-} as const;
-```
+<dt>4.8 秒</dt><dd><strong>读到第一段非空回答</strong>网关这时才拿到能交给聊天框显示的文字。</dd>
 
----
+</dl>
 
-## 三、UTF-8 分片边界、SSE 粘包与背压传导
+只看响应头，这次请求快得很。坐在屏幕前的人却至少等了 4.8 秒。要是再算上浏览器收包和渲染的时间，还要更久。
 
-另一个经典隐蔽 Bug 是字节流分片。网络层只保证字节序，不保证一次 `read()` 刚好落在汉字结尾或者 `\n\n` 边界上：
+所以我会分别记下**响应头、第一块正文、第一段可见文字**到达的时间。下文说的首字延迟，用的是第三个时间点。它是网关能观察到的近似值，和推理服务内部统计的首个 token 时间有区别。
 
-- **多字节 UTF-8 截断**：一个中文字符占 3 字节，如果只用 `new TextDecoder().decode(chunk)`（默认 `stream: false`），刚好劈在 2/1 字节边界时就会直接吐出 `\uFFFD`（``）。必须用 `new TextDecoder("utf-8", { stream: true })` 保留不完整字节序列到下一块合并，并在流结束时调用一次无参 `decoder.decode()` 冲刷尾缓冲。
-- **SSE 行缓冲**：一个 chunk 里可能包含半条 JSON，也可能粘着 3 条完整的 `data: ...`。必须维护一个跨块 `lineBuffer`，按 `\r?\n` 切分，最后一行不完整的留在 `lineBuffer` 里等下一块拼齐。
-- **Web Streams 背压（Backpressure）**：千万不要在外部写一个死循环 `while (true) { const { value } = await reader.read(); controller.enqueue(value); }` 却不检查 `controller.desiredSize`！如果客户端是弱网手机而上游推理机每秒吐 150 个 token，无条件 `enqueue` 会让网关内存队列无限堆积直到 OOM。使用原生 `ReadableStream` 的 `pull(controller)` 钩子或 `pipeThrough(new TransformStream(...))`，Web Streams 规范会自动把下游消费者的 `desiredSize <= 0` 反向传导回上游 `reader.read()`，天然实现零堆内存积压的流控。
+聊天接口还会传工具调用、推理过程等信息。一个只返回工具调用的请求可能根本没有聊天正文。遇到这种接口，我会单独记「首次有效输出」，并注明是哪一类事件。
 
-下面是一套可直接落地到 Next.js App Router（`export const runtime = "nodejs"` 或 Edge Runtime）的流式解析与看门狗封装：
+## 一直有心跳，为什么还会超时
 
-```ts
-export interface UpstreamNode {
-  id: string;
-  baseUrl: string;
-  apiKey: string;
-  weight: number;
-}
+原来我给整次请求设了一个 30 秒超时。上游要是写到第 31 秒，哪怕刚刚还在正常出字，也会被一刀切掉。可把 30 秒直接放宽到 3 分钟，遇到根本不回话的节点又要干等。
 
-class SseLineParser {
-  private readonly decoder = new TextDecoder("utf-8");
-  private buffer = "";
+现在排查时，我先把等待分成三种。
 
-  push(chunk: Uint8Array): string[] {
-    // stream: true 保证被 TCP 分片劈开的多字节 UTF-8 字符不会变乱码
-    this.buffer += this.decoder.decode(chunk, { stream: true });
-    const lines = this.buffer.split(/\r?\n/);
-    // 最后一段可能是不完整的半行，留给下一个 chunk 拼接
-    this.buffer = lines.pop() ?? "";
-    return lines;
-  }
+- **等回答开始。** 比如给第一段有效输出 8 秒。注释心跳不能把这只表清零，否则上游只要一直发 ping，就能让用户一直等。
+- **等下一块数据。** 比如正在等上游读取时，连续 15 秒没拿到新字节就中止。心跳可以重置这只表。想发现「只有心跳、回答没动」还得另记最后一次有效输出的时间。
+- **整次请求还能跑多久。** 网关和部署平台各有自己的时限。前面两项都正常，整次请求也可能碰到平台上限。换节点重试也得算在同一份时间预算里。
 
-  flush(): string[] {
-    this.buffer += this.decoder.decode();
-    if (!this.buffer) return [];
-    const tail = this.buffer;
-    this.buffer = "";
-    return [tail];
-  }
-}
+8 秒和 15 秒是示例。真要定阈值，我会把普通对话和长推理分开，看各自平时要等多久。
 
-export function createGuardedSseStream(options: {
-  upstreamBody: ReadableStream<Uint8Array>;
-  upstreamAbort: AbortController;
-  clientSignal: AbortSignal;
-  idleTimeoutMs?: number;
-  onTokenUsage?: (usage: { promptTokens: number; completionTokens: number }) => void;
-}): ReadableStream<Uint8Array> {
-  const { upstreamBody, upstreamAbort, clientSignal, idleTimeoutMs = 15_000, onTokenUsage } = options;
-  const reader = upstreamBody.getReader();
-  const parser = new SseLineParser();
-  const encoder = new TextEncoder();
+## 慢手机怎么拖住了网关
 
-  let idleTimer: ReturnType<typeof setTimeout> | null = null;
-  let closed = false;
+地铁上手机信号变差，浏览器收得慢了。要是网关还在一个 `while` 循环里拼命读上游、往下游塞数据，多出来的字节就只能先留在某个缓冲区里。只有一个人在用时不显眼，同时挂着一批慢连接就很要命了。
 
-  const clearIdle = () => {
-    if (idleTimer) {
-      clearTimeout(idleTimer);
-      idleTimer = null;
-    }
-  };
+如果完全不用改正文，[Next.js 的 Route Handler](https://nextjs.org/docs/app/getting-started/route-handlers) 可以直接用上游的 `body` 构造响应。要做逐块记录时，我才会自己接管读取，让下游通过 [ReadableStream 的 pull](https://developer.mozilla.org/en-US/docs/Web/API/ReadableStream/ReadableStream) 来要数据。
 
-  const resetIdle = () => {
-    clearIdle();
-    idleTimer = setTimeout(() => {
-      upstreamAbort.abort(new Error("UPSTREAM_IDLE_TIMEOUT"));
-    }, idleTimeoutMs);
-  };
+<details>
+<summary>下游要一块，才往上游读一块 <small>Web Streams</small></summary>
 
-  const onClientAbort = () => {
-    // 客户端点停止或断开连接，立刻向上游发 Abort 停止计费
-    upstreamAbort.abort(new Error("CLIENT_ABORTED"));
-  };
-  clientSignal.addEventListener("abort", onClientAbort, { once: true });
+下面这个最小示例只负责转发字节和传递取消信号。`abort` 是发起上游 fetch 时使用的控制器。调用前先确认上游状态正常且有响应体。
 
-  const cleanup = () => {
-    if (closed) return;
-    closed = true;
-    clearIdle();
-    clientSignal.removeEventListener("abort", onClientAbort);
-    reader.cancel().catch(() => {});
-  };
-
-  const handleLines = (lines: string[], controller: ReadableStreamDefaultController<Uint8Array>) => {
-    for (const rawLine of lines) {
-      const line = rawLine.trim();
-      if (!line || line.startsWith(":")) continue; // 忽略空行与 SSE 注释心跳
-      if (!line.startsWith("data:")) continue;
-
-      const payload = line.slice(5).trim();
-      if (payload === "[DONE]") {
-        controller.enqueue(encoder.encode("data: [DONE]\n\n"));
-        continue;
-      }
-
-      try {
-        const parsed = JSON.parse(payload);
-        if (parsed.usage && onTokenUsage) {
-          onTokenUsage({
-            promptTokens: parsed.usage.prompt_tokens ?? 0,
-            completionTokens: parsed.usage.completion_tokens ?? 0,
-          });
-        }
-        controller.enqueue(encoder.encode(`data: ${JSON.stringify(parsed)}\n\n`));
-      } catch {
-        // 遇到非标准片段时不直接炸掉整条流，透传或记录告警
-        controller.enqueue(encoder.encode(`data: ${payload}\n\n`));
-      }
-    }
-  };
-
-  return new ReadableStream<Uint8Array>({
+```js
+function relay(body, abort) {
+  const reader = body.getReader()
+  return new ReadableStream({
     async pull(controller) {
-      // pull() 仅在下游缓冲区有余量时才被 Web Streams 运行时调用，天然实现背压传导
-      if (closed) return;
-      resetIdle();
-      try {
-        const { done, value } = await reader.read();
-        clearIdle();
-
-        if (done) {
-          handleLines(parser.flush(), controller);
-          cleanup();
-          controller.close();
-          return;
-        }
-
-        handleLines(parser.push(value), controller);
-      } catch (err) {
-        clearIdle();
-        if (!clientSignal.aborted) {
-          const msg = err instanceof Error ? err.message : "Stream read failed";
-          controller.enqueue(
-            encoder.encode(`data: ${JSON.stringify({ error: { message: msg, type: "gateway_stream_error" } })}\n\n`)
-          );
-          controller.enqueue(encoder.encode("data: [DONE]\n\n"));
-        }
-        cleanup();
-        controller.close();
-      }
+      const { value, done } = await reader.read()
+      if (done) controller.close()
+      else controller.enqueue(value)
     },
-    cancel() {
-      upstreamAbort.abort(new Error("DOWNSTREAM_CANCELLED"));
-      cleanup();
-    },
-  });
+    async cancel(reason) {
+      abort.abort(reason)
+      await reader.cancel(reason).catch(() => {})
+    }
+  }, { highWaterMark: 0 })
 }
 ```
 
----
+`highWaterMark: 0` 让这层队列不主动预取。底层网络、反向代理和浏览器仍然可能有缓冲。上游读失败时，`pull` 返回的 Promise 会拒绝，下游流也会进入错误状态。
 
-## 四、多上游熔断与透明重试实现
+在 Route Handler 里检查过上游响应后，我会这样把流交给浏览器。这里的 `upstreamAbort.signal` 就是请求上游时传给 `fetch` 的信号。
 
-有了首字节前的 `TTFT` 保护，多上游高可用就顺理成章了。我用了一个轻量级的滑窗状态机来维护每个上游节点的三态转换（`CLOSED` 正常 → `OPEN` 熔断冷却 → `HALF_OPEN` 半开试探）：
-
-```ts
-type BreakerState = "CLOSED" | "OPEN" | "HALF_OPEN";
-
-interface NodeHealth {
-  state: BreakerState;
-  consecutiveFailures: number;
-  openedAt: number;
-  ewmaTtftMs: number;
-}
-
-export class UpstreamCircuitPool {
-  private readonly health = new Map<string, NodeHealth>();
-  private readonly failureThreshold = 3;
-  private readonly cooldownMs = 30_000;
-
-  constructor(private readonly nodes: UpstreamNode[]) {
-    for (const n of nodes) {
-      this.health.set(n.id, { state: "CLOSED", consecutiveFailures: 0, openedAt: 0, ewmaTtftMs: 800 });
-    }
+```js
+return new Response(relay(upstream.body, upstreamAbort), {
+  headers: {
+    'Content-Type': 'text/event-stream; charset=utf-8',
+    'Cache-Control': 'no-cache, no-transform'
   }
-
-  pickCandidates(): UpstreamNode[] {
-    const now = Date.now();
-    const available = this.nodes.filter((n) => {
-      const h = this.health.get(n.id)!;
-      if (h.state === "OPEN") {
-        if (now - h.openedAt >= this.cooldownMs) {
-          h.state = "HALF_OPEN";
-          return true;
-        }
-        return false;
-      }
-      return true;
-    });
-
-    // 若全部熔断则兜底按权重全量尝试，避免雪崩式拒绝所有请求
-    const pool = available.length > 0 ? available : [...this.nodes];
-    return pool.sort((a, b) => {
-      const ha = this.health.get(a.id)!;
-      const hb = this.health.get(b.id)!;
-      // 综合 EWMA 首字延迟与节点权重排序
-      return ha.ewmaTtftMs / a.weight - hb.ewmaTtftMs / b.weight;
-    });
-  }
-
-  recordSuccess(nodeId: string, ttftMs: number) {
-    const h = this.health.get(nodeId);
-    if (!h) return;
-    h.state = "CLOSED";
-    h.consecutiveFailures = 0;
-    h.ewmaTtftMs = h.ewmaTtftMs * 0.7 + ttftMs * 0.3;
-  }
-
-  recordFailure(nodeId: string) {
-    const h = this.health.get(nodeId);
-    if (!h) return;
-    h.consecutiveFailures += 1;
-    if (h.state === "HALF_OPEN" || h.consecutiveFailures >= this.failureThreshold) {
-      h.state = "OPEN";
-      h.openedAt = Date.now();
-    }
-  }
-}
+})
 ```
 
-在 Route Handler 里把 `connectWithFailover()` 和 `createGuardedSseStream()` 串起来时，关键只在于：**必须在收到第一块有效 body（甚至可以先 `reader.read()` 预读出首块，确认不是立刻关闭的空流）之后，才调用 `recordSuccess()` 并返回 `new Response(stream)`**。
+</details>
 
-### 实测对比（自建网关重构前后）
+这里还藏着个容易算错的时间。下游没来要下一块时，网关根本没在等上游。**把这段暂停算进上游空闲时间，会把慢手机误判成慢模型。** 所以读取超时应该围着真正挂起的 `reader.read()` 计时。
 
-在把这套逻辑跑在生产环境之后，最直观的几个改善：
+用户点「停止生成」时，除了流的 `cancel`，我也会把运行环境能够传来的 `request.signal` 接到同一个 [AbortController](https://developer.mozilla.org/en-US/docs/Web/API/AbortController/abort) 上。网关可以停止读写，上游何时停止计算、如何计费，要看服务端怎样处理断开。
 
-- **客户端点停止后的冗余 Token 消耗**：从平均多跑 3~8 秒直接降到即时切断（`< 50ms` 传播 `AbortSignal`）；
-- **长推理任务被误杀率**：由于 TTFT（`8s`）和分块间隔（`15s`）解耦，2 分钟级别的深度推理再也没出现过误超时，而死节点的故障转移反而从原来的 `30s` 压缩到了 `8s` 以内；
-- **弱网内存占用**：基于 `pull()` 的背压传导消除了慢速端连接挂起时的缓冲膨胀，单实例并发稳定性明显提升。
+## 答到一半，能换个模型接着写吗
 
-这套方案不依赖任何重型中间件，单文件几百行就能跑在 Next.js Node/Edge Runtime 或 Cloudflare Workers 上。如果你也在自己搭 AI 聚合网关，欢迎在评论区交流踩坑经验呀 AWA！
+假如屏幕上已经出现了「先打开设置」，备用模型从头再来一句「我们先检查网络」，这两段拼到一起可就热闹了 qwq
+
+我会在两处做决定。
+
+**返回响应之前**，先检查状态码、类型和响应体。如果要等第一条可用事件再选节点，就得暂存已经读过的字节，选定节点后按原顺序放回去。预读也要限制时间和大小，否则心跳就能把缓冲区一直撑大。涉及工具调用、外部操作或重复计费时，先确认请求能否安全重试。
+
+**已经开始往浏览器写之后**，同一次 HTTP 响应没法再换状态码。双方约定过流内错误事件的话，就按约定提示中断，保留已生成的文字，把是否重新生成交给用户。上游没正常结束，我也不会给它补一个代表成功的 `[DONE]`。
+
+<details>
+<summary>连续失败三次后，下一条请求发给谁 <small>熔断示例</small></summary>
+
+假设 A、B 两个节点，给 A 设一个「连续失败 3 次、冷却 30 秒」的规则。
+
+1. A 正常时照常接请求。连续出现三次计入健康度的故障后，暂时跳过 A，把后续符合条件的请求交给 B。
+2. 冷却结束，只让一条请求去试 A，其他请求继续走 B。拿到响应头时先别急着把 A 恢复到满负载。
+3. 探测达到约定的成功条件再恢复。如果又失败，就重新冷却。用户主动取消不计入节点故障。
+
+这种计数只描述连续失败。用进程里的 Map 保存它，多个实例之间也不会自动共享。一旦网关扩成多实例，就得明确允许每个实例各试一次，还是集中协调。
+
+</details>
+
+## 自己跑一遍分片测试
+
+我把开头的例子放进了 <a href="/assets/examples/sse-check.mjs" download="sse-check.mjs" target="_blank" rel="noopener">sse-check.mjs</a>。下载后用 Node.js 20 或更新版本运行，不需要 API Key，也不会请求模型。
+
+```bash
+node sse-check.mjs
+```
+
+测试里还有一段带心跳、中文、多行 data 和不同换行符的输入。我把它从每个可能的位置切成两块，一共试 **45 个切点**，再让它一个字节一个字节地到。只要解析结果始终是同样的两条事件，脚本就会打印 `SSE OK`。
+
+最值得留意的是删去最后那个空行的用例。按 [SSE 规范](https://html.spec.whatwg.org/multipage/server-sent-events.html#event-stream-interpretation)，流结束时没收完整的事件会被丢弃。看到这里再回头看开头的 11 个字节，就知道为什么第 11 个比第 10 个还要紧了。
 
 ## 延伸阅读
 
-- [DeepSeek-V4 Pro 深度体验小记：与 Claude、Gemini、GPT 编码实战对比](/posts/deepseek-v4-pro-Usage-Notes/)
-- [基于阿里云 ESA 边缘函数自研友链朋友圈聚合器：并发控制、实体解码与前端 XSS 沙箱实践](/posts/Aliyun-ESA-Edge-RSS-Aggregator/)
-- [深入拆解 HyperConnect Linux 守护进程：用 Rust 实现 mDNS 发现、ECDH 握手与 KCP 可靠传输](/posts/HyperConnect-Rust-Protocol-Deep-Dive/)
-- [告别第三方公共 CDN 故障：给 Hexo 打造构建期静态资源全量本地化与 CI 审计流水线](/posts/Hexo-Zero-External-CDN-Pipeline/)
+- [用阿里云 ESA 做友链朋友圈，为什么只抓了 7 个订阅源？](/posts/Aliyun-ESA-Edge-RSS-Aggregator/)
+- [给 Hexo 搬静态资源，图标为什么还是方块？](/posts/Hexo-Zero-External-CDN-Pipeline/)
+- [一张照片怎么传到 Linux？拆解 HyperConnect 的 Rust 守护进程](/posts/HyperConnect-Rust-Protocol-Deep-Dive/)
+- [我的 DeepSeek 使用小记](/posts/deepseek-v4-pro-Usage-Notes/)
 
 ---
 
@@ -1213,65 +1104,28 @@ Windows 版的免调试投屏和热点共享还没移植过来。遇到问题可
 
 ---
 
-## 告别第三方公共 CDN 故障：给 Hexo 打造构建期静态资源全量本地化与 CI 审计流水线
+## 给 Hexo 搬完静态资源，为什么图标还是小方块？
 
-- Title: 告别第三方公共 CDN 故障：给 Hexo 打造构建期静态资源全量本地化与 CI 审计流水线
+- Title: 给 Hexo 搬完静态资源，为什么图标还是小方块？
 - URL: https://blog.noah0932.top/posts/Hexo-Zero-External-CDN-Pipeline/
 - Author: Noah
 - Published: 2026-11-26
-- Updated: 2026-12-25
+- Updated: 2027-01-02
 - Categories: 教程
 - Tags: 教程, 前端工程化, CDN, 性能优化, Hexo
-- Summary: 针对公共 CDN 抽风导致博客首屏瘫痪的痛点，从零设计一套哨兵域名映射、CSS 依赖递归重写、Hexo 内存缓存过滤与构建产物零外链 CI 门禁流水线，顺带把 db.json 从 131MB 压到 886KB。
+- Summary: CSS 明明返回了 200，字体为什么还在报 404？沿着本站一枚 Font Awesome 图标，看看 Hexo 怎么处理相对路径、缓存清单和构建后的静态资源检查。
 
-用过 Butterfly 或 AnZhiYu 这类高度集成的 Hexo 主题的佬应该都有过同款血压飙升体验：某天打开自己博客，发现图标全变成了小方块、代码高亮没了、点目录不跳转、Pjax 彻底瘫痪——打开 F12 一看，某公共 CDN（`elemecdn`、`jsdelivr`、`cbd`、`unpkg` 等）要么证书抽风，要么限速 5KB/s，要么直接超时。
+有天打开自己的博客，图标变成了一排小方块。按 F12 一看，好几个公共 CDN 上的文件还在转圈。我索性把样式表下载回来，改好地址，刷新。
 
-更麻烦的是，除了主题 `CDN.option` 里那堆第三方包，平时写文章贴的外链图床、友链头像、历史上的今天插件硬编码的 jsDelivr 脚本，甚至样式表里嵌套的 `@font-face` 字体文件，全散落在各个地方。
+CSS 返回了 **200**。小方块也一个没少。
 
-为了彻底治好这个病，我给自己的博客整了一套**构建期静态资源全量本地化 + 零外链 CI 门禁流水线**，最近还顺手挖出了 Hexo 的 `db.json` 膨胀大坑（直接从 131MB 压到了 886KB）。这里把整套方案的工程细节拆出来分享一下 AWA。
+<link rel="stylesheet" href="/css/engineering-notes.css">
 
----
+再往下翻，终于看到一行红色的 404。浏览器正在找 `fa-solid-900.woff2`。可我明明连字体都下载过了，它就在博客目录里躺着。
 
-## 一、全链路流水线设计
+## 浏览器去哪个目录找字体
 
-直接改 `node_modules` 里的主题源码是最蠢的方案，主题一升级全白干。我的思路是**不动主题代码一分一毫，靠「哨兵域名映射 + 离线扫描落盘 + Hexo 渲染过滤 + 构建后门禁」四段串联**：
-
-```text
-  _config.anzhiyu.yml                       tools/localize-assets.mjs
-  ───────────────────                       ─────────────────────────
-  CDN.third_party_provider: custom          1. 扫描 Markdown/YAML/主题插件硬编码 URL
-  CDN.custom_format:                        2. 抓取静态资源并按 sha256(12)-name 落盘
-    https://local.invalid/assets/vendor/... 3. 递归解析 CSS 里的 url(...) 与 @import
-                                            4. 生成 source/assets/manifest.json
-          │                                            │
-          ▼                                            ▼
-  scripts/local-assets.js                   tools/audit-local-assets.mjs (npm run build)
-  ───────────────────────                   ────────────────────────────────────────────
-  after_render:html / after_render:css      遍历 public/**/*.{html,css,js}
-  - mtimeMs 内存缓存读取 manifest.json       - 剥离 <pre> 代码块防误报
-  - 精确替换第三方远程 URL -> /assets/...    - 校验 img/script/link/CSS url() 零外链
-  - 移除 <link rel="preconnect"> 哨兵占位   - 若存在未本地化静态资源，exitCode=1 阻断发布
-```
-
-这样不管博客部署在 GitHub Pages、阿里云 ESA Pages 还是任何边缘节点，整站静态资源全走同源 `/assets/**` 与 `/plugins/**`，再也不用看任何公共 CDN 脸色。
-
----
-
-## 二、哨兵域名（`local.invalid`）与 CSS 递归本地化
-
-在 AnZhiYu 主题里，`CDN.third_party_provider` 支持设成 `custom`，然后用 `custom_format` 拼第三方包路径。我故意填了一个 RFC 保留的无效域名作为哨兵：
-
-```yaml
-CDN:
-  internal_provider: local
-  third_party_provider: custom
-  version: true
-  custom_format: https://local.invalid/assets/vendor/${name}@${version}/${file}
-```
-
-为什么不直接写 `/assets/vendor/...`？因为主题内部有些 Pug 模板或插件会判断 URL 是否带协议头，或者用 `new URL()` 解析；用 `https://local.invalid/...` 能 100% 通过主题本身的 URL 校验逻辑，随后在构建渲染阶段再由 `scripts/local-assets.js` 统一剥离 `https://local.invalid/` 并清理多余的 `preconnect` 标签。
-
-而真正容易漏掉的是 **CSS 里的子依赖**。比如你把某个 `all.min.css` 或 `waline.css` 下载到了本地 `/assets/styles/xxx.css`，但里面写的是相对路径：
+拿本站用的 Font Awesome 6.4.0 举例。它的样式表在 `css` 目录，字体在旁边的 `webfonts` 目录。所以样式表里可以这样写。
 
 ```css
 @font-face {
@@ -1280,57 +1134,123 @@ CDN:
 }
 ```
 
-如果只替换 HTML 里的外链，浏览器解析到本地 CSS 时会去请求 `/assets/webfonts/fa-solid-900.woff2` 直接 404！因此在本地化脚本里，下载完任意 `.css` 之后，必须**以原始远程 CSS URL 为基准，递归解析并重写里面的 `url(...)` 与 `@import`**：
+我把样式表按包名和版本存到了 `assets/vendor` 下，字体则统一放在 `assets/fonts` 下。试着在下面切换「原始目录」和「只搬 CSS」，就知道浏览器跑到哪儿找字体去了。
+
+<noah-demo data-kind="assets">
+
+<strong>跟踪一次字体请求</strong><small>Font Awesome 6.4.0</small>
+
+    <button type="button" aria-pressed="false">原始目录</button>
+    <button type="button" aria-pressed="true">只搬 CSS</button>
+    <button type="button" aria-pressed="false">改写引用</button>
+
+样式表
+<samp>/assets/vendor/@fortawesome/fontawesome-free@6.4.0/css/all.min.css</samp>
+
+CSS 里的地址
+<samp>../webfonts/fa-solid-900.woff2</samp>
+
+<b>目标目录没有这个文件</b><samp>/assets/vendor/@fortawesome/fontawesome-free@6.4.0/webfonts/fa-solid-900.woff2</samp>
+相对地址跟着样式表一起搬了家，字体却在另一个目录。
+
+</noah-demo>
+
+这里按本站的目录结构演示路径计算，不会请求外部 CDN。切换到「改写引用」，最后那一行就是我在生成后的 `all.min.css` 里找到的本地路径。
+
+问题出在**外部样式表里的相对地址，要从样式表所在的位置开始算**。我盯着文章的 HTML 看了半天，入口就找错了。
+
+## 让脚本记住原来的地址
+
+处理这个问题有两种很自然的办法。可以把上游整套目录照原样复制过来，也可以改写 CSS 里的引用。本站已经把字体、图片和第三方包分开存了，我选了后者。
+
+每拿到一份样式表，我都会同时记住它的原始网址和本地路径。遇到 `../webfonts/`，先用原始网址算出它原来指向的文件，再去清单里找这个文件搬到了哪儿。
+
+<details>
+<summary>看一次相对路径解析 <small>浏览器控制台</small></summary>
+
+这里用示例域名计算路径。直接复制到控制台就可以试，`new URL` 本身不会下载文件。
 
 ```js
-// tools/localize-assets.mjs 核心递归重写片段
-async function localizeCssText(cssText, baseRemoteUrl) {
-  let rewritten = cssText;
-  const refs = new Set();
+const css = 'https://static.example.org/icons/css/all.min.css'
+const font = '../webfonts/fa-solid-900.woff2'
+console.log(new URL(font, css).pathname)
+// /icons/webfonts/fa-solid-900.woff2
+```
 
-  for (const match of cssText.matchAll(/(?:url\(\s*["']?|@import\s+["'])([^\s"')]+)/giu)) {
-    const rawRef = match[1].trim();
-    if (!rawRef || rawRef.startsWith("data:") || rawRef.startsWith("#")) continue;
+把第二个参数改成一篇文章的网址，再看输出。浏览器解析路径时需要的基准地址，可以参考 [URL 构造函数的说明](https://developer.mozilla.org/en-US/docs/Web/API/URL/URL)。
 
-    // 关键：用原始远程 CSS 的 URL 还原相对路径的真实上游地址
-    const resolved = new URL(rawRef, baseRemoteUrl).href;
-    refs.add({ rawRef, resolved });
+</details>
+<details>
+<summary>本站怎样替换 CSS 引用 <small>localize-assets.mjs</small></summary>
+
+下面这段节选自我本地开发版 `tools/localize-assets.mjs` 里的 `localizeCss`。`asset.original` 是下载前的完整地址，`nested.local` 是依赖在本站的位置。
+
+```js
+for (const reference of matches(css, RE_CSS_ANY_REF)) {
+  if (RE_CSS_LOCAL_SKIP.test(reference)) continue;
+  let remote;
+  try {
+    remote = new URL(reference, asset.original).href;
+  } catch {
+    continue;
   }
-
-  for (const { rawRef, resolved } of refs) {
-    const localPath = await downloadAndRecordAsset(resolved); // 递归抓取字体/子样式并写入 manifest
-    if (localPath) {
-      rewritten = rewritten.split(rawRef).join(localPath);
-    }
-  }
-  return rewritten;
+  const nested = await queue(remote);
+  if (!nested) continue;
+  css = css.split(reference).join(nested.local);
+  changed = true;
 }
 ```
 
----
+如果依赖本身又是一份 CSS，还要继续找它的依赖。这里用的是本站脚本能识别的引用格式，复杂的转义、动态生成的地址仍要单独检查。
 
-## 三、把 `db.json` 从 131 MB 压到 886 KB 的 Hexo 暗坑
+</details>
 
-前几天排查构建速度的时候，偶然跑了下 `ls -lh db.json`，差点吓一跳——一个只有 29 篇文章的静态博客，`db.json` 居然高达 **131 MB**，每次 `hexo generate` 光读写数据库和加载文件就要 11 秒多！
+还有个不太起眼的细节。字体名前面的 `05691299121a` 是按**原始 URL** 算出来的短标识。两家 CDN 恰好都叫 `icons.woff2`，落盘时就不容易撞名了。不过同一个网址的文件更新了，标识未必会变，不能靠它判断内容有没有更新。
 
-写了个脚本拆解 `db.models.Page` 才发现罪魁祸首：
+## 下次构建还要重新下载吗
 
-1. 测试大文件 `source/big/123.html`（25 MB）被 Hexo 当成了普通 HTML 页面进行解析和存储，在 `db.json` 里直接膨胀成了 **96.73 MB**；
-2. 放在 `source/assets/` 和 `source/plugins/` 下的海量第三方单文件库（例如 `mermaid.min.js` 8.39 MB、`tex-mml-chtml.js` 3.48 MB、`twikoo.all.min.js` 1.71 MB），因为没有配 `skip_render`，全被 Hexo 塞进 `Page` 模型走渲染管线过了一遍！
-3. `source/assets/manifest.json` 和 `README.md` 没正确忽略，连内部清单文件都被发布了出去、甚至差点进 `sitemap.xml`。
+平时写文章，我只想敲一次 `npm run build`。如果每次改个错别字都得等几百个外部文件重新下载，那我又绕回最初的问题了。
 
-但配置 `_config.yml` 时我又踩了一个 Hexo 源码级的坑——直接写 `ignore: ['assets/manifest.json']` **根本不生效**！翻了 `node_modules/hexo/dist/box/index.js` 源码才真相大白：
+本站把准备资源和生成博客分成了两件事。下图里的命令和文件名都来自这个博客仓库，刚初始化的 Hexo 项目里还没有这些脚本。
 
-```js
-// Hexo Box::readDirWalker 源码逻辑
-if (!isIgnoreMatch(fullpath, ignore)) {
-  results.push(prefixPath);
-}
-```
+<dl class="note-track">
 
-Hexo 传给 `micromatch.isMatch` 的是**文件系统的绝对路径 `fullpath`**（比如 `/home/Noah/.../source/assets/manifest.json`），而不是相对 `source/` 的路径！所以不加 `**/` 前缀根本匹配不到。
+<dt>准备资源</dt><dd><strong>npm run localize</strong>新增外部资源或升级第三方包时运行。脚本把文件保存到 source/assets 下，并更新 manifest.json。</dd>
 
-最终在 `_config.yml` 里把配置定格为：
+<dt>渲染页面</dt><dd><strong>scripts/local-assets.js</strong>Hexo 生成 HTML 和 CSS 时，过滤器查清单、替换地址，也会处理主题里的占位域名。</dd>
+
+<dt>检查产物</dt><dd><strong>npm run build</strong>这条命令依次准备边缘函数、运行 Hexo、检查 public 目录。上面的渲染步骤就在这次构建里执行。</dd>
+
+</dl>
+
+为什么还要放一个 `local.invalid` 在配置里？AnZhiYu 的包地址模板要拼出完整 URL，我就用它标记「这个包已经放在本站」。渲染阶段再剥掉占位域名，留下以斜杠开头的路径。
+
+<details>
+<summary>主题的地址模板应该怎么读 <small>_config.anzhiyu.yml</small></summary>
+
+<table><tr><td class="code"><pre>CDN:
+  internal_provider: local
+  third_party_provider: custom
+  version: true
+  custom_format: https&#58;//local.invalid/assets/vendor/${name}@${version}/${file}</pre></td></tr></table>
+
+这段需要配合同一套本地文件和渲染过滤器使用。只复制配置，浏览器就会真的去访问占位域名。遇到这种情况，先检查 `scripts/local-assets.js` 有没有加载。
+
+</details>
+
+## 131 MB 的 db.json 是哪来的
+
+把外部资源搬回来后，我又碰到了另一个问题。当时博客只有 29 篇文章，根目录里的 `db.json` 却有 **131 MB**。第一反应当然是去看刚下载的那堆依赖。
+
+结果占得最多的是我自己留下的测试页，`source/big/123.html`。原文件大约 25 MB，进入 Hexo 的 Page 模型后，光这一项在缓存里就占了约 96.73 MB。
+
+我当时把文件分成了两类。
+
+- **读者需要，Hexo 不用加工。** 已经打包好的库、字体和测试页，让 `skip_render` 直接按原样输出。
+- **构建脚本需要，读者用不到。** 比如下载清单和资源目录里的说明文件，用 `ignore` 排除，脚本仍然可以自己从磁盘读。
+
+<details>
+<summary>本站实际使用的两组规则 <small>_config.yml</small></summary>
 
 ```yaml
 skip_render:
@@ -1343,236 +1263,268 @@ ignore:
   - '**/assets/manifest.json'
 ```
 
-配合在 `scripts/local-assets.js` 里按 `fs.statSync(manifestPath).mtimeMs` 缓存在内存中（避免每次渲染 HTML 都重复 `readFileSync` + `JSON.parse`），效果立竿见影：
+第一次我只写了 `assets/manifest.json`，重新构建后它居然还在。翻到本项目安装的 Hexo 7.3.0 的 `dist/box/index.js` 才发现，`readDirWalker` 会拿完整路径调用 `isIgnoreMatch`，所以这里要匹配前面的目录。
 
-| 指标 | 优化前 | 优化后 |
-| :--- | :--- | :--- |
-| `db.json` 体积 | `131 MB` | **`886 KB`**（缩小 99.3%） |
-| `hexo clean && hexo generate` 耗时 | `~11.0 s` | **`4.4 s`** |
-| `public/assets/manifest.json` | 暴露在公网产出中 | **彻底跳过发布** |
+</details>
 
----
+构建缓存体积
+<strong>131 MB <i>→</i> 886 KB</strong>
 
-## 四、零误报的构建后静态审计门禁
+清理后重新生成
+<strong>约 11 秒 <i>→</i> 4.4 秒</strong>
 
-为了防止以后某天写新文章随手贴了个外链图片、或者插件偷偷注入了外部 JS 却没发现，我在 `package.json` 的 `build` 脚本里硬接了一道门禁：
+这是当时那批文章和资源的记录。后来加了文章、相册和年刊，缓存大小也跟着变了。要是你的博客也突然慢下来，我建议先按体积找出最大的几项，没准也藏着一张自己都忘了的测试页。
 
-```json
-"build": "hexo generate && node tools/audit-local-assets.mjs"
+## 哪些问题能在发布前拦住
+
+本站的 CI 在部署前会清理旧产物，再运行构建。`tools/audit-local-assets.mjs` 会从生成的 HTML、CSS 和 JS 中查找可识别的远程静态资源。下面四种情况，我用脚本里的 `remoteAssets` 函数分别跑了一遍。
+
+<dl class="note-checks">
+
+<dt>拦下</dt><dd>图片的 src 指向未列入例外的外部图床。</dd>
+
+<dt>拦下</dt><dd>样式表的 url() 还在引用外部背景图。</dd>
+
+<dt>放行</dt><dd>正文超链接指向别人的博客，读者点了才会打开。</dd>
+
+<dt>放行</dt><dd>本地图片路径写错了。它是站内地址，这项检查不会验证文件是否存在。</dd>
+
+</dl>
+
+最后一项正好解释了开头的 404。就算清单里一个远程地址都没漏，本地路径依然可能算错。现在我还会拿生成后的 CSS 对照磁盘，最后再开一次网络面板，看字体有没有真正加载。
+
+<details>
+<summary>跟着这枚图标核对一次 <small>在博客根目录运行</small></summary>
+
+```bash
+npm run build
+base=public/assets
+css="$base/vendor/@fortawesome/fontawesome-free@6.4.0/css/all.min.css"
+font=fonts/05691299121a-fa-solid-900.woff2
+grep -Fq "/assets/$font" "$css" &&
+  test -s "$base/$font" &&
+  echo "Font path OK"
 ```
 
-`audit-local-assets.mjs` 会遍历 `public/` 下所有 `.html`、`.css`、`.js`：
+这几行核对当前清单里 Font Awesome 6.4.0 的文件。换版本后要重新查清单，不能一直沿用这个文件名。
 
-1. 对 HTML 先剥离 `<pre>...</pre>` 代码块——这样教程文章里展示的示例 URL 不会触发误报；
-2. 检查所有 `` 的 `src`、`href`、`poster`、`data-src`、`data-lazy-src`、`srcset` 属性，以及内联 `<style>` / `style=""` / `.css` / `.js` bundle 里的 `url(...)` 与 `@import`；
-3. 只要发现任何未在白名单例外（比如刻意保留的随机封面接口）里的 `http://` 或 `https://` 或 `//` 静态资源引用，直接向 `stderr` 打印违规文件与 URL，并以 `exitCode = 1` 中断 CI/CD 部署。
+</details>
 
-跑通之后每次提交代码只要看一眼绿色的 `No remote static-asset references found in public/.`，心里就特别踏实，再也不用担心某个遥远的海外公共 CDN 哪天突然挂掉把整个博客带沟里了 QWQ。
+至于评论、音乐和朋友圈运行时才发起的请求，构建脚本看不到全部过程。我也有意给随机封面接口留了例外。对我来说，最大的收获是下次再看到小方块，知道先点开哪条请求了 qwq
 
 ## 延伸阅读
 
-- [基于阿里云 ESA 边缘函数自研友链朋友圈聚合器：并发控制、实体解码与前端 XSS 沙箱实践](/posts/Aliyun-ESA-Edge-RSS-Aggregator/)
-- [今天在使用 Hexo 时出现的突发状况：无法进行 Git 推送的排查与修复](/posts/Hexo-Git-error/)
-- [零成本网站统计方案：教你用 Vercel 一键免费部署 Umami 监控系统](/posts/vercel-umami/)
-- [高并发 AI 网关实战：Next.js 与流式 SSE 代理中的首字延迟优化、背压控制与多上游熔断](/posts/AI-Gateway-SSE-Backpressure-Failover/)
+- [用阿里云 ESA 做友链朋友圈，为什么只抓了 7 个订阅源？](/posts/Aliyun-ESA-Edge-RSS-Aggregator/)
+- [Hexo 部署卡住了，GitHub 的 SSH 连不上怎么办？](/posts/Hexo-Git-error/)
+- [AI 回答卡在半路，我怎么排查 Next.js 网关的 SSE 断流](/posts/AI-Gateway-SSE-Backpressure-Failover/)
 
 ---
 
-## 基于阿里云 ESA 边缘函数自研友链朋友圈聚合器：并发控制、实体解码与前端 XSS 沙箱实践
+## 用阿里云 ESA 做友链朋友圈，为什么只抓了 7 个订阅源？
 
-- Title: 基于阿里云 ESA 边缘函数自研友链朋友圈聚合器：并发控制、实体解码与前端 XSS 沙箱实践
+- Title: 用阿里云 ESA 做友链朋友圈，为什么只抓了 7 个订阅源？
 - URL: https://blog.noah0932.top/posts/Aliyun-ESA-Edge-RSS-Aggregator/
 - Author: Noah
 - Published: 2026-11-20
-- Updated: 2026-12-25
+- Updated: 2027-01-02
 - Categories: 云服务
 - Tags: 前端工程化, 阿里云ESA, 边缘计算, Hexo, 网络安全
-- Summary: 抛弃笨重的后端爬虫与数据库，利用阿里云 ESA 边缘函数按需聚合友链 RSS/Atom 订阅源：详解边缘子请求预算控制、故障隔离、HTML 实体安全解码，以及基于 DOMParser 白名单的前端 XSS 沙箱与多级缓存设计。
+- Summary: 友人帐里有 25 个站点，18 个填了 RSS，朋友圈一次最多拿到多少篇文章？用本站的聚合器跑一组模拟订阅，看看哪些文章会被跳过、缓存或合并。
 
-玩独立博客的应该都折腾过「友链朋友圈」（[点这里看本站效果](/fcircle/)）：把友人帐里各位博主的最新文章聚合到一个页面里。
+平时交换友链，我会把对方的博客挂在[友人帐](/link/)里。偶尔想看看大家最近都写了些什么，一个个点过去实在费劲，就给博客做了个[朋友圈](/fcircle/)。
 
-但传统的朋友圈方案大多得专门起一台服务器或者容器跑 Python 爬虫 + 定时 Cron + MySQL/SQLite 数据库，不仅要单独续费维护一个小鸡、配 HTTPS 证书和 CORS 跨域头，友链一改还得两边同步配置。
+整理这篇笔记时，我数了一下。友人帐里有 **25 个站点**，其中 **18 个填了订阅地址**。再翻一下聚合器，返回文章数上限写着 50。那一轮最多能看到多少篇？
 
-正好我的博客静态资源托管和加速用了阿里云 ESA（Edge Security Acceleration），而且免费版直接带了 **边缘函数（Edge Routine）**，于是干脆把整套友链朋友圈重构成了**「构建期生成单源数据 + ESA 边缘无状态聚合 + 前端安全沙箱渲染」**的 Serverless 架构——零数据库、零运维服务器、同源无跨域预检开销。
+<link rel="stylesheet" href="/css/engineering-notes.css">
 
----
+答案是 **21 篇**。而且排在第 8 位的订阅，就算刚更新了十篇，这一轮也轮不到它。
 
-## 一、架构与单数据源（Single Source of Truth）
+我用本地开发版做了下面的实验。线上和本地选订阅、算篇数的规则相同。合并并发请求、后台刷新缓存和检查响应头这几段，讲的是我正在本地测试的改动。
 
-整套系统由三段组成：
+## 第 8 个订阅去哪儿了
+
+下面这组演示里，每家都准备了 5 篇文章。切换一下按钮，看看有一家打不开，或者两家发了同一个链接，最后还剩多少篇。
+
+<noah-demo data-kind="feeds">
+
+<strong>模拟一轮朋友圈更新</strong><small>每家提供 5 篇</small>
+
+    <button type="button" aria-pressed="true">全部正常</button>
+    <button type="button" aria-pressed="false">一家超时</button>
+    <button type="button" aria-pressed="false">再重复一篇</button>
+
+A
+
+B
+
+C
+
+D
+
+E
+
+F
+
+G
+
+<b>7 家 × 3 篇 = 21 篇</b>
+按清单顺序选出前 7 家，每家只取最前面 3 条，再把结果合到一起。
+
+</noah-demo>
+
+我在 `workers/friends-circle-core.js` 开头写了三个常量。单独看每个都挺好懂，放在一起就容易看漏执行顺序。
+
+```js
+const MAX_POSTS_PER_FRIEND = 3;
+const MAX_TOTAL_POSTS = 50;
+const MAX_FEEDS_PER_REQUEST = 7;
+```
+
+程序先按友链清单的顺序，挑出前 7 个填了订阅地址的站点。然后每份订阅最多读前三条，合并后按文章链接去重、按日期倒序排列，最后才轮到 50 篇的总上限。
+
+这里的 7 是**这一轮总共选择几家**。抓完一家，程序不会自动补进第 8 家。只要清单顺序不变，重新抓取时还是前面那几家。刷新十次也等不到后面的朋友，怪不得有时候感觉朋友圈里总是那几张熟脸 qwq
+
+如果后面想让所有人都轮得到，我会把「一轮选哪些站」和「一次同时抓几家」拆开，给下一轮留一个起点。当前版本还没做轮换。
+
+## 友人帐和朋友圈共用一份名单
+
+以前我在两个地方各存了一份友链。给朋友换完博客地址，友人帐里已经能点进去，朋友圈还在请求旧地址。后来干脆让 Hexo 构建时顺手生成一份 JSON。
+
+<dl class="note-track">
+
+<dt>写博客时</dt><dd><strong>source/_data/link.yml</strong>在这里填名字、主页、头像和 rss 地址。没写订阅地址的朋友依旧可以出现在友人帐里。</dd>
+
+<dt>生成网站时</dt><dd><strong>scripts/link-api.js</strong>从 Hexo 的站点数据读取友链，生成 <a href="/api/link.json">/api/link.json</a>。这份文件里只有站点资料，还没有最新文章。</dd>
+
+<dt>打开朋友圈时</dt><dd><strong>/api/friends-circle</strong>页面优先使用手头的缓存。需要更新时再向接口取文章，边缘函数也会先看自己有没有可用的结果。</dd>
+
+</dl>
+
+这篇最初写的是阿里云 ESA 版本。后来我把聚合逻辑抽到了 `friends-circle-core.js`，ESA 的入口只负责接入运行环境。构建脚本还会用同一份核心代码生成 EdgeOne 版本。现在想查某个订阅为何没出现，我会直接看核心文件。
+
+<details>
+<summary>我怎么数出 25 家和 18 家的 <small>Node.js</small></summary>
+
+先在博客根目录构建一次，再运行下面的命令。这里统计的是 `rss` 字段非空的条目，没有联网检查每个源能不能打开。
+
+```bash
+node - <<'JS'
+const groups = require('./public/api/link.json')
+const sites = groups.flatMap(g => g.link_list || [])
+const feeds = sites.filter(s =>
+  typeof s.rss === 'string' && s.rss.trim()
+)
+console.log(sites.length, feeds.length)
+JS
+```
+
+这两个数字会跟着友链清单变化。要查某家是否入选，可以再打印 `feeds.slice(0, 7)` 看看。
+
+</details>
+
+## 一家掉线，其他人还得等吗
+
+这里的答案有点绕。**其他几家的结果不会丢，但这次聚合仍然要等。**
+
+抓取用的是 `Promise.allSettled`。假设 A 到 F 半秒就回来了，G 却一直没响应，冷启动时还要等 G 返回或者超时，才能拿到这一轮的完整结果。我给每次抓取设了 7 秒超时，读取友链清单也有自己的请求时间，所以不能把 7 秒当作整个接口的耗时上限。
+
+<details>
+<summary>聚合器怎样保住其余六家的文章 <small>核心代码节选</small></summary>
+
+```js
+const results = await Promise.allSettled(friends.map(fetchFriendPosts));
+const postsByLink = new Map();
+let fulfilledCount = 0;
+
+for (let i = 0; i < results.length; i++) {
+  const result = results[i];
+  if (result.status !== "fulfilled") continue;
+  fulfilledCount += 1;
+  const list = result.value;
+  for (let j = 0; j < list.length; j++) {
+    const post = list[j];
+    if (!postsByLink.has(post.link)) {
+      postsByLink.set(post.link, {
+        post,
+        ts: post.pubDate ? (Date.parse(post.pubDate) || 0) : 0,
+      });
+    }
+  }
+}
+```
+
+两家转载了同一个文章链接，保留的是清单顺序里先遇到的那条。两篇文章即使标题一样，只要链接不同，就会留下两条。
+
+</details>
+
+我拿 18 个模拟订阅喂给这份聚合器，同时发起两次请求。两次请求共用了同一轮抓取，只请求了 A 到 G。然后让 C 返回 503，剩下 6 家留下 18 篇。再让 A 和 B 共用一条链接，结果正好是 **17 篇**。
+
+最后把 7 家全关掉，清空缓存再测，接口返回 502。有旧结果在手时，聚合器还可以把旧的那份交出来。所以看到列表里有文章，也不一定说明这一轮抓取成功了。
+
+## 一段 RSS 摘要怎样变成卡片
+
+订阅里的内容可比标题热闹多了。有的人只发一段纯文本，有的人会把整篇文章连图带代码一起塞进来。还有些标题里，一个「你」写成了 `&#x4F60;`。
+
+这里我分了两步。边缘函数先把 RSS 的 `item` 或 Atom 的 `entry` 拆出来，提取标题、链接、日期和摘要。常见的实体会在这一步还原。下面是我直接调用 `decodeEntities` 得到的三个结果。
 
 ```text
-  source/_data/link.yml  (唯一友链数据源)
-          │
-          ├──► Hexo 主题渲染 /link/ 友人帐页面
-          │
-          └──► scripts/link-api.js  ──►  public/api/link.json
-                                                │
-                                                ▼
-  Browser (/fcircle/ & /friends/)       Aliyun ESA Edge Routine (/api/friends-circle)
-  ───────────────────────────────       ─────────────────────────────────────────────
-  1. 查 sessionStorage (5 分钟 TTL)     1. 拉取 /api/link.json 筛选带 rss 的友链
-  2. 失败回退多端点 fetch + Abort       2. 切片控制子请求上限 + 7s AbortController
-  3. DOMParser 白名单 AST 清洗          3. Promise.allSettled 故障隔离 + 5MB 上限
-  4. 渲染卡片 & Pjax 生命周期清理       4. 兼容 RSS 2.0 & Atom + 实体校验 + s-maxage=600
+A &amp; B      → A & B
+&#x4F60;       → 你
+&#99999999;    → &#99999999;
 ```
 
-以前我还在仓库里单独维护过一份 `source/api/link.yml`，结果没多久两份文件就飘移得面目全非（URL 写错、新加的友链漏掉 RSS）。后来直接砍掉了冗余 YAML，写了个极简的 Hexo 生成器 `scripts/link-api.js`，每次构建直接把 `locals.data.link` 序列化到 `/api/link.json`，彻底保证友人帐页面和边缘聚合器读同一份数据源。
+最后一个数字超过了 Unicode 码点上限，函数把它按原样留下。为了一个写坏的字符让整份订阅报错，实在有点亏。
 
----
+到了浏览器，纯文本可以直接创建文本节点。碰到 HTML 摘要，前端先用 [DOMParser](https://developer.mozilla.org/en-US/docs/Web/API/DOMParser/parseFromString) 解析，再挑允许展示的内容，**重新创建节点**。解析出一棵文档树，只是方便遍历。哪些东西最终会放到页面上，还得由后面的代码决定。
 
-## 二、边缘函数里的防御性工程
+- **文字**最多保留 500 个 JavaScript 字符串长度单位。有些 emoji 会占两个单位。
+- **链接**先结合原文地址补全相对路径，只接收 HTTP 和 HTTPS，再单独设置新窗口和链接关系。
+- **配图**只尝试取第一张带 src 的图，重新设置地址、说明和懒加载属性。正文里的其他图片不会再逐张搬进来。
 
-跑在边缘节点（Edge Isolate）里的 JS 环境有几个刚性约束：**单次请求子请求数有限、CPU 时间片敏感、没有完整的 Node XML DOM 库**，同时还要面对几十个外部个人博客随时可能超时、返回 HTML 报错页或者奇奇怪怪编码的 RSS XML。
+还有一个我自己差点看错的限制。`MAX_FEED_SIZE` 的值是 5,000,000，但现在的实现先按 Content-Length 做粗筛，再读完整个响应，用 `text.length` 检查长度。**它没有把下载量或峰值内存严格限制在 5 MB。** 如果以后想在读到上限时就停，还得改成逐块计数。
 
-在 `workers/friends-circle.js` 里我重点做了四层防御：
+## 昨晚更新了，今天怎么还没刷出来
 
-### 1. 子请求预算与单源故障隔离
+现在碰到这个问题，我会按下面的顺序查，先别急着清掉所有缓存。
 
-绝不能因为某位大佬的博客服务器临时 502 或卡死，把整个朋友圈接口拖到超时崩溃：
+<dl class="note-checks">
 
-- **预算裁剪**：通过 `MAX_FEEDS_PER_REQUEST` 限制单次请求并发抓取数量；
-- **独立超时控制**：每个 `fetchText(url)` 绑定独立的 `AbortController`，`7s` 未返回直接主动取消；
-- **体积熔断**：限制单个 Feed 最大 `5 MB`，防止某个把全站全文和 Base64 图片塞进 RSS 的站点撑爆边缘实例内存；
-- **隔离聚合**：用 `Promise.allSettled` 收集结果，单源挂掉直接跳过；多源结果按规范化后的文章 `link`（仅允许 `http:` / `https:` 协议）用 `Map` 去重，再按时间戳倒序截取前 50 篇，返回 `cache-control: public, max-age=300, s-maxage=600` 让 CDN 边缘节点直接缓存 10 分钟。
+<dt>第一步</dt><dd>打开友链 JSON，检查订阅地址有没有更新、能不能排进前 7 家。再去原订阅里看，那篇文章有没有排进前三条。</dd>
 
-### 2. 兼容 RSS 2.0 与 Atom，以及安全的实体解码
+<dt>第二步</dt><dd>在开发版里看 X-FCircle-Feed-Count 和 X-FCircle-Generated-At，确认上次成功了几家、什么时候生成的。线上缺少这两个响应头时，直接检查接口返回的文章链接。</dd>
 
-友站用的程序五花八门（Hexo、Hugo、WordPress、Typecho、Astro），订阅源格式既有 RSS 2.0（`<item>`、`<description>`、`<pubDate>`），也有 Atom（`<entry>`、`<link rel="alternate" href="..."/>`、`<content>`、`<updated>`）。
+<dt>第三步</dt><dd>对照接口返回的文章和页面卡片。如果接口里已经有了，再查浏览器保存的那份列表。</dd>
 
-提取链接和文本时有个极易忽略的运行时崩溃点：**恶意或损坏的数值 HTML 实体**。如果某篇文章里出现一个超出 Unicode 范围的数字实体（例如 `&#99999999;`），直接调用 `String.fromCodePoint(number)` 会抛出 `RangeError: Invalid code point` 把整条 Feed 的解析打挂！因此必须加严格的码点边界校验：
+</dl>
+
+同一个边缘实例里，聚合结果前 5 分钟直接复用。之后到第 30 分钟之间，有请求进来就可以先返回旧列表，再在后台更新。友链清单又有自己的缓存，所以刚改完订阅地址，文章列表未必立即跟着变。
+
+浏览器这边优先读 `localStorage`，再尝试 `sessionStorage`。能用的旧列表会先画出来，超过 5 分钟再后台检查。再次请求同源接口时，如果手头有 ETag，就可以带上 `If-None-Match`。收到 304，沿用原来的文章即可。
+
+<details>
+<summary>浏览器换页时，旧请求怎么办 <small>friends-circle.js</small></summary>
+
+博客用 PJAX 切换页面。读者已经从朋友圈点进文章，前一个请求才返回，这时再去刷新列表就晚了。
+
+前端在 `pjax:send` 时取消在途请求，还会给请求记录版本号。等异步操作完成，再对照版本号和页面里的容器。即使旧请求晚回来，也不应该覆盖新页面。
 
 ```js
-const decodeEntities = value => {
-  const named = {
-    amp: "&",
-    apos: "'",
-    gt: ">",
-    hellip: "...",
-    lt: "<",
-    nbsp: " ",
-    quot: "\"",
-  };
-
-  return String(value || "").replace(/&(#x?[0-9a-f]+|[a-z]+);/gi, (entity, code) => {
-    if (code[0] !== "#") return named[code.toLowerCase()] ?? entity;
-    const hexadecimal = code[1]?.toLowerCase() === "x";
-    const number = Number.parseInt(code.slice(hexadecimal ? 2 : 1), hexadecimal ? 16 : 10);
-    // 严格校验 Unicode 码点范围 [0, 0x10FFFF]，避免异常实体触发 RangeError
-    return Number.isFinite(number) && number >= 0 && number <= 0x10FFFF
-      ? String.fromCodePoint(number)
-      : entity;
-  });
-};
+const result = await loadPosts(controller.signal, "");
+if (currentVersion !== requestVersion || findContainer() !== container) return;
 ```
 
----
+</details>
 
-## 三、为什么必须给 RSS 摘要上前端 XSS 沙箱？
+现在再看开头那道算术题，50、21 和 17 都说得通。50 是我给最终列表留的位置，21 是一次最多拿到的候选数，17 则是那次模拟抓取真正留下的文章数。
 
-很多人写聚合页图省事，拿到接口返回的 `summaryHtml` 后直接 `card.innerHTML = post.summaryHtml`。这其实是一个非常危险的信任边界漏洞：
-
-> 只要友链列表里有任何一个站点的域名到期被抢注、服务器被挂马，或者纯粹有人在文章里嵌了 `<script>`、``、`<a href="javascript:...">`、`<iframe>`，你的博客域名就会直接替对方执行脚本（Stored/Third-party XSS）！
-
-为了在保留富文本排版和首张配图的同时彻底消除 XSS 风险，我在前端 `source/js/friends-circle.js` 里用浏览器原生的 `DOMParser` 实现了一个零依赖的白名单 AST 清洗器：
-
-```js
-const MAX_SUMMARY_LENGTH = 500;
-const ALLOWED_SUMMARY_TAGS = new Set([
-  "A", "B", "BLOCKQUOTE", "BR", "CODE", "EM", "H1", "H2", "H3", "H4",
-  "I", "LI", "OL", "P", "PRE", "STRONG", "UL",
-]);
-const BLOCKED_SUMMARY_TAGS = new Set([
-  "AUDIO", "BUTTON", "EMBED", "FORM", "IFRAME", "INPUT", "OBJECT", "SCRIPT",
-  "SOURCE", "STYLE", "TEXTAREA", "VIDEO",
-]);
-
-const normalizeHttpUrl = (value, baseUrl) => {
-  try {
-    const url = new URL(value, baseUrl);
-    return url.protocol === "http:" || url.protocol === "https:" ? url.href : "";
-  } catch {
-    return "";
-  }
-};
-
-const sanitizeSummaryHtml = (html, baseUrl) => {
-  // DOMParser 在独立非激活文档中解析 HTML，不会执行 inline script 或自动加载外链资源
-  const parsed = new DOMParser().parseFromString(html, "text/html");
-  const fragment = document.createDocumentFragment();
-
-  // 只抽取第一张合法协议配图，附加懒加载与 no-referrer 隐私保护
-  const firstImage = parsed.body.querySelector("img[src]");
-  const imgSrc = firstImage ? normalizeHttpUrl(firstImage.getAttribute("src"), baseUrl) : "";
-  if (imgSrc) {
-    const img = document.createElement("img");
-    img.src = imgSrc;
-    img.alt = firstImage.getAttribute("alt") || "文章配图";
-    img.loading = "lazy";
-    img.referrerPolicy = "no-referrer";
-    fragment.appendChild(img);
-  }
-
-  let remainingLength = MAX_SUMMARY_LENGTH;
-  const appendNode = (source, parent) => {
-    if (remainingLength <= 0) return;
-    if (source.nodeType === Node.TEXT_NODE) {
-      const chunk = (source.textContent || "").slice(0, remainingLength);
-      remainingLength -= chunk.length;
-      if (chunk) parent.appendChild(document.createTextNode(chunk));
-      return;
-    }
-    if (source.nodeType !== Node.ELEMENT_NODE) return;
-
-    const tagName = source.tagName.toUpperCase();
-    if (BLOCKED_SUMMARY_TAGS.has(tagName) || tagName === "IMG") return;
-
-    let target = parent;
-    if (ALLOWED_SUMMARY_TAGS.has(tagName)) {
-      const el = document.createElement(tagName.toLowerCase());
-      if (tagName === "A") {
-        const href = normalizeHttpUrl(source.getAttribute("href"), baseUrl);
-        if (href) {
-          el.href = href;
-          el.target = "_blank";
-          el.rel = "noopener noreferrer nofollow";
-        }
-      }
-      parent.appendChild(el);
-      target = el;
-    }
-    Array.from(source.childNodes).forEach(child => appendNode(child, target));
-  };
-
-  Array.from(parsed.body.childNodes).forEach(node => appendNode(node, fragment));
-  return fragment;
-};
-```
-
-这套清洗器的几个核心防线：
-1. **属性全剥离**：所有保留标签不复制源节点的任何属性（天然干掉 `onclick`、`onerror`、`style` 等事件与样式注入），仅对 `<a>` 显式重写校验过协议的 `href` 并强制加上 `noopener noreferrer nofollow`；
-2. **字符预算精准截断**：按文本节点逐字计数到 500 字符即止，不会像粗暴 `html.slice(0, 500)` 那样把标签切烂破坏页面布局；
-3. **Pjax 竞态与多端点容错**：前端同时结合 `sessionStorage` 5 分钟缓存、`requestVersion` 请求代际防竞态、`pjax:send` 取消在途请求，以及多端点 `try/catch` 回退（如果是 `AbortError` 则直接透传中止，不误触发备用地址请求）。
-
----
-
-## 四、整体收益对比
-
-| 维度 | 传统服务器爬虫方案 | ESA 边缘函数聚合方案 |
-| :--- | :--- | :--- |
-| 运维与成本 | 需额外 VPS + 定时任务 + 数据库 | 零服务器、ESA 免费额度内运行，无状态免维护 |
-| 数据一致性 | 需手动维护额外 JSON/DB | 构建期自动从 `_data/link.yml` 生成 `/api/link.json` |
-| 响应与缓存 | 依赖后端机器单点带宽 | 边缘就近缓存 `s-maxage=600` + 浏览器 `sessionStorage` |
-| 安全边界 | 容易忽略第三方摘要注入 | 边缘码点校验 + 前端 `DOMParser` 严格白名单清洗 |
-
-上线之后平时加减友链只需要改一下 `link.yml` 推送构建，边缘聚合器会自动同步抓取，既省钱又省心 QWQ。
+下次在[朋友圈](/fcircle/)里没找到自己的新文章，记得把订阅地址也丢给我。我会先去数数你排第几个（笑）。
 
 ## 延伸阅读
 
-- [告别第三方公共 CDN 故障：给 Hexo 打造构建期静态资源全量本地化与 CI 审计流水线](/posts/Hexo-Zero-External-CDN-Pipeline/)
-- [高并发 AI 网关实战：Next.js 与流式 SSE 代理中的首字延迟优化、背压控制与多上游熔断](/posts/AI-Gateway-SSE-Backpressure-Failover/)
-- [利用 Cloudflare Workers、阿里云 ESA 与 EdgeOne 边缘函数免费打造海外服务加速器](/posts/CouldFlare-Worker-nginx/)
-- [阿里云 ESA 免费基础版套餐上线体验与全站测速记录](/posts/free-aliyun-ESA/)
+- [给 Hexo 搬静态资源，为什么图标还是小方块？](/posts/Hexo-Zero-External-CDN-Pipeline/)
+- [AI 回答卡在半路，我怎么排查 Next.js 网关的 SSE 断流](/posts/AI-Gateway-SSE-Backpressure-Failover/)
+- [Cloudflare Workers、阿里云 ESA 和 EdgeOne 的请求转发记录](/posts/CouldFlare-Worker-nginx/)
+- [阿里云 ESA 免费基础版的使用体验](/posts/free-aliyun-ESA/)
 
 ---
 
@@ -1582,7 +1534,7 @@ const sanitizeSummaryHtml = (html, baseUrl) => {
 - URL: https://blog.noah0932.top/posts/free-more-Edgeone-plan/
 - Author: Noah
 - Published: 2026-07-19
-- Updated: 2026-12-25
+- Updated: 2027-01-02
 - Categories: 云服务
 - Tags: 资源福利, EdgeOne, 阿里云ESA, CDN
 - Summary: 腾讯云 EdgeOne 国内站开放多渠道免费 CDN 套餐领取汇总！无需护照海外实名即可直接使用中国大陆加速节点与 EdgeOne Pages，附宝塔联名及周年活动 4 个免费套餐直达链接，并与阿里云 ESA 免费版对比。
@@ -1608,7 +1560,7 @@ const sanitizeSummaryHtml = (html, baseUrl) => {
 
 ## 延伸阅读
 
-- [腾讯 EdgeOne 回源 IPv4 与 IPv6 网段汇总（源站防火墙放行必备）](/posts/EdgeOne-Network/)
+- [如何查询 EdgeOne 回源网段，附 2025 年记录](/posts/EdgeOne-Network/)
 - [腾讯云 EdgeOne 与阿里云 ESA 加速及边缘函数限速实测对比](/posts/EdgeOne-Aliyun-ESA-Network/)
 - [阿里云 ESA 免费基础版套餐上线体验与全站测速记录](/posts/free-aliyun-ESA/)
 - [常用免费 DNS 解析对比：阿里云 DNS、腾讯云 DNSPod 与 Cloudflare 实测](/posts/China-DNS/)
@@ -1621,96 +1573,40 @@ const sanitizeSummaryHtml = (html, baseUrl) => {
 - URL: https://blog.noah0932.top/2026/07/15/%E4%B8%80%E6%96%87%E6%95%99%E4%BD%A0%E5%A6%82%E4%BD%95%E7%94%B3%E8%AF%B7%E5%85%8D%E8%B4%B9%E7%89%88%E7%9A%84%E9%98%BF%E9%87%8C%E4%BC%81%E4%B8%9A%E9%82%AE%E7%AE%B1/
 - Author: Noah
 - Published: 2026-07-15
-- Updated: 2026-12-25
+- Updated: 2027-01-02
 - Categories: 教程
 - Tags: 教程, 资源福利, 邮箱服务, DNS
-- Summary: 详细图解如何绕过隐藏入口免费申请开通阿里云企业邮箱（免费版）：只需实名阿里云账号与自有域名即可 0 元绑定开通专属域名后缀邮箱，附 0 元账单异常处理、DNS MX 解析配置与域名更换完整指南。
+- Summary: 记录我用自有域名申请阿里企业邮箱免费版的经历，包括当时的入口、零元订单、域名解析和收发信检查。
 
 ## 前言
 
-本篇博客提到的企业邮箱指的是 按照自有域名开通的邮箱 比如我的noah@noah0932.top和noah@cnmnmsl.baby ，简单来说就是可以用你自己的域名来搭建邮箱，可以绑定属于[自己的域名](https://wanwang.aliyun.com/)，**让你的邮箱更有标志性**QWQ
+我说的企业邮箱，就是能用自己域名收发邮件的邮箱。比如把闲置域名拿出来，开个 hello@自己的域名，放到博客的联系页。终于让吃灰的域名派上用场啦 QWQ
 
-而且还可以让吃灰超久的域名起死回生啦！(bushi
+## 我当时从哪里申请
 
-下面描述了阿里企业邮箱的优势特点（来源网络资料收集）
-
-稳定可靠，全球畅邮：
-
-基于阿里云强大的云计算基础设施（如自研飞天操作系统、遍布全球的数据中心节点）。
-
-具备高可用架构和容灾能力，邮件收发稳定快速，尤其在海外通信上有优化（如海外智能中继），有效解决跨境邮件延迟或退信问题。
-
-提供99.9%的服务可用性保障。
-
-强大的安全防护：
-
-反垃圾反病毒： 采用业界领先的智能反垃圾邮件引擎（基于大数据和AI学习），结合多层过滤策略，垃圾邮件拦截率高，误判率低。内置专业杀毒引擎，实时查杀邮件附件病毒。
-
-数据加密： 支持SSL/TLS加密传输（Webmail、POP3/SMTP/IMAP），保障邮件传输安全。邮件数据在服务器端也进行加密存储。
-
-企业级权限管理： 提供细粒度的管理权限分配（如分级管理员）、邮件审核（外发审核、敏感词审核）、邮件监控（合规审计需要）、邮件水印、登录二次验证（MFA）等功能，满足企业内控和合规要求。
-
-防泄漏： 可设置邮件禁止转发、复制、下载，添加阅读水印等，保护核心信息不外泄。
-
-专业高效的管理后台：
-
-提供功能丰富、界面直观的管理控制台。
-
-支持批量账号管理（增删改查、导入导出）、部门架构同步（支持与钉钉组织架构同步）、邮件列表/邮件组设置。
-
-具备邮件备份与归档功能（可选增值服务），满足企业数据留存和审计需求。
-
-详细的日志审计和报表分析（登录日志、收发日志、操作日志等）。
-
-大容量与高性能：
-
-提供充足的邮箱容量（不同套餐容量不同，可扩展），支持超大附件（如最高支持数GB的附件，通过超大附件或网盘链接方式）。
-
-优化的邮件系统架构，保证海量邮件处理速度和搜索效率。
-
-便捷的协作与移动办公：
-
-提供功能完善的Webmail界面，用户体验友好。
-
-完美兼容各类邮件客户端（Outlook, Foxmail, Apple Mail, Thunderbird等），支持POP3/IMAP/SMTP协议。
-
-与钉钉深度集成： 这是阿里云企业邮箱的一大亮点。用户可以直接在钉钉App中收发、处理企业邮箱邮件，无需单独安装邮箱App，实现办公入口统一，提升协作效率。企业管理员也可在钉钉管理后台便捷管理邮箱。
-
-提供官方的手机邮箱App（阿里邮箱App），支持多账号管理、邮件推送等。
-
-专业形象与域名定制：
-
-使用企业自己的域名作为邮箱后缀（如 yourname@yourcompany.com），提升企业专业形象和品牌识别度。
-
-支持个性化登录页定制。
-
-## 申请
-
-虽然阿里云官网已隐藏免费版入口，但目前仍可免费开通QWQ
-
-（有些阿里的老版界面-比如邮箱推送，还是会跳出来链接，但是走那里只能买付费版的了）
+我在 2026 年 7 月写这篇时，用下面的购买页开通了免费版。套餐和入口可能会变，先看订单里的版本、价格和续费条件。如果页面只显示付费版，就先停在这一步。
 
 ![阿里云控制台旧版邮件推送入口仅展示付费版企业邮箱提示](/assets/images/e795047817cc-41166fb2-c28e-45e7-939c-2b7839c167d2.png)
 
-### 准备措施：
+### 申请前的准备
 
-一个阿里云账号（默认跳过申请步骤，需要进行**个人实名认证或企业认证\[1\]**）
+一个已按控制台要求完成认证的阿里云账号。
 
-一个你自己的域名（二级，多级均可）【没有的话建议去阿里注册一个.top，首年1RMB，续费建议转出到腾讯，太空船等更便宜】
+一个你能管理 DNS 记录的域名。已经有域名的话，可以先用现成的。
 
-域名建议接入阿里的dns解析，可以一键设置解析
+域名用哪家 DNS 托管，就去那家的控制台添加记录。
 
-### 1.登录你的阿里云账号
+### 1. 登录你的阿里云账号
 
 打开[https://home.console.aliyun.com/](https://home.console.aliyun.com/)，登录你的阿里云账号
 
-### 2.购买免费版套餐
+### 2. 购买免费版套餐
 
 用上一步使用的浏览器进入[企业邮箱免费版-购买-阿里云](https://common-buy.aliyun.com/?commodityCode=alimail&userCode=a5fdv0ky&specCode=lx_18482#/buy)
 
 ![阿里云企业邮箱免费版 0 元开通与规格确认购买界面](/assets/images/a0f77791a3e8-11f9f5c7-f003-4c98-bc40-1bcf9baecbf0.png)
 
-### 3.开通不了怎么办
+### 3. 开通不了怎么办
 
 一般来说到这一步就可以了，但阿里有时候会抽风
 
@@ -1718,15 +1614,17 @@ const sanitizeSummaryHtml = (html, baseUrl) => {
 
 还不行的话可以发工单联系阿里云工程师处理
 
-### 4.管理（设置解析）
+### 4. 设置域名解析
 
-打开[阿里云企业邮箱控制台](https://alimail.console.aliyun.com/?spm=5176.12818093_47.resourceCenter.5.3be92cc9Rhk8hV#eyJ2YWx1ZSI6InByb2R1Y3RMaXN0In0=)，进入管理
+打开[阿里邮箱控制台](https://alimail.console.aliyun.com/)，进入对应域名的管理页。按控制台显示的主机记录、类型、记录值和优先级填写，尤其要核对负责收信的 MX 记录。
+
+域名原来已经在收邮件的话，先备份现有记录，安排好旧邮箱的迁移再切换 MX。设置完成后，用另一个邮箱给新地址发一封信，再从新邮箱回复一次，两个方向都试试。详细步骤见[阿里邮箱的域名解析说明](https://help.aliyun.com/zh/document_detail/2937082.html)。
 
 ![阿里云企业邮箱管理控制台实例列表页面](/assets/images/2a11ceeed38c-b0dd3639-4b23-4e24-8044-d7c191196e0c.png)
 
 ![阿里云企业邮箱域名绑定与一键配置 DNS MX 解析记录界面](/assets/images/7f4b9816e11e-fab95357-0c24-48ba-8a83-d9012b693264.png)
 
-## 注意事项：
+## 账号和域名
 
 -   阿里云账号必须完成个人或企业认证！
 
@@ -1740,11 +1638,9 @@ const sanitizeSummaryHtml = (html, baseUrl) => {
 
 如果你有什么问题的话，也欢迎留言，我会耐心解答的哦🎇
 
-\[1\]一般来说**个人实名认证**扫码绑定一下你的支付宝即可
-
 ## 延伸阅读
 
-- [希腊诺亚学院 edu.gr 高权重教育邮箱公益申请指南（支持 GitHub 学生包）](/posts/edu-mail/)
+- [希腊诺亚学院的 edu.gr 公益邮箱项目和使用约定](/posts/edu-mail/)
 - [常用免费 DNS 解析对比：阿里云 DNS、腾讯云 DNSPod 与 Cloudflare 实测](/posts/China-DNS/)
 - [阿里云 ESA 免费基础版套餐上线体验与全站测速记录](/posts/free-aliyun-ESA/)
 
@@ -1951,16 +1847,16 @@ Noah
 
 ---
 
-## 【教育邮箱(非edu.kg，edu.pl等）】希腊诺亚学院正式开学啦！欢迎各位前来报名！
+## 希腊诺亚学院开学啦！聊聊我的 edu.gr 邮箱项目
 
-- Title: 【教育邮箱(非edu.kg，edu.pl等）】希腊诺亚学院正式开学啦！欢迎各位前来报名！
+- Title: 希腊诺亚学院开学啦！聊聊我的 edu.gr 邮箱项目
 - URL: https://blog.noah0932.top/posts/edu-mail/
 - Author: Noah
 - Published: 2025-11-09
-- Updated: 2026-12-25
+- Updated: 2027-01-02
 - Categories: 资源分享
 - Tags: 资源福利, 校园日常, 邮箱服务
-- Summary: 公益开放希腊诺亚学院专属 edu.gr 高权重教育邮箱报名申请（非烂大街的 edu.kg 或 edu.pl 后缀）！基于 CloudMail 搭建，滥用率极低，实测支持 GitHub 学生包、AWS 与 Voxi 等多项学生教育认证。
+- Summary: 用 CloudMail 搭建的 edu.gr 公益邮箱项目，聊聊校徽、校训、邮箱申请和使用规则。
 
 Ελληνικό Κολλέγιο Νώε不负众望，正式开学啦！
 
@@ -1988,13 +1884,14 @@ Noah
 
 如果各位佬有好的建议也欢迎提出来哦~
 
-edu.gr是一个非常特殊的域名，无法通过常规注册商注册(甚至whois都无法查询).
-加之希腊政府的严格管控，导致其滥用程度极低，目前实测AWS.Voxi,Github等等的学生验证均可正常通过(除了Microsoft365其它所有基本都可以)，所以可玩性还是比较高的哦~
+关于大家经常问的学生认证，补充一句。邮箱后缀本身不能证明学籍。比如 [GitHub Education](https://docs.github.com/zh/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student) 要求申请人符合在读条件，并提供相应证明。其他平台也请以各自的资格要求为准。
 
-要求(持续补充):
-一人仅限一号，禁止多开，违者封禁
+## 邮箱使用约定
 
-禁止发送拉圾邮件，违者封禁
+- 每人限一个账号，禁止多开。
+- 禁止发送垃圾邮件。
+
+违反以上约定会封禁账号。
 
 本项目在规划之初就是为了帮助到更多的人，还希望大家能够好好珍惜， 如果发现有号商卖的号使用了本项目的邮箱， 也欢迎举报，感谢大家的支持！
 
@@ -2022,7 +1919,7 @@ P.S.:回复别匿名啊，匿名了我咋回复
 - URL: https://blog.noah0932.top/posts/postcard-v1/
 - Author: Noah
 - Published: 2025-08-29
-- Updated: 2026-12-25
+- Updated: 2027-01-02
 - Categories: 生活日常
 - Tags: 资源福利, 生活, 随笔感悟
 - Summary: NoahのBlog 长期有效的手写明信片免费寄送活动：在即时通信飞速流转的数字时代，用钢笔墨迹与邮戳传递慢节奏的真实问候与祝福，展示多款星空、森林与晴空主题精选明信片，欢迎博友留言索取互寄。
@@ -2074,27 +1971,27 @@ P.S.:回复别匿名啊，匿名了我咋回复
 ## 延伸阅读
 
 - [拾一片秋叶，寻一抹秋色：在书页落叶标本里读一段心语](/posts/Pick-up-a-fallen-autumn-leaf/)
-- [希腊诺亚学院 edu.gr 高权重教育邮箱公益报名指南](/posts/edu-mail/)
+- [希腊诺亚学院的 edu.gr 公益邮箱项目和使用约定](/posts/edu-mail/)
 - [基于阿里云 ESA 边缘函数自研友链朋友圈聚合器实践](/posts/Aliyun-ESA-Edge-RSS-Aggregator/)
 
 ---
 
-## 今天在使用hexo时出现的突发状况（无法进行Git推送）
+## Hexo 部署卡住了，GitHub 的 SSH 连不上怎么办？
 
-- Title: 今天在使用hexo时出现的突发状况（无法进行Git推送）
+- Title: Hexo 部署卡住了，GitHub 的 SSH 连不上怎么办？
 - URL: https://blog.noah0932.top/posts/Hexo-Git-error/
 - Author: Noah
 - Published: 2025-08-27
-- Updated: 2026-12-25
+- Updated: 2027-01-02
 - Categories: 技术笔记
-- Tags: 教程, 建站运维, Hexo, DNS
-- Summary: 排查修复 Hexo 博客执行 hexo deploy 无法通过 Git 推送至 GitHub 的连接超时故障：通过在 .ssh/config 中将 ssh.github.com 切换至 443 端口并配合系统 hosts 域名映射快速恢复部署。
+- Tags: 教程, 建站运维, Hexo, Git
+- Summary: Windows 上用 Hexo 部署博客时，GitHub 的 SSH 连接超时了。这篇记录怎么测试 443 端口、配置当前用户的 SSH 客户端，以及怎样区分网络超时和公钥认证失败。
 
-今天在往常一样推送文章的Github时候突然出现了问题（如下图）
+今天照常跑 `hexo d`，没想到推送到 GitHub 这一步卡住了。
 
 ![Hexo 部署执行 Git 推送至 GitHub 时连接超时失败的终端报错截图](/assets/images/e2338c52c9c1-e6911b3186ddaa992eb86e199046d2f0.png)
 
-扔给Copilot以后，感觉我已经不行了
+扔给 Copilot 以后，感觉我已经不行了
 
 ![向 GitHub Copilot 询问 Git 推送失败排查建议的对话截图](/assets/images/4f723e906d0d-b0ee380e94c621994c6c7a8f87553267.png)
 
@@ -2104,38 +2001,44 @@ emmmmm
 
 后来还是在我自己的摸索下也是找到了解决办法😥
 
-## 1.修改文件
+## 先看报错，再测端口
 
-在本地电脑的C:\Users\Administrator\   中找到.ssh文件夹
+下面这招适合部署地址是 `git@github.com:用户名/仓库名.git`，而且报错里有 `port 22` 和 `Connection timed out` 的情况。要是用的是 HTTPS 地址，改 SSH 配置对它没用。
 
-新建文件 config ,不带后缀
+打开 PowerShell，先按 [GitHub 的说明](https://docs.github.com/zh/authentication/troubleshooting-ssh/using-ssh-over-the-https-port)试一下备用端口。
+
+```bash
+ssh -T -p 443 git@ssh.github.com
+```
+
+第一次连接会问你是否信任主机。先和 [GitHub 公布的 SSH 密钥指纹](https://docs.github.com/zh/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints)核对，一致再确认。出现带有自己用户名的 `Hi …!` 和 `successfully authenticated`，说明这条路通了。
+
+如果提示 `Permission denied (publickey)`，说明已经连到了服务器，接下来要查的是本机使用的密钥和 GitHub 账号里登记的公钥。
+
+## 改当前用户的 SSH 配置
+
+在资源管理器地址栏输入 `%USERPROFILE%\.ssh`，打开里面的 `config`。没有就新建一个，别让记事本给它悄悄补上了 .txt 后缀 qwq
 
 ![在 Windows 用户目录 .ssh 文件夹中新建无后缀 SSH config 配置文件](/assets/images/e9e00f1a606d-8324296f-10f3-495f-8673-171386a62de3.png)
 
-在文件中写入下文
+已经有 `Host github.com` 的朋友，改原来那一段就行，保留自己的密钥设置。没有这一段再加。
 
-```
+```text
 Host github.com
-User xxx@hotmail.com  # 你Git账号的邮箱（这段中文和#删掉）
-Hostname ssh.github.com
-PreferredAuthentications publickey
-IdentityFile ~/.ssh/id_rsa
-Port 443
+    HostName ssh.github.com
+    Port 443
+    User git
 ```
 
-## 2.修改系统hosts文件
+这里的用户名统一填 `git`。GitHub 根据公钥识别账号，不用把邮箱写进去，也不用在 hosts 文件里固定一个 IP。
 
- 进入  C:\Windows\System32\drivers\etc  目录下，打开hosts文件
+## 再试一次
 
-按下图所示来添加一行映射
+```bash
+ssh -T git@github.com
+```
 
-![在 Windows 系统 hosts 文件中添加 GitHub 域名 IP 映射记录](/assets/images/4f58be658ed4-4f5474a8-21e7-416a-bd68-0ee37e3f999c.png)
-
-## 完结撒花！🎇
-
-这时候你再试一下就可以进行`hexo d`了，快去试试吧！🎈
-
-本文到这里就先结束啦，如果你有什么好的建议或独到的看法，欢迎评论区留言哈🎠
+能看到刚才那句认证成功的提示，就可以回到博客目录重新执行 `hexo d` 了。以后想恢复默认端口，撤掉这次新增的配置即可。
 
 ## 延伸阅读
 
@@ -2145,30 +2048,30 @@ Port 443
 
 ---
 
-## 利用CouldFlare Worker免费打造一个海外服务加速器
+## 用 Cloudflare Workers、阿里云 ESA 和 EdgeOne 做请求转发
 
-- Title: 利用CouldFlare Worker免费打造一个海外服务加速器
+- Title: 用 Cloudflare Workers、阿里云 ESA 和 EdgeOne 做请求转发
 - URL: https://blog.noah0932.top/posts/CouldFlare-Worker-nginx/
 - Author: Noah
 - Published: 2025-08-27
-- Updated: 2026-12-25
+- Updated: 2027-01-02
 - Categories: 项目
 - Tags: EdgeOne, 阿里云ESA, Cloudflare, 边缘计算, 项目
-- Summary: 零服务器成本利用 Cloudflare Workers、阿里云 ESA 边缘函数与腾讯云 EdgeOne 边缘函数搭建轻量级 HTTPS 请求反向代理与海外服务加速器：附三平台完整部署源码、CORS 跨域配置及大文件下载限速对比。
+- Summary: 记录我用 Cloudflare Workers、阿里云 ESA 和腾讯云 EdgeOne 实现请求转发的经历，附当时的示例、网络表现与使用注意事项。
 
 Hello，各位好鸭
 
 最近有很多小伙伴们问我之前的那个加速服务是怎么部署的
 
-其实原理很简单，利用CouldFlare Worker进行反代目标网站
+当时我用 Cloudflare Workers 在客户端和目标站点之间转发请求。加了一跳以后能不能更快，跟你所在的网络、节点位置和目标站点都有关系。
 
-所以相当于中间使用CouldFlare的节点多了层代理，速度当然快啦~
+我也试过腾讯云 EdgeOne 和阿里云 ESA 的边缘函数。那次下载 GitHub 上的大文件，EdgeOne 跑了大约 3 秒后开始降速，ESA 则从头到尾都比较慢。这里只记录当时那条线路的表现，具体体验可以对照[另一次测试](/posts/EdgeOne-Aliyun-ESA-Network/)。
 
-而且我发现使用Tencent edgeone以及Aliyun ESA的边缘函数搭建项目，在下载比如Github上的大文件时，会出现非常强的限速（上一篇文章讲的问题是用EdgeOne和Aliyun ESA加速已经在CouldFlare搞好的服务），EdgeOne的话限速是在开始任务的3s后，Aliyun ESA则是全程限速（好吧，其实它海外差的要命也占了一部分原因），所以使用Aliyun，Tencent的边缘函数服务的话也是有利有弊吧，仅凭个人选择。
+下面保留了当时的三份示例。公开部署前请限制允许访问的目标和调用者，别把它直接开放成任何人都能用的转发服务。也别通过陌生人的转发地址发送账号、令牌或私人文件。
 
-## CouldFlare Worker方式部署
+## Cloudflare Workers
 
-```CouldFlare Worker
+```js
 addEventListener('fetch', event => {
   event.respondWith(handleRequest(event.request))
 })
@@ -2387,9 +2290,9 @@ async function handleRequest(request) {
 }
 ```
 
-## Aliyun ESA边缘函数部署
+## 阿里云 ESA 边缘函数
 
-```Aliyun ESA边缘函数
+```js
 const specialCases = {
   "*": {
     "Origin": "DELETE",
@@ -2638,9 +2541,9 @@ export default {
 
 ```
 
-## Tencent EdgeOne边缘函数部署
+## 腾讯云 EdgeOne 边缘函数
 
-```Tencent EdgeOne边缘函数
+```js
 const specialCases = {
   "*": {
     "Origin": "DELETE",
@@ -2876,9 +2779,9 @@ addEventListener('fetch', e => {
 
 ## 使用方式示例
 
-**转发服务域名：**`https://cnmnmsl.baby`
+示例转发域名为 `https://cnmnmsl.baby`
 
-**示例：**要访问 `https://example.com/api/data`，请使用以下 URL：
+要访问 `https://example.com/api/data`，请使用以下 URL：
 
 ```
 https://cnmnmsl.baby/https://example.com/api/data
@@ -2924,16 +2827,16 @@ MAPP根据调整后的计划，微软将不再提前向中国厂商提供<u>PoC<
 
 ---
 
-## 常用DNS解析对比
+## 给博客选 DNS，我当时比较了哪些服务？
 
-- Title: 常用DNS解析对比
+- Title: 给博客选 DNS，我当时比较了哪些服务？
 - URL: https://blog.noah0932.top/posts/China-DNS/
 - Author: Noah
 - Published: 2025-08-25
-- Updated: 2026-12-25
+- Updated: 2027-01-02
 - Categories: 云服务
 - Tags: 建站运维, CDN, Cloudflare, DNS
-- Summary: 横向实测国内与海外主流免费域名 DNS 解析服务商表现：对比阿里云云解析 DNS、腾讯云 DNSPod、Cloudflare DNS、华为云 DNS、OneDNS 与 114DNS 的解析延迟、海外节点覆盖与分线路解析能力。
+- Summary: 记录给博客选择域名解析服务时的体验，区分权威 DNS 和公共递归 DNS，附阿里云 DNS 与腾讯云 DNSPod 当时的免费套餐截图。
 
 各位好鸭
 
@@ -2945,42 +2848,33 @@ MAPP根据调整后的计划，微软将不再提前向中国厂商提供<u>PoC<
 
 “需不需要换DNS？换哪家？”
 
-这篇文章将评比下常见的免费版解析提供商，快往下看！🎇
+我当时给博客挑解析服务，一上来就想排个速度榜。后来再看这张表，发现把两个问题混在一起了。
 
-## 解析延迟/速度😉
+## 想给域名换解析，还是给电脑换 DNS？
 
-**国内：**阿里DNS=>腾讯DNSPod>华为云DNS>OneDNS=CouldFlare>华为云DNS>114DNS
+- **我有一个域名，想让它指向博客服务器。** 这时要选的是权威 DNS 服务，在服务商的控制台里管理 A、AAAA、CNAME 等记录。
+- **我在电脑上打开网页，想换个查询地址。** 这里选的是递归解析器。路由器里填的公共 DNS 和上面托管域名的服务，做的是两件事。
 
-**海外：**CouldFlare>腾讯DNSPod>华为云DNS>华为云DNS>OneDNS>114DNS>阿里DNS(因为TA免费版没海外节点)
+[这篇图解](https://www.cloudflare.com/learning/dns/dns-server-types/)把一次查询里各台服务器的分工讲得挺清楚。
 
-## 附加功能🥵
+## 那次测试里，我的直观感受
 
-CouldFlare：提供免费的CDN加速服务
+当时从国内网络访问，阿里云 DNS 和腾讯云 DNSPod 给我的印象都不错。换到海外网络，Cloudflare 的表现更好。不过那次没有留下各地的原始延迟和缓存情况，没法拿它排出一张适合所有人的榜单。
 
-腾讯云DNSPod：提供许多附加服务，提供海外节点，提供分线路解析，搜索引擎优化，CNAME 加速
+我会先确认读者主要在哪些地区，再看要不要分线路解析、免费套餐支持哪些记录、已有的 CDN 能不能方便地接上。只给自己的小博客用，控制台顺手也很重要 qwq
 
-阿里DNS：支持分线路解析，其他就是一坨
+## 阿里云和 DNSPod 的套餐截图
 
-华为云DNS：支持分线路解析
+下面两张截图是 2025 年 9 月 7 日补的，保留给大家对照当时的功能。现在准备迁移的话，先看两家控制台里的最新套餐说明。
 
-## 没了😭
+![阿里云云解析 DNS 免费版套餐线路与节点功能对比表](/assets/images/76f9837813bd-1774d0509816c6748f693231e7d3e8fd.png)
 
-补药再压榨主播了啊，你难道想还有？？
-
-## 说在最后
-
-这篇文章里的内容是经过我本人验证后才写出来的哈，没有任何别的意思，如果你对这个排名有什么异议或者建议的话，也欢迎留言评论区哈QWQ
-
-## 补充(2025/9/7)😋
-
-阿里云DNS解析与腾讯云DNSPOD对比（免费套餐）
-
-![阿里云云解析 DNS 免费版套餐线路与节点功能对比表](/assets/images/76f9837813bd-1774d0509816c6748f693231e7d3e8fd.png) ![腾讯云 DNSPod 免费版解析套餐附加功能与线路对比表](/assets/images/ae381d14bcf6-6704568019e8b4244091edf7ab782dd1.png)
+![腾讯云 DNSPod 免费版解析套餐附加功能与线路对比表](/assets/images/ae381d14bcf6-6704568019e8b4244091edf7ab782dd1.png)
 
 ## 延伸阅读
 
 - [腾讯云 EdgeOne 国内版多渠道免费 CDN 套餐领取汇总](/posts/free-more-Edgeone-plan/)
-- [腾讯云 EdgeOne 官方回源 IPv4 与 IPv6 网段整理](/posts/EdgeOne-Network/)
+- [如何查询 EdgeOne 回源网段，附 2025 年记录](/posts/EdgeOne-Network/)
 - [一文教你如何用自有域名免费申请开通阿里云企业邮箱并配置 DNS 解析](/2026/07/15/一文教你如何申请免费版的阿里企业邮箱/)
 - [利用 Cloudflare Workers 免费打造海外服务加速反向代理](/posts/CouldFlare-Worker-nginx/)
 
@@ -3097,24 +2991,258 @@ emmmmmmmm
 
 ---
 
-## 腾讯EdgeOne回源网段
+## 腾讯云 EdgeOne 回源网段怎么查？附 2025 年记录
 
-- Title: 腾讯EdgeOne回源网段
+- Title: 腾讯云 EdgeOne 回源网段怎么查？附 2025 年记录
 - URL: https://blog.noah0932.top/posts/EdgeOne-Network/
 - Author: Noah
 - Published: 2025-08-21
-- Updated: 2026-12-25
+- Updated: 2027-01-02
 - Categories: 云服务
 - Tags: 建站运维, 网络协议, EdgeOne, CDN, 网络安全
-- Summary: 完整汇总整理腾讯云 EdgeOne 边缘安全加速平台官方回源 IPv4 与 IPv6 CIDR 网段列表，方便站长在源站服务器防火墙（iptables、ufw、安全组）及 Nginx real_ip 中精准配置回源白名单，防止源站真实 IP 暴露被绕过攻击。
+- Summary: 保留 2025 年 8 月记录的 EdgeOne IPv4 和 IPv6 回源网段，附腾讯云源站防护控制台查询入口与更新说明。
 
-IPV4:
+这份列表整理于 **2025 年 8 月 21 日**，只留作当时的记录。回源地址会调整，配置防火墙之前，请先查询自己站点当前使用的网段。
 
-1.71.146.0/23 101.33.0.0/19 101.33.195.0/24 101.71.100.0/23 101.71.105.0/24 111.20.28.0/23 111.20.30.0/24 111.31.238.0/24 111.32.204.0/23 111.6.217.0/24 111.6.218.0/24 112.13.210.0/24 112.49.30.0/23 112.49.69.0/24 112.84.131.0/24 112.90.154.0/24 113.194.51.0/24 113.200.123.0/24 113.201.154.0/24 113.219.202.0/23 113.219.228.0/22 113.240.66.0/24 113.240.91.0/24 113.240.96.0/24 113.99.138.0/24 114.66.246.0/23 114.66.250.0/24 115.150.39.0/24 116.153.74.0/24 116.153.80.0/21 116.162.122.0/24 116.162.123.0/24 116.162.152.0/23 116.163.46.0/24 116.169.184.0/24 117.147.229.0/24 117.147.230.0/24 117.147.231.0/24 117.162.48.0/21 117.162.56.0/21 117.163.50.0/24 117.163.59.0/24 117.21.29.0/24 117.40.80.0/21 117.44.72.0/21 117.85.64.0/22 119.91.175.0/24 120.226.144.0/24 120.226.145.0/24 120.226.27.0/24 120.232.126.0/24 120.232.149.0/24 120.232.158.0/24 120.232.97.0/24 120.233.43.0/24 120.233.97.0/24 120.240.100.0/24 120.240.94.0/24 122.192.132.0/24 122.246.0.0/24 122.246.30.0/23 123.125.3.0/24 123.138.25.0/24 123.182.162.0/24 124.72.128.0/24 125.39.1.0/24 125.94.246.0/23 125.94.248.0/23 129.227.213.0/24 14.116.245.0/24 150.109.190.0/24 150.109.191.0/24 150.109.192.0/24 150.109.222.0/24 150.109.223.0/24 150.109.88.0/22 156.227.203.0/24 156.229.29.0/24 157.148.124.0/24 157.148.125.0/24 163.177.43.0/24 180.213.52.0/24 183.131.59.0/24 183.201.109.0/24 183.201.110.0/24 183.214.154.0/24 183.56.148.0/24 183.61.174.0/24 203.205.136.0/22 203.205.191.0/24 203.205.220.0/24 203.205.221.0/24 211.152.132.0/24 211.152.148.0/24 211.152.154.0/24 211.97.84.0/24 218.87.12.0/24 219.144.88.0/23 219.144.90.0/24 221.204.26.0/23 221.5.96.0/23 222.189.172.0/24 222.79.116.0/23 222.79.126.0/24 222.94.224.0/23 223.109.0.0/23 223.109.2.0/24 223.109.210.0/24 23.236.104.0/24 27.44.206.0/24 36.150.103.0/24 36.158.202.0/24 36.158.253.0/24 36.159.70.0/24 36.248.57.0/24 36.250.235.0/24 36.250.238.0/24 36.250.5.0/24 36.250.8.0/24 38.60.181.0/24 42.81.252.0/24 43.132.64.0/19 43.137.88.0/22 43.141.10.0/24 43.141.109.0/24 43.141.11.0/24 43.141.110.0/24 43.141.132.0/24 43.141.50.0/24 43.141.9.0/24 43.145.16.0/22 43.145.44.0/23 43.152.0.0/18 43.152.128.0/18 43.159.4.0/24 43.159.64.0/18 43.174.0.0/16 43.175.0.0/16 49.51.64.0/24 58.144.195.0/24 58.212.47.0/24 58.217.176.0/22 58.250.127.0/24 58.251.127.0/24 58.251.87.0/24 59.55.136.0/21 61.240.216.0/24 81.71.192.0/23 101.33.222.0/24 111.33.186.0/24 123.150.77.0/24 125.39.190.0/24 221.178.3.0/24
+## 去哪里查当前网段
 
-IPV6:
+参考[腾讯云的源站防护文档](https://cloud.tencent.com/document/product/1552/76086)，在 EdgeOne 控制台进入对应站点，查看「安全防护 → 源站防护」。使用这个功能前，还需要确认套餐支持情况。
 
-2402:4e00:37::/48 2402:4e00:c010::/48 2402:4e00:c031:7fd::/64 2402:4e00:c031:7fe::/64 2402:4e00:c050::/48 2404:a140:3a:1::/64 2408:8706:2::/48 2408:8726:1001::/48 2408:873c:5011::/48 2408:873c:5811:78::/64 2408:873c:5811:a3::/64 2408:873c:5811:ae::/64 2408:873d:2011::/48 2408:8740:d1fe::/48 2408:8748:a102::/48 2408:874c:1ff::/48 2408:874d:a00::/48 2408:8752:e00::/48 2408:8756:2cff::/48 2408:8756:4cff::/48 2408:8756:d0fb:16c::/64 2408:8756:d0fb:170::/64 2408:8756:f09::/48 2408:875c::/48 2408:8764:22::/48 2408:8766::/48 2408:8770::/48 2409:8702:489c::/48 2409:8c0c:310::/48 2409:8c20:1834::/48 2409:8c20:9c71::/48 2409:8c28:203::/48 2409:8c28:2808::/48 2409:8c34:e00::/48 2409:8c38:80::/48 2409:8c44:b00:4ec::/64 2409:8c50:a00::/48 2409:8c54:1821:578::/64 2409:8c54:2030::/48 2409:8c54:810::/48 2409:8c54:8b0:430::/62 2409:8c5c:110::/48 2409:8c70:3a91::/48 240d:c010::/28 240d:c040:1::/48 240e:925:2::/48 240e:940:20c:308::/64 240e:960:200:90::/60 240e:964:5002::/48 240e:965:802::/48 240e:978:2903::/48 240e:978:d04::/48 240e:979:f07::/48 240e:97c:3a::/48 240e:97d:10:25de::/64 240e:97d:10:25e7::/64 240e:97d:2000::/48 240e:bf:b800::/48 240e:c2:1800::/48 240e:cd:ff00::/48 240e:f7:a070::/48 2602:fa80:10::/48 2602:ffe4:0c02:1001::/64 2602:ffe4:c18::/48 2409:8c60:2500::/48
+## 当时的网段记录
+
+<details>
+<summary>IPv4 · 153 条历史记录</summary>
+
+```text
+1.71.146.0/23
+101.33.0.0/19
+101.33.195.0/24
+101.71.100.0/23
+101.71.105.0/24
+111.20.28.0/23
+111.20.30.0/24
+111.31.238.0/24
+111.32.204.0/23
+111.6.217.0/24
+111.6.218.0/24
+112.13.210.0/24
+112.49.30.0/23
+112.49.69.0/24
+112.84.131.0/24
+112.90.154.0/24
+113.194.51.0/24
+113.200.123.0/24
+113.201.154.0/24
+113.219.202.0/23
+113.219.228.0/22
+113.240.66.0/24
+113.240.91.0/24
+113.240.96.0/24
+113.99.138.0/24
+114.66.246.0/23
+114.66.250.0/24
+115.150.39.0/24
+116.153.74.0/24
+116.153.80.0/21
+116.162.122.0/24
+116.162.123.0/24
+116.162.152.0/23
+116.163.46.0/24
+116.169.184.0/24
+117.147.229.0/24
+117.147.230.0/24
+117.147.231.0/24
+117.162.48.0/21
+117.162.56.0/21
+117.163.50.0/24
+117.163.59.0/24
+117.21.29.0/24
+117.40.80.0/21
+117.44.72.0/21
+117.85.64.0/22
+119.91.175.0/24
+120.226.144.0/24
+120.226.145.0/24
+120.226.27.0/24
+120.232.126.0/24
+120.232.149.0/24
+120.232.158.0/24
+120.232.97.0/24
+120.233.43.0/24
+120.233.97.0/24
+120.240.100.0/24
+120.240.94.0/24
+122.192.132.0/24
+122.246.0.0/24
+122.246.30.0/23
+123.125.3.0/24
+123.138.25.0/24
+123.182.162.0/24
+124.72.128.0/24
+125.39.1.0/24
+125.94.246.0/23
+125.94.248.0/23
+129.227.213.0/24
+14.116.245.0/24
+150.109.190.0/24
+150.109.191.0/24
+150.109.192.0/24
+150.109.222.0/24
+150.109.223.0/24
+150.109.88.0/22
+156.227.203.0/24
+156.229.29.0/24
+157.148.124.0/24
+157.148.125.0/24
+163.177.43.0/24
+180.213.52.0/24
+183.131.59.0/24
+183.201.109.0/24
+183.201.110.0/24
+183.214.154.0/24
+183.56.148.0/24
+183.61.174.0/24
+203.205.136.0/22
+203.205.191.0/24
+203.205.220.0/24
+203.205.221.0/24
+211.152.132.0/24
+211.152.148.0/24
+211.152.154.0/24
+211.97.84.0/24
+218.87.12.0/24
+219.144.88.0/23
+219.144.90.0/24
+221.204.26.0/23
+221.5.96.0/23
+222.189.172.0/24
+222.79.116.0/23
+222.79.126.0/24
+222.94.224.0/23
+223.109.0.0/23
+223.109.2.0/24
+223.109.210.0/24
+23.236.104.0/24
+27.44.206.0/24
+36.150.103.0/24
+36.158.202.0/24
+36.158.253.0/24
+36.159.70.0/24
+36.248.57.0/24
+36.250.235.0/24
+36.250.238.0/24
+36.250.5.0/24
+36.250.8.0/24
+38.60.181.0/24
+42.81.252.0/24
+43.132.64.0/19
+43.137.88.0/22
+43.141.10.0/24
+43.141.109.0/24
+43.141.11.0/24
+43.141.110.0/24
+43.141.132.0/24
+43.141.50.0/24
+43.141.9.0/24
+43.145.16.0/22
+43.145.44.0/23
+43.152.0.0/18
+43.152.128.0/18
+43.159.4.0/24
+43.159.64.0/18
+43.174.0.0/16
+43.175.0.0/16
+49.51.64.0/24
+58.144.195.0/24
+58.212.47.0/24
+58.217.176.0/22
+58.250.127.0/24
+58.251.127.0/24
+58.251.87.0/24
+59.55.136.0/21
+61.240.216.0/24
+81.71.192.0/23
+101.33.222.0/24
+111.33.186.0/24
+123.150.77.0/24
+125.39.190.0/24
+221.178.3.0/24
+```
+
+</details>
+
+<details>
+<summary>IPv6 · 65 条历史记录</summary>
+
+```text
+2402:4e00:37::/48
+2402:4e00:c010::/48
+2402:4e00:c031:7fd::/64
+2402:4e00:c031:7fe::/64
+2402:4e00:c050::/48
+2404:a140:3a:1::/64
+2408:8706:2::/48
+2408:8726:1001::/48
+2408:873c:5011::/48
+2408:873c:5811:78::/64
+2408:873c:5811:a3::/64
+2408:873c:5811:ae::/64
+2408:873d:2011::/48
+2408:8740:d1fe::/48
+2408:8748:a102::/48
+2408:874c:1ff::/48
+2408:874d:a00::/48
+2408:8752:e00::/48
+2408:8756:2cff::/48
+2408:8756:4cff::/48
+2408:8756:d0fb:16c::/64
+2408:8756:d0fb:170::/64
+2408:8756:f09::/48
+2408:875c::/48
+2408:8764:22::/48
+2408:8766::/48
+2408:8770::/48
+2409:8702:489c::/48
+2409:8c0c:310::/48
+2409:8c20:1834::/48
+2409:8c20:9c71::/48
+2409:8c28:203::/48
+2409:8c28:2808::/48
+2409:8c34:e00::/48
+2409:8c38:80::/48
+2409:8c44:b00:4ec::/64
+2409:8c50:a00::/48
+2409:8c54:1821:578::/64
+2409:8c54:2030::/48
+2409:8c54:810::/48
+2409:8c54:8b0:430::/62
+2409:8c5c:110::/48
+2409:8c70:3a91::/48
+240d:c010::/28
+240d:c040:1::/48
+240e:925:2::/48
+240e:940:20c:308::/64
+240e:960:200:90::/60
+240e:964:5002::/48
+240e:965:802::/48
+240e:978:2903::/48
+240e:978:d04::/48
+240e:979:f07::/48
+240e:97c:3a::/48
+240e:97d:10:25de::/64
+240e:97d:10:25e7::/64
+240e:97d:2000::/48
+240e:bf:b800::/48
+240e:c2:1800::/48
+240e:cd:ff00::/48
+240e:f7:a070::/48
+2602:fa80:10::/48
+2602:ffe4:0c02:1001::/64
+2602:ffe4:c18::/48
+2409:8c60:2500::/48
+```
+
+</details>
 
 ## 延伸阅读
 
@@ -3131,7 +3259,7 @@ IPV6:
 - URL: https://blog.noah0932.top/posts/halo-hao-Settings/
 - Author: Noah
 - Published: 2025-08-20
-- Updated: 2026-12-25
+- Updated: 2027-01-02
 - Categories: 教程
 - Tags: 教程, 建站运维, 开源项目
 - Summary: 针对 Halo 博客系统热门 Hao 主题后台设置繁琐复杂的问题，分享一份踩坑调优完成的 Halo-Hao 主题 JSON 配置文件，只需在 Halo 控制台主题管理页一键导入即可快速复刻清爽美观的博客外观。
@@ -3173,7 +3301,7 @@ awa，是不是很不错？(因为坑我都踩过一遍了..........
 ## 延伸阅读
 
 - [告别第三方公共 CDN 故障：给 Hexo 打造构建期静态资源全量本地化与 CI 审计流水线](/posts/Hexo-Zero-External-CDN-Pipeline/)
-- [零成本网站统计方案：教你用 Vercel 一键免费部署 Umami 监控系统](/posts/vercel-umami/)
+- [在 Vercel 部署 Umami，给博客做访问统计](/posts/vercel-umami/)
 - [最近搞了一个开源的个人主页 Noah-zero，欢迎各位来看看](/posts/Personal-Homepage/)
 
 ---
@@ -3338,7 +3466,7 @@ More info: [Deployment](https://hexo.io/docs/one-command-deployment.html)
 - URL: https://blog.noah0932.top/posts/gaokao/
 - Author: Noah
 - Published: 2025-08-20
-- Updated: 2026-12-25
+- Updated: 2027-01-02
 - Categories: 生活日常
 - Tags: 生活, 随笔感悟, 校园日常
 - Summary: 专为 2026 届高三学子制作的 2026 年高考实时倒计时与趣味心愿祝福互动页面：内置精确到秒的高考倒计时器、飘落励志寄语弹幕与心仪目标大学 100% 录取祝福彩蛋，愿大家六月金榜题名如愿以偿。
@@ -3358,7 +3486,7 @@ Best wishes!
 
 - [拾一片秋叶，寻一抹秋色：在书页落叶标本里读一段心语](/posts/Pick-up-a-fallen-autumn-leaf/)
 - [纸短情长：寄一张手写明信片的心意（活动长期有效）](/posts/postcard-v1/)
-- [希腊诺亚学院 edu.gr 教育邮箱公益报名与学生包认证分享](/posts/edu-mail/)
+- [希腊诺亚学院的 edu.gr 公益邮箱项目和使用约定](/posts/edu-mail/)
 
 ---
 
@@ -3368,16 +3496,16 @@ Best wishes!
 - URL: https://blog.noah0932.top/posts/Personal-Homepage-Update/
 - Author: Noah
 - Published: 2025-08-20
-- Updated: 2026-12-25
+- Updated: 2027-01-02
 - Categories: 项目
 - Tags: 建站运维, 前端工程化, 开源项目, 项目
-- Summary: 开源个人主页项目 Noah-zero 重构更新：全面梳理目录结构并将站长资料、社交链接与文案抽离至独立配置文件，无需修改业务源码即可开箱定制，支持一键免费部署至 EdgeOne Pages、Vercel 与 Cloudflare Pages。
+- Summary: 开源个人主页项目 Noah-zero 重构更新：全面梳理目录结构并将站长资料、社交链接与文案抽离至独立配置文件，无需修改业务源码即可开箱定制，支持部署至 EdgeOne Pages、Vercel 与 Cloudflare Pages。
 
 各位小伙伴们大家好啊
 
 又见面了呢
 
-今天下午闲的慌
+今天下午闲得慌
 
 所以又把我那个个人主页项目给搞了一下qwq
 
@@ -3393,16 +3521,16 @@ Best wishes!
 
 快来体验体验吧！
 
-而且该项目还可以免费部署到edgeone pages，vercel，couldflare pages上哦！
+还可以部署到 EdgeOne Pages、Vercel 和 Cloudflare Pages 上哦！
 
 快去试试吧！AWA
 
-项目地址：https://github.com/Noah0932/Noah-zero
+[项目地址 · Noah-zero](https://github.com/Noah0932/Noah-zero)
 
 ## 延伸阅读
 
 - [最近搞了一个开源的个人主页 Noah-zero 初版发布预览](/posts/Personal-Homepage/)
-- [零成本网站统计方案：教你用 Vercel 一键免费部署 Umami 监控系统](/posts/vercel-umami/)
+- [在 Vercel 部署 Umami，给博客做访问统计](/posts/vercel-umami/)
 - [腾讯云 EdgeOne 国内版多渠道免费套餐与 Pages 领取指南](/posts/free-more-Edgeone-plan/)
 
 ---
@@ -3487,44 +3615,36 @@ Best wishes!
 
 ---
 
-## 教你一键白嫖vercel部署umami监控系统
+## 用 Vercel 部署 Umami，给自己的博客做访问统计
 
-- Title: 教你一键白嫖vercel部署umami监控系统
+- Title: 用 Vercel 部署 Umami，给自己的博客做访问统计
 - URL: https://blog.noah0932.top/posts/vercel-umami/
 - Author: Noah
 - Published: 2025-08-16
-- Updated: 2026-12-25
+- Updated: 2027-01-02
 - Categories: 教程
 - Tags: 教程, 建站运维, 开源项目, Next.js
-- Summary: 零成本自建隐私友好的开源网站流量监控系统：图文详解利用 Vercel 部署 Umami 网站统计分析平台的全流程，涵盖 Fork 官方仓库、创建 Vercel Storage Postgres 数据库、配置环境变量及绑定自定义域名。
+- Summary: 记录我给博客部署 Umami 的过程，附新版 Vercel Marketplace 数据库入口、DATABASE_URL 与 APP_SECRET 配置，以及首次登录注意事项。
 
-最近在研究网站访问量监控，发现51la问题不小，百度，微软又不太好用，找了半天才找到umami这个神器QWQ
+最近在研究博客访问量统计，试了好几个工具，最后找到了 Umami 这个神器 QWQ
 
 而且这玩意是开源的，界面什么的也挺好看AWA
 
-官方提供的是有限制的（好像是10k次一个月）
+我想把访问数据留在自己选的数据库里，于是决定试试自部署。
 
-继续研究了下
+下面的截图是我当时部署时留的。现在跟着做，注意第 3 步的数据库入口和第 4 步的环境变量。数据库和托管平台各有额度，开通前先确认所选套餐的费用。
 
-发现这玩意还可以用**vercel部署**
+## 1. 把仓库 Fork 到自己的账号
 
-wow
-
-这不就好玩了吗
-
-好了，废话不多说，正文开始~🌹
-
-## 1.克隆Git仓库
-
-打开[umami-github](https://github.com/umami-software/umami)，单击下右上角的**Fork**，克隆到自己账号下的仓库
+打开 [Umami 的 GitHub 仓库](https://github.com/umami-software/umami)，点右上角的 **Fork**，在自己账号下保留一份副本。
 
 ![在 GitHub 打开 Umami 官方开源仓库点击右上角 Fork 按钮](/assets/images/3fcba292fb40-image-20250816150230347.png)
 
 ![确认将 Umami 仓库 Fork 克隆到个人 GitHub 账号下](/assets/images/0f9159df990d-41a28336-6c72-472e-b5cd-776fbff5efeb.png)
 
-## 2.开始部署
+## 2. 把项目导入 Vercel
 
-进入[vercel官网](https://vercel.com/)，账号自己注册哈
+登录 [Vercel](https://vercel.com/)，新建一个项目。
 
 接下来操作如下图所示
 
@@ -3534,13 +3654,18 @@ wow
 
 ![在 Vercel 新建菜单中选择添加新项目 Project 选项](/assets/images/fc598427a294-30cb8f6c4f9ffd53f795a4d7c8c74bc1.png)
 
-找到你刚才克隆的仓库，单击**Import**，先不要动，进行下一步
+选中刚才 Fork 的仓库，点 **Import**。先别急着部署，下面要用到数据库地址。
 
 ![在 Vercel 导入列表中找到已 Fork 的 Umami 仓库并点击 Import](/assets/images/053252f84d71-b5ab29bf-7b2b-4b79-a16a-e736f863870b.png)
 
-## 3.创建数据库
+## 3. 创建 PostgreSQL 数据库
 
-单开一个窗口，回到[主页](https://vercel.com/)，进入**Storage**选项卡
+以前的 Vercel Postgres 已经下线。新项目从 [Vercel Marketplace 的数据库集成](https://vercel.com/docs/postgres)里选一个 PostgreSQL 服务，比如 Neon。创建数据库，连接到你的项目，再到项目的环境变量里检查有没有 `DATABASE_URL`。
+
+如果服务商没有自动填入这个变量，就从数据库的连接面板复制 PostgreSQL 连接串，留到下一步用。**连接串里通常包含密码，别贴到公开仓库或评论区。**
+
+<details>
+<summary>展开查看当时的 Storage 界面截图</summary>
 
 ![在 Vercel 控制台顶部导航栏切换进入 Storage 存储管理选项卡](/assets/images/e1a3ba369487-50e35f65-6a0a-4f02-b8d7-99f1c5b54fc4.png)
 
@@ -3558,37 +3683,34 @@ wow
 
 ![在数据库连接详情页复制 DATABASE_URL 连接字符串](/assets/images/a730cacc7cc3-645eafba688554a990f9101b0cf81fd1.png)
 
-## 4.配置环境变量
+</details>
 
-回到第二步，
+## 4. 配置环境变量
 
-![在 Vercel 部署页面填写 DATABASE_URL 与 HASH_SALT 等环境变量](/assets/images/6bb126778878-d3cc1351-c0cd-4a65-94b9-504d22f61528.png)
+回到项目配置页。老截图里有一个 `HASH_SALT`，新部署请按 [Umami 当前的环境变量文档](https://umami.is/docs/environment-variables)填写。
 
-按照下表填写
+| 变量 | 怎么填 |
+| --- | --- |
+| `DATABASE_URL` | 上一步拿到的数据库连接串。已有正确的值就不用重复添加。 |
+| `APP_SECRET` | 为这个项目单独生成的随机字符串，保存后不要随意更换。 |
 
-| Key                 | Value                          |
-| ------------------- | ------------------------------ |
-| HASH_SALT           | 自定义字符串（我填的blog）     |
-| DATABASE_URL        | 刚才复制的数据库链接           |
-| TRACKER_SCRIPT_NAME | 自定义统计脚本名（我填的blog） |
+可以在本地运行下面这条命令生成随机值，把输出填进 `APP_SECRET`。
 
-然后点击“部署”（或“Deploy”）
+```bash
+openssl rand -hex 32
+```
+
+确认变量对生产环境生效，再点击 **Deploy**。如果项目之前已经部署过，改完变量要重新部署。
 
 ![点击 Deploy 按钮启动 Vercel 自动构建并部署 Umami 服务](/assets/images/247340c1fce6-91fe3498-81da-436b-9d28-a468d0b45c47.png)
 
-部署成功后会显示 Congratulation 页面
+## 5. 登录后台
 
-接下来添加自定义域名**（必须！！！)**，Vercel会自动配好ssl证书
-
-## 5.进入后台
-
-访问你配好的域名，进入后台
+先用 [Vercel 分配的访问地址](https://vercel.com/docs/deployments/generated-urls)打开后台，想用自己的域名再绑定。旧截图里用的是我的自定义域名。
 
 ![通过自定义域名访问部署完成的 Umami 网站流量监控登录后台](/assets/images/31b74a980951-1fd3f82f-1197-4b35-bfc7-65eb591163ef.png)
 
-| 默认用户名 | 默认密码 |
-| ---------- | -------- |
-| admin      | umami    |
+新建数据库首次初始化后，默认用户名是 `admin`，密码是 `umami`。**登录后立刻换掉默认密码**，再添加自己的网站。具体步骤见 [Umami 的首次登录说明](https://umami.is/docs/login)。
 
 到这里教程就结束了QWQ，如果你有什么问题和好的建议的话，也欢迎在评论区留言AWA
 
@@ -3607,129 +3729,69 @@ ByeBYe~
 
 ---
 
-## 3 分钟实现手机_平板_电脑操控 Windows 云电脑（服务器）
+## 用手机、平板和电脑连接 Windows 云电脑
 
-- Title: 3 分钟实现手机_平板_电脑操控 Windows 云电脑（服务器）
+- Title: 用手机、平板和电脑连接 Windows 云电脑
 - URL: https://blog.noah0932.top/posts/windowsapp/
 - Author: Noah
 - Published: 2025-06-01
-- Updated: 2026-12-25
+- Updated: 2027-01-02
 - Categories: 教程
 - Tags: 教程, 建站运维, 软件工具, 网络协议
-- Summary: 手把手教你使用微软官方新版 Windows App 替代已下架的旧版 RD 客户端，在 Android 手机、iPad 平板与电脑上 3 分钟配置 RDP 远程桌面连接 Windows 云服务器，并附剪贴板同步、闪退修复与动态分辨率避坑指南。
+- Summary: 用 Windows App 在手机和平板上添加远程电脑，核对连接证书，按需开启剪贴板与音频。附 Windows 电脑的连接入口和常见故障排查方法。
 
-## 1.下载
+有时候出门只带了手机，偏偏又要回 Windows 服务器上看一眼任务跑完了没。这篇就拿我手机上的 Windows App 演示一次，平板也可以照着走。
 
-1.首先下载并安装 `Windows App`
+## 先准备好连接信息
 
--   _注意：旧版 “Microsoft Remote Desktop” (RD 客户端) 已被官方下架，通过非官方渠道获取可能存在风险或兼容性问题。_
+确认你有这台远程电脑的访问权限，服务商已经开启远程桌面。准备好主机名、登录账号，以及服务商要求的 VPN 或远程桌面网关信息。
 
-**Android 设备:**
+Android、iPhone 和 iPad 用户可以从[微软的连接指南](https://learn.microsoft.com/zh-cn/windows-app/get-started-connect-devices-desktops-apps?pivots=remote-pc)找到对应商店的下载入口。下面是我当时的截图，不同版本的菜单位置会有点差别。
 
--   前往 `Google Play`**商店** 或 `APKPure`搜索下载。
+如果手边就是 Windows 电脑，也可以按 <kbd>Win</kbd> + <kbd>R</kbd>，输入 [mstsc](https://learn.microsoft.com/zh-cn/windows-server/administration/windows-commands/mstsc)，在「远程桌面连接」里填写电脑名，再跳到后面的身份核对步骤。
 
--   搜索并下载 `Windows App` (务必认准此名称)。
+## 在手机上添加电脑
 
--   **iOS 设备 (iPhone/iPad):**
-
-    -   前往 `App Store`。
-
-    -   搜索并下载 **Windows App mobile** (务必认准此名称)。
-
-## 2.配制连接
-
-#### ①**启动应用：** 打开手机上安装好的 **Windows App** (Android) 或 **Windows App mobile** (iOS)。
-
-#### ②点击右上角按钮（RD客户端在下方正中央）
-
-#### ③点击第三个“电脑连接”（RD客户端选择“电脑连接”
+打开 Windows App，点右上角的加号，选择添加电脑。要是弹出添加电脑的说明，先看一下它要求你准备哪些信息。
 
 ![Windows App 移动端右上角新建菜单中选择电脑连接](/assets/images/4d05fd07b0f9-Screenshot_20250601_214937_edit_15003532851047.jpg)
 
-#### ④单击“确定”
-
 ![Windows App 首次添加远程电脑连接提示弹窗点击确定](/assets/images/7ea968f039b2-Screenshot_20250601_214744_edit_14992737746354.jpg)
 
-#### ⑤第一行“电脑名称”填写服务商提供的ip
+在「电脑名称」里填服务商给的主机名或 IP 地址。如果服务商提供了与证书匹配的主机名，优先用主机名。
 
 ![在 Windows App 电脑名称一栏填写 Windows 云服务器公网 IP 地址](/assets/images/5c6dca146efc-Screenshot_20250601_215512.jpg)
 
-#### ⑥“易记名称”里填写，你能分辨出来的名字（可选）
+「易记名称」可以随便起。我会写上用途，比如「博客服务器」，免得以后对着一排 IP 发呆。
 
 ![为远程 Windows 云电脑设置自定义易记名称与登录用户帐户](/assets/images/6eb9529354d9-Screenshot_20250601_215538.jpg)
 
-#### ⑦如果你不想每次连接时都输入一遍密码，可以单击“用户帐户”，再单击“添加用户帐户”，输入服务商提供给您的帐户与密码，单击“保存”，再单击一次“用户帐户”，选择您刚才添加的帐户即可
-
-#### ⑧收尾工作：下方的选项您可以根据自已个人需要开启，特别建议您开启“剪切板”选项，该项功能可以令您手机的剪切板同步至服务器/云电脑，更方便您的使用。
+个人设备可以选择保存账号，在借来的设备上就别存了。需要复制文字时再开剪贴板同步，音频和文件共享也按需开启。
 
 ![Windows App 本地资源设置中开启剪贴板同步与设备重定向开关](/assets/images/b7ab09413ee7-Screenshot_20250601_215523.jpg)
 
-#### ⑨点击右上角按钮“保存”
+最后点右上角的「保存」，回到首页就能看到刚才添加的电脑。
 
 ![点击右上角保存按钮完成 Windows 远程桌面连接配置](/assets/images/4c54c0d90f3f-Screenshot_20250601_215849.jpg)
 
-#### ⑩完成！
+## 连接前先核对身份
 
-## 3.连接
+点一下电脑卡片。如果出现证书警告，先展开详情，检查主机名和证书信息。遇到自签名证书，向服务商或管理员核对证书指纹。**对不上、无法核实，或者原本正常的连接突然换了证书，都先取消连接。**
 
-#### 回到首页，找到您刚才添加过的服务器/云电脑，单击卡片，首次连接时可能会有许多警告，全部通过即可
+![在 Windows App 首页点击已保存的云电脑卡片并查看远程连接证书提示](/assets/images/1532eacd2fc0-Screenshot_20250601_220100_1.jpg)
 
-![在 Windows App 首页点击已保存的云电脑卡片并确认证书警告建立远程连接](/assets/images/1532eacd2fc0-Screenshot_20250601_220100_1.jpg)
+确认目标可信后再继续。微软的[远程桌面连接说明](https://learn.microsoft.com/windows-server/remote/remote-desktop-services/clients/windows)也专门提醒了这一步。
 
-成功连接后，你手机的屏幕将显示远程电脑的桌面。现在就可以像操作本地电脑一样操作云电脑了。
+## 没连上，先查哪儿
 
-### ⚠️ **避坑提示**
+- **一直超时**。先核对主机名、云电脑是否开机，以及 VPN 或网关有没有连上。再通过服务商控制台确认远程桌面已启用。
+- **提示账号或密码不对**。核对远程电脑的账号和登录权限，别把手机解锁密码填进去。
+- **连上了却没有声音**。检查远程音频是否设成在本机播放，再看看手机音量。企业策略也可能限制资源重定向。
 
--   旧版 RD 客户端官方已停用，需通过**第三方渠道**获取
-
--   **连接警告：**
-
-    -   首次连接的证书警告是**普遍现象**，由服务器证书未被设备信任导致。在确认连接目标无误后可安全忽略并继续。**但如果在已连接过的服务器上突然出现新警告，需提高警惕！**
-
--   Android 务必认准 **「Windows App 」**
-
--   iOS务必认准 **「Windows App mobile」**
-
--   连接警告因证书未验证产生，不影响功能启用
-
-### 💡 **效率技巧**
-
--   开启「剪切板同步」：手机复制的命令直接粘贴到云终端
-
--   避免在公共网络保存密码：若服务器敏感，建议每次手动输入
-
-### ⚠️ **深度避坑指南**
-
-#### **1\. 连接闪退问题**
-
-**原因**：服务端未开启远程访问权限
-**解决方案**（云电脑端操作）：
-
-    # Windows 系统
-    Set-ItemProperty -Path "HKLM:\System\CurrentControlSet\Control\Terminal Server" -Name "fDenyTSConnections" -Value 0
-    # 重启生效
-    Restart-Service TermService -Force
-
-#### **2\. 手机端黑屏/无响应**
-
--   **触控模式切换**：双指长按调出 **触控板模式**（精确控制光标）
-
--   **分辨率适配**：在连接设置中开启 **「动态分辨率」**（自动适应手机屏幕）
-
-**3\. 补充说明**
-
--   **网关：** 如果是在企业环境中通过 RD Gateway 连接，需要在配置连接的“网关”部分填写网关服务器地址。
-
--   **声音：** 如果需要在手机端听到远程电脑的声音，确保在“本地资源”设置中开启了“远程音频”。
-
--   **文件传输：** 开启“存储”权限后，在远程电脑的“文件资源管理器”中，可以看到你的手机设备作为一个磁盘驱动器出现（通常命名为`<DeviceName> on <YourPhoneName>`），方便文件互传。
-
-## 说在最后
-
-**恭喜！** 现在您已经掌握了在手机上连接和使用 \[云电脑/远程服务器\] 的全部步骤。随时随地，轻松管理您的远程资源。开始畅享移动办公的便利吧！如遇任何问题，欢迎评论区留言awa
+操作完记得断开连接。还有哪一步卡住了，欢迎在评论区留言，截图里的主机地址和账号记得打码 awa
 
 ## 延伸阅读
 
 - [我把小米互联服务（HyperConnect）移植到了 Linux：支持小米互传、跨端剪贴板与妙享桌面](/posts/HyperConnect-Linux/)
 - [Linux 下如何系统优化 Chrome：兼顾省内存、低功耗与流畅度](/posts/Chrome-Linux-Optimization-Guide/)
-- [腾讯 EdgeOne 官方回源 IPv4 与 IPv6 网段整理（云服务器防火墙白名单配置）](/posts/EdgeOne-Network/)
+- [如何查询 EdgeOne 回源网段，附 2025 年记录](/posts/EdgeOne-Network/)

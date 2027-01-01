@@ -8,6 +8,148 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://blog.noah0932.top/posts/Hexo-Zero-External-CDN-Pipeline/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/notes-assets.svg</image:loc>
+      <image:title>给 Hexo 搬完静态资源，为什么图标还是小方块？</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://blog.noah0932.top/posts/Aliyun-ESA-Edge-RSS-Aggregator/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/notes-feeds.svg</image:loc>
+      <image:title>用阿里云 ESA 做友链朋友圈，为什么只抓了 7 个订阅源？</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://blog.noah0932.top/posts/AI-Gateway-SSE-Backpressure-Failover/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/notes-stream.svg</image:loc>
+      <image:title>AI 回答卡在半路，我怎么排查 Next.js 网关的 SSE 断流问题</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://blog.noah0932.top/posts/halo-hao-Settings/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/aa18932f5a5b-0cbe020c-9bd0-484b-9535-7ca7f6458a8e.png</image:loc>
+      <image:title>Halo-Hao一键配置（直接导入就行）</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/3cb23240d00f-75a22bf2ddeaa8bad6bd12103b907b38.png</image:loc>
+      <image:title>Halo-Hao一键配置（直接导入就行）</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/590cb4514313-62560b92c3ceac3e6968b12eb6176a98.png</image:loc>
+      <image:title>Halo-Hao一键配置（直接导入就行）</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/041cd19af14d-870348446bf2bcfd300e5fe9eadad6e8.png</image:loc>
+      <image:title>Halo-Hao一键配置（直接导入就行）</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://blog.noah0932.top/2026/07/15/%E4%B8%80%E6%96%87%E6%95%99%E4%BD%A0%E5%A6%82%E4%BD%95%E7%94%B3%E8%AF%B7%E5%85%8D%E8%B4%B9%E7%89%88%E7%9A%84%E9%98%BF%E9%87%8C%E4%BC%81%E4%B8%9A%E9%82%AE%E7%AE%B1/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/e795047817cc-41166fb2-c28e-45e7-939c-2b7839c167d2.png</image:loc>
+      <image:title>一文教你如何申请免费版的阿里企业邮箱</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/a0f77791a3e8-11f9f5c7-f003-4c98-bc40-1bcf9baecbf0.png</image:loc>
+      <image:title>一文教你如何申请免费版的阿里企业邮箱</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/2a11ceeed38c-b0dd3639-4b23-4e24-8044-d7c191196e0c.png</image:loc>
+      <image:title>一文教你如何申请免费版的阿里企业邮箱</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/7f4b9816e11e-fab95357-0c24-48ba-8a83-d9012b693264.png</image:loc>
+      <image:title>一文教你如何申请免费版的阿里企业邮箱</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/f61836f92107-0a965d67-e343-473a-a362-85af70142c15.png</image:loc>
+      <image:title>一文教你如何申请免费版的阿里企业邮箱</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://blog.noah0932.top/posts/China-DNS/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/76f9837813bd-1774d0509816c6748f693231e7d3e8fd.png</image:loc>
+      <image:title>给博客选 DNS，我当时比较了哪些服务？</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/ae381d14bcf6-6704568019e8b4244091edf7ab782dd1.png</image:loc>
+      <image:title>给博客选 DNS，我当时比较了哪些服务？</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://blog.noah0932.top/posts/postcard-v1/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/7b98ab1af5e0-68a6e24e440e1.png</image:loc>
+      <image:title>纸短情长：寄一张明信片的心意（活动长期有效）</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/eb13511263d2-blue-background-7470781.png</image:loc>
+      <image:title>纸短情长：寄一张明信片的心意（活动长期有效）</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/5b99251ab390-milky-way-8149815.png</image:loc>
+      <image:title>纸短情长：寄一张明信片的心意（活动长期有效）</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/9e941d08b4bb-sky-2799118.png</image:loc>
+      <image:title>纸短情长：寄一张明信片的心意（活动长期有效）</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/c1ccca0cea98-trees-4051288.png</image:loc>
+      <image:title>纸短情长：寄一张明信片的心意（活动长期有效）</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/681bc87b0f93-DeWatermark.ai_1756196903238.png</image:loc>
+      <image:title>纸短情长：寄一张明信片的心意（活动长期有效）</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://blog.noah0932.top/posts/gaokao/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/ssl-secure.svg</image:loc>
+      <image:title>马上2026年高考要来了，各位加油鸭！qwq</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://blog.noah0932.top/posts/free-more-Edgeone-plan/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/4970c70a34c34063133a81226fa19de7.jpg</image:loc>
+      <image:title>Edgeone国内版开始发Free套餐啦！</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://blog.noah0932.top/posts/Chrome-Linux-Optimization-Guide/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
@@ -15,6 +157,156 @@
     <image:image>
       <image:loc>https://blog.noah0932.top/assets/images/chrome-linux-performance.svg</image:loc>
       <image:title>Linux 上的 Chrome，怎么省内存又省电？</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://blog.noah0932.top/posts/windowsapp/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/4d05fd07b0f9-Screenshot_20250601_214937_edit_15003532851047.jpg</image:loc>
+      <image:title>用手机、平板和电脑连接 Windows 云电脑</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/7ea968f039b2-Screenshot_20250601_214744_edit_14992737746354.jpg</image:loc>
+      <image:title>用手机、平板和电脑连接 Windows 云电脑</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/5c6dca146efc-Screenshot_20250601_215512.jpg</image:loc>
+      <image:title>用手机、平板和电脑连接 Windows 云电脑</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/6eb9529354d9-Screenshot_20250601_215538.jpg</image:loc>
+      <image:title>用手机、平板和电脑连接 Windows 云电脑</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/b7ab09413ee7-Screenshot_20250601_215523.jpg</image:loc>
+      <image:title>用手机、平板和电脑连接 Windows 云电脑</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/4c54c0d90f3f-Screenshot_20250601_215849.jpg</image:loc>
+      <image:title>用手机、平板和电脑连接 Windows 云电脑</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/1532eacd2fc0-Screenshot_20250601_220100_1.jpg</image:loc>
+      <image:title>用手机、平板和电脑连接 Windows 云电脑</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://blog.noah0932.top/posts/CouldFlare-Worker-nginx/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://blog.noah0932.top/posts/Personal-Homepage-Update/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/4b718fbb159c-53ba18cb-78e0-471f-80e9-177fa34dcb5c.png</image:loc>
+      <image:title>个人主页项目更新啦，快来看看吧！</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/67211ffe36ff-7b7f01d8-a68b-4c92-8c57-588247589b9b.png</image:loc>
+      <image:title>个人主页项目更新啦，快来看看吧！</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://blog.noah0932.top/posts/EdgeOne-Network/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://blog.noah0932.top/posts/edu-mail/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/33fea9dd0273-Image_1761397018674.png</image:loc>
+      <image:title>希腊诺亚学院开学啦！聊聊我的 edu.gr 邮箱项目</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/c512b9c6c488-1762663730316_1.jpg</image:loc>
+      <image:title>希腊诺亚学院开学啦！聊聊我的 edu.gr 邮箱项目</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://blog.noah0932.top/posts/vercel-umami/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/3fcba292fb40-image-20250816150230347.png</image:loc>
+      <image:title>用 Vercel 部署 Umami，给自己的博客做访问统计</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/0f9159df990d-41a28336-6c72-472e-b5cd-776fbff5efeb.png</image:loc>
+      <image:title>用 Vercel 部署 Umami，给自己的博客做访问统计</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/99ddd384c891-7be1b022-3e6b-43ed-8dd8-2e25bbac38a0.png</image:loc>
+      <image:title>用 Vercel 部署 Umami，给自己的博客做访问统计</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/fc598427a294-30cb8f6c4f9ffd53f795a4d7c8c74bc1.png</image:loc>
+      <image:title>用 Vercel 部署 Umami，给自己的博客做访问统计</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/053252f84d71-b5ab29bf-7b2b-4b79-a16a-e736f863870b.png</image:loc>
+      <image:title>用 Vercel 部署 Umami，给自己的博客做访问统计</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/e1a3ba369487-50e35f65-6a0a-4f02-b8d7-99f1c5b54fc4.png</image:loc>
+      <image:title>用 Vercel 部署 Umami，给自己的博客做访问统计</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/4e0183c69561-abc58159-8808-40dc-85a6-f37ab985c6f6.png</image:loc>
+      <image:title>用 Vercel 部署 Umami，给自己的博客做访问统计</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/ea96a9b0d690-1d8b61c7-f25a-4075-bace-dec48a8b721a.png</image:loc>
+      <image:title>用 Vercel 部署 Umami，给自己的博客做访问统计</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/66eca91567a6-b78be8c092eb1ba293fa243c819dca7d.png</image:loc>
+      <image:title>用 Vercel 部署 Umami，给自己的博客做访问统计</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/29ce901a52fc-98a449dd083eba44781a290f6ad43bf2.png</image:loc>
+      <image:title>用 Vercel 部署 Umami，给自己的博客做访问统计</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/a730cacc7cc3-645eafba688554a990f9101b0cf81fd1.png</image:loc>
+      <image:title>用 Vercel 部署 Umami，给自己的博客做访问统计</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/247340c1fce6-91fe3498-81da-436b-9d28-a468d0b45c47.png</image:loc>
+      <image:title>用 Vercel 部署 Umami，给自己的博客做访问统计</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/31b74a980951-1fd3f82f-1197-4b35-bfc7-65eb591163ef.png</image:loc>
+      <image:title>用 Vercel 部署 Umami，给自己的博客做访问统计</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://blog.noah0932.top/posts/Hexo-Git-error/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/e2338c52c9c1-e6911b3186ddaa992eb86e199046d2f0.png</image:loc>
+      <image:title>Hexo 部署卡住了，GitHub 的 SSH 连不上怎么办？</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/4f723e906d0d-b0ee380e94c621994c6c7a8f87553267.png</image:loc>
+      <image:title>Hexo 部署卡住了，GitHub 的 SSH 连不上怎么办？</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blog.noah0932.top/assets/images/e9e00f1a606d-8324296f-10f3-495f-8673-171386a62de3.png</image:loc>
+      <image:title>Hexo 部署卡住了，GitHub 的 SSH 连不上怎么办？</image:title>
     </image:image>
   </url>
   <url>
@@ -138,12 +430,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://blog.noah0932.top/posts/Hexo-Zero-External-CDN-Pipeline/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://blog.noah0932.top/posts/about-yellophotos-China-police/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
@@ -180,26 +466,6 @@
     </image:image>
   </url>
   <url>
-    <loc>https://blog.noah0932.top/posts/Aliyun-ESA-Edge-RSS-Aggregator/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://blog.noah0932.top/posts/China-DNS/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/76f9837813bd-1774d0509816c6748f693231e7d3e8fd.png</image:loc>
-      <image:title>常用DNS解析对比</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/ae381d14bcf6-6704568019e8b4244091edf7ab782dd1.png</image:loc>
-      <image:title>常用DNS解析对比</image:title>
-    </image:image>
-  </url>
-  <url>
     <loc>https://blog.noah0932.top/posts/Microsoft-Update-MAPP/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
@@ -221,68 +487,6 @@
     <image:image>
       <image:loc>https://blog.noah0932.top/assets/images/78b14ddef743-d29e5c1bb4819b0d6569bd2ebcc292488971209a_2_375x500.jpeg</image:loc>
       <image:title>拾一片秋叶，寻一抹秋色，嗅一抹前世的香，读一段前世的心语</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://blog.noah0932.top/posts/vercel-umami/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/3fcba292fb40-image-20250816150230347.png</image:loc>
-      <image:title>教你一键白嫖vercel部署umami监控系统</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/0f9159df990d-41a28336-6c72-472e-b5cd-776fbff5efeb.png</image:loc>
-      <image:title>教你一键白嫖vercel部署umami监控系统</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/99ddd384c891-7be1b022-3e6b-43ed-8dd8-2e25bbac38a0.png</image:loc>
-      <image:title>教你一键白嫖vercel部署umami监控系统</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/fc598427a294-30cb8f6c4f9ffd53f795a4d7c8c74bc1.png</image:loc>
-      <image:title>教你一键白嫖vercel部署umami监控系统</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/053252f84d71-b5ab29bf-7b2b-4b79-a16a-e736f863870b.png</image:loc>
-      <image:title>教你一键白嫖vercel部署umami监控系统</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/e1a3ba369487-50e35f65-6a0a-4f02-b8d7-99f1c5b54fc4.png</image:loc>
-      <image:title>教你一键白嫖vercel部署umami监控系统</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/4e0183c69561-abc58159-8808-40dc-85a6-f37ab985c6f6.png</image:loc>
-      <image:title>教你一键白嫖vercel部署umami监控系统</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/ea96a9b0d690-1d8b61c7-f25a-4075-bace-dec48a8b721a.png</image:loc>
-      <image:title>教你一键白嫖vercel部署umami监控系统</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/66eca91567a6-b78be8c092eb1ba293fa243c819dca7d.png</image:loc>
-      <image:title>教你一键白嫖vercel部署umami监控系统</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/29ce901a52fc-98a449dd083eba44781a290f6ad43bf2.png</image:loc>
-      <image:title>教你一键白嫖vercel部署umami监控系统</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/a730cacc7cc3-645eafba688554a990f9101b0cf81fd1.png</image:loc>
-      <image:title>教你一键白嫖vercel部署umami监控系统</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/6bb126778878-d3cc1351-c0cd-4a65-94b9-504d22f61528.png</image:loc>
-      <image:title>教你一键白嫖vercel部署umami监控系统</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/247340c1fce6-91fe3498-81da-436b-9d28-a468d0b45c47.png</image:loc>
-      <image:title>教你一键白嫖vercel部署umami监控系统</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/31b74a980951-1fd3f82f-1197-4b35-bfc7-65eb591163ef.png</image:loc>
-      <image:title>教你一键白嫖vercel部署umami监控系统</image:title>
     </image:image>
   </url>
   <url>
@@ -332,59 +536,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://blog.noah0932.top/posts/EdgeOne-Network/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://blog.noah0932.top/posts/postcard-v1/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/7b98ab1af5e0-68a6e24e440e1.png</image:loc>
-      <image:title>纸短情长：寄一张明信片的心意（活动长期有效）</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/eb13511263d2-blue-background-7470781.png</image:loc>
-      <image:title>纸短情长：寄一张明信片的心意（活动长期有效）</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/5b99251ab390-milky-way-8149815.png</image:loc>
-      <image:title>纸短情长：寄一张明信片的心意（活动长期有效）</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/9e941d08b4bb-sky-2799118.png</image:loc>
-      <image:title>纸短情长：寄一张明信片的心意（活动长期有效）</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/c1ccca0cea98-trees-4051288.png</image:loc>
-      <image:title>纸短情长：寄一张明信片的心意（活动长期有效）</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/681bc87b0f93-DeWatermark.ai_1756196903238.png</image:loc>
-      <image:title>纸短情长：寄一张明信片的心意（活动长期有效）</image:title>
-    </image:image>
-  </url>
-  <url>
     <loc>https://blog.noah0932.top/posts/free-aliyun-ESA/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://blog.noah0932.top/posts/gaokao/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/ssl-secure.svg</image:loc>
-      <image:title>马上2026年高考要来了，各位加油鸭！qwq</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://blog.noah0932.top/posts/AI-Gateway-SSE-Backpressure-Failover/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -394,40 +546,6 @@
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://blog.noah0932.top/posts/windowsapp/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/4d05fd07b0f9-Screenshot_20250601_214937_edit_15003532851047.jpg</image:loc>
-      <image:title>3 分钟实现手机_平板_电脑操控 Windows 云电脑（服务器）</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/7ea968f039b2-Screenshot_20250601_214744_edit_14992737746354.jpg</image:loc>
-      <image:title>3 分钟实现手机_平板_电脑操控 Windows 云电脑（服务器）</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/5c6dca146efc-Screenshot_20250601_215512.jpg</image:loc>
-      <image:title>3 分钟实现手机_平板_电脑操控 Windows 云电脑（服务器）</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/6eb9529354d9-Screenshot_20250601_215538.jpg</image:loc>
-      <image:title>3 分钟实现手机_平板_电脑操控 Windows 云电脑（服务器）</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/b7ab09413ee7-Screenshot_20250601_215523.jpg</image:loc>
-      <image:title>3 分钟实现手机_平板_电脑操控 Windows 云电脑（服务器）</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/4c54c0d90f3f-Screenshot_20250601_215849.jpg</image:loc>
-      <image:title>3 分钟实现手机_平板_电脑操控 Windows 云电脑（服务器）</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/1532eacd2fc0-Screenshot_20250601_220100_1.jpg</image:loc>
-      <image:title>3 分钟实现手机_平板_电脑操控 Windows 云电脑（服务器）</image:title>
-    </image:image>
   </url>
   <url>
     <loc>https://blog.noah0932.top/posts/Bing-daily-image/</loc>
@@ -444,38 +562,6 @@
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://blog.noah0932.top/posts/free-more-Edgeone-plan/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/4970c70a34c34063133a81226fa19de7.jpg</image:loc>
-      <image:title>Edgeone国内版开始发Free套餐啦！</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://blog.noah0932.top/posts/halo-hao-Settings/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/aa18932f5a5b-0cbe020c-9bd0-484b-9535-7ca7f6458a8e.png</image:loc>
-      <image:title>Halo-Hao一键配置（直接导入就行）</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/3cb23240d00f-75a22bf2ddeaa8bad6bd12103b907b38.png</image:loc>
-      <image:title>Halo-Hao一键配置（直接导入就行）</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/590cb4514313-62560b92c3ceac3e6968b12eb6176a98.png</image:loc>
-      <image:title>Halo-Hao一键配置（直接导入就行）</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/041cd19af14d-870348446bf2bcfd300e5fe9eadad6e8.png</image:loc>
-      <image:title>Halo-Hao一键配置（直接导入就行）</image:title>
-    </image:image>
   </url>
   <url>
     <loc>https://blog.noah0932.top/posts/paypal-world/</loc>
@@ -512,88 +598,6 @@
     </image:image>
   </url>
   <url>
-    <loc>https://blog.noah0932.top/posts/edu-mail/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/33fea9dd0273-Image_1761397018674.png</image:loc>
-      <image:title>【教育邮箱(非edu.kg，edu.pl等）】希腊诺亚学院正式开学啦！欢迎各位前来报名！</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/c512b9c6c488-1762663730316_1.jpg</image:loc>
-      <image:title>【教育邮箱(非edu.kg，edu.pl等）】希腊诺亚学院正式开学啦！欢迎各位前来报名！</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://blog.noah0932.top/2026/07/15/%E4%B8%80%E6%96%87%E6%95%99%E4%BD%A0%E5%A6%82%E4%BD%95%E7%94%B3%E8%AF%B7%E5%85%8D%E8%B4%B9%E7%89%88%E7%9A%84%E9%98%BF%E9%87%8C%E4%BC%81%E4%B8%9A%E9%82%AE%E7%AE%B1/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/e795047817cc-41166fb2-c28e-45e7-939c-2b7839c167d2.png</image:loc>
-      <image:title>一文教你如何申请免费版的阿里企业邮箱</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/a0f77791a3e8-11f9f5c7-f003-4c98-bc40-1bcf9baecbf0.png</image:loc>
-      <image:title>一文教你如何申请免费版的阿里企业邮箱</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/2a11ceeed38c-b0dd3639-4b23-4e24-8044-d7c191196e0c.png</image:loc>
-      <image:title>一文教你如何申请免费版的阿里企业邮箱</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/7f4b9816e11e-fab95357-0c24-48ba-8a83-d9012b693264.png</image:loc>
-      <image:title>一文教你如何申请免费版的阿里企业邮箱</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/f61836f92107-0a965d67-e343-473a-a362-85af70142c15.png</image:loc>
-      <image:title>一文教你如何申请免费版的阿里企业邮箱</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://blog.noah0932.top/posts/Personal-Homepage-Update/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/4b718fbb159c-53ba18cb-78e0-471f-80e9-177fa34dcb5c.png</image:loc>
-      <image:title>个人主页项目更新啦，快来看看吧！</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/67211ffe36ff-7b7f01d8-a68b-4c92-8c57-588247589b9b.png</image:loc>
-      <image:title>个人主页项目更新啦，快来看看吧！</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://blog.noah0932.top/posts/Hexo-Git-error/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/e2338c52c9c1-e6911b3186ddaa992eb86e199046d2f0.png</image:loc>
-      <image:title>今天在使用hexo时出现的突发状况（无法进行Git推送）</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/4f723e906d0d-b0ee380e94c621994c6c7a8f87553267.png</image:loc>
-      <image:title>今天在使用hexo时出现的突发状况（无法进行Git推送）</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/e9e00f1a606d-8324296f-10f3-495f-8673-171386a62de3.png</image:loc>
-      <image:title>今天在使用hexo时出现的突发状况（无法进行Git推送）</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://blog.noah0932.top/assets/images/4f58be658ed4-4f5474a8-21e7-416a-bd68-0ee37e3f999c.png</image:loc>
-      <image:title>今天在使用hexo时出现的突发状况（无法进行Git推送）</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://blog.noah0932.top/posts/CouldFlare-Worker-nginx/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://blog.noah0932.top/archives/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
@@ -613,19 +617,19 @@
   </url>
   <url>
     <loc>https://blog.noah0932.top/categories/%E8%B5%84%E6%BA%90%E5%88%86%E4%BA%AB/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/categories/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/categories/%E4%BA%91%E6%9C%8D%E5%8A%A1/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -637,7 +641,7 @@
   </url>
   <url>
     <loc>https://blog.noah0932.top/categories/%E7%94%9F%E6%B4%BB%E6%97%A5%E5%B8%B8/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -655,7 +659,7 @@
   </url>
   <url>
     <loc>https://blog.noah0932.top/tags/%E5%BB%BA%E7%AB%99%E8%BF%90%E7%BB%B4/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -673,19 +677,19 @@
   </url>
   <url>
     <loc>https://blog.noah0932.top/tags/%E8%B5%84%E6%BA%90%E7%A6%8F%E5%88%A9/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/tags/%E7%94%9F%E6%B4%BB/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/tags/AI/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -697,31 +701,31 @@
   </url>
   <url>
     <loc>https://blog.noah0932.top/tags/%E5%89%8D%E7%AB%AF%E5%B7%A5%E7%A8%8B%E5%8C%96/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/tags/EdgeOne/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/tags/%E9%98%BF%E9%87%8C%E4%BA%91ESA/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/tags/CDN/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/tags/%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -739,19 +743,19 @@
   </url>
   <url>
     <loc>https://blog.noah0932.top/tags/Cloudflare/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/tags/%E8%BE%B9%E7%BC%98%E8%AE%A1%E7%AE%97/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/tags/Hexo/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -769,25 +773,25 @@
   </url>
   <url>
     <loc>https://blog.noah0932.top/tags/%E9%9A%8F%E7%AC%94%E6%84%9F%E6%82%9F/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/tags/%E6%A0%A1%E5%9B%AD%E6%97%A5%E5%B8%B8/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/tags/%E9%82%AE%E7%AE%B1%E6%9C%8D%E5%8A%A1/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/tags/DNS/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -799,7 +803,7 @@
   </url>
   <url>
     <loc>https://blog.noah0932.top/tags/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -817,12 +821,18 @@
   </url>
   <url>
     <loc>https://blog.noah0932.top/tags/Next-js/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://blog.noah0932.top/tags/%E6%9E%B6%E6%9E%84/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://blog.noah0932.top/tags/Git/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>

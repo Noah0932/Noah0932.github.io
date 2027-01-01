@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" fill="none">
+  <title>从多份 RSS 订阅合成朋友圈</title>
+  <defs>
+    <radialGradient id="bg" cx=".52" cy=".48" r=".6"><stop stop-color="#205d63"/><stop offset="1" stop-color="#112d33"/></radialGradient>
+    <linearGradient id="surface" x2=".48" y2="1"><stop stop-color="#205d63"/><stop offset="1" stop-color="#112d33"/></linearGradient>
+    <linearGradient id="rim" x2="1" y2=".6"><stop stop-color="#eefaff"/><stop offset="1" stop-color="#72e2c3"/></linearGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.65" fill="#72e2c3" opacity=".3"/></pattern>
+    <filter id="glow" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="16"/></filter>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/><rect width="1200" height="675" fill="url(#dots)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" font-family="ui-monospace,monospace" font-weight="600">
+
+  <g stroke="#72e2c3" stroke-width="5" stroke-dasharray="7 12">
+    <path d="M288 161H378Q422 161 422 205v86q0 44 44 44h99M288 335h287M288 509h90q44 0 44-44v-86q0-44 44-44"/>
+  </g>
+  <g fill="url(#surface)" stroke="#72e2c3" stroke-width="4">
+    <rect x="139" y="96" width="153" height="130" rx="26"/>
+    <rect x="139" y="270" width="153" height="130" rx="26"/>
+    <rect x="139" y="444" width="153" height="130" rx="26"/>
+  </g>
+  <g transform="translate(183 132)"><circle cy="61" r="10" fill="#ffb67d"/><path d="M0 21a40 40 0 0 1 40 40M0-8a69 69 0 0 1 69 69" stroke="#ffb67d" stroke-width="10"/></g>
+  <g stroke="#72e2c3" stroke-width="8"><path d="M198 308l-26 27 26 27m34-54 26 27-26 27M184 489h62m-62 21h62m-62 21h32"/></g>
+  <circle cx="541" cy="335" r="52" fill="#244c53" stroke="#ffb67d" stroke-width="5"/>
+  <path d="M520 335h41m-20-20 21 20-21 20M595 335h69" stroke="#ffb67d" stroke-width="6"/>
+  <rect x="668" y="118" width="384" height="437" rx="33" fill="url(#surface)" stroke="url(#rim)" stroke-width="4"/>
+  <g stroke="#72e2c3" stroke-opacity=".35" stroke-width="2"><path d="M669 264h382M669 409h382"/></g>
+  <g stroke-width="11">
+    <path d="M815 174h153M815 320h119M815 462h167" stroke="#d1fff2"/>
+    <path d="M815 212h100M815 357h151M815 502h117" stroke="#72e2c3" opacity=".48"/>
+  </g>
+  <g stroke-width="4" fill="#112d33">
+    <circle cx="748" cy="192" r="35" stroke="#ffb67d"/><circle cx="748" cy="337" r="35" stroke="#72e2c3"/><circle cx="748" cy="482" r="35" stroke="#98c7ff"/>
+  </g>
+  <path d="m731 202 12-24 14 24 8-12" stroke="#ffb67d" stroke-width="5"/>
+  <path d="m733 338 11 11 19-23" stroke="#72e2c3" stroke-width="6"/>
+  <path d="M731 491h34m-26-12h18m-15-11h10" stroke="#98c7ff" stroke-width="5"/>
+
+  </g>
+</svg>
